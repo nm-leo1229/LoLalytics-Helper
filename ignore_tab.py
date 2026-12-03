@@ -110,17 +110,15 @@ class IgnoreTab:
         self.app.on_ignore_list_updated()
 
     def ignore_selected_recommendations(self, selection):
+        """selection: 추천 표에서 고른 줄의 챔피언 칸 글자들"""
         if not selection:
             messagebox.showinfo("Ignore List", "추천 리스트에서 제외할 챔피언을 선택하세요.")
             return
         added = []
         duplicates = []
         missing = []
-        for item_id in selection:
-            values = self.app.recommend_tree.item(item_id, "values")
-            if not values:
-                continue
-            champ_name = str(values[0]).strip()
+        for name in selection:
+            champ_name = str(name).strip()
             warning_prefix = f"{WARNING_ICON} "
             if champ_name.startswith(warning_prefix):
                 champ_name = champ_name[len(warning_prefix):].strip()

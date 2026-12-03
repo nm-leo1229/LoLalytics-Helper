@@ -1,4 +1,4 @@
-"""라인별 선픽의 불리한 상성과 종료 시간대별 상대 성적."""
+"""라인별 선픽 카드의 종료 시간대별 상대 성적."""
 
 import json
 from dataclasses import dataclass
@@ -8,16 +8,7 @@ from statistics import median
 
 STYLE_LANES = ("top", "middle", "bottom", "support")
 MIN_OPPONENT_POPULARITY = 1.5
-MIN_MATCHUP_GAMES = 150
 PRIOR_GAMES = 500
-TAIL_SHARE = 0.20
-MIN_FLOOR = 49.0
-# 궁극기나 공격 대상 없이 이동기로 거리를 벌릴 수 있는 원딜과 바텀 직스.
-# 이 태그는 후보 자격에만 쓰며 개별 챔피언에 점수를 주지 않는다.
-MOBILE_BOTTOM = frozenset({
-    "caitlyn", "corki", "ezreal", "kalista", "lucian", "smolder",
-    "tristana", "vayne", "zeri", "ziggs",
-})
 
 
 def valid_profile(profile):
@@ -63,7 +54,6 @@ def load_bottom_snapshot(data_dir):
 @dataclass(frozen=True)
 class LaneCard:
     champion: str
-    floor: float
     early: float
     late: float
 
@@ -83,39 +73,6 @@ def common_opponent_weights(profiles):
             if weight > MIN_OPPONENT_POPULARITY:
                 weights[opponent] = weight
     return weights
-
-
-def weighted_matchup_floor(matchups):
-    """픽률 질량의 하위 20%만 평균하며 경계에 걸친 상대는 일부만 센다."""
-    tail_weight = sum(weight for _, weight in matchups) * TAIL_SHARE
-    remaining = tail_weight
-    total = 0.0
-    for win_rate, weight in sorted(matchups):
-        take = min(weight, remaining)
-        total += take * win_rate
-        remaining -= take
-        if remaining <= 0:
-            break
-    return total / tail_weight
-
-
-def matchup_floor(champion, profiles, weights, banned):
-    matchups = []
-    for opponent, weight in weights.items():
-        if opponent == champion or opponent in banned:
-            continue
-        forward = profiles[champion]["matchups"].get(opponent)
-        reverse = profiles.get(opponent, {}).get("matchups", {}).get(champion)
-        if not forward or not reverse:
-            return None
-        games = min(forward["games"], reverse["games"])
-        if games < MIN_MATCHUP_GAMES:
-            return None
-        # 두 Master+ 관점에 공통으로 붙은 승률 상승분을 상쇄한다.
-        delta = (forward["win_rate"] - reverse["win_rate"]) / 2
-        rate = 50 + delta * games / (games + PRIOR_GAMES)
-        matchups.append((rate, weight))
-    return weighted_matchup_floor(matchups) if matchups else None
 
 
 def phase_scores(profiles):
@@ -141,51 +98,32 @@ def phase_scores(profiles):
     return scores
 
 
-def rank_lane_cards(profiles, lane, banned=frozenset()):
+def rank_lane_cards(profiles, lane, pre_picks, banned=frozenset()):
+    """선픽 카드(pre_picks: 선픽 카드 탭의 ★, 추천 표의 태그와 같은 목록) 중 시간대 성적이 라인 평균을 웃도는 후보."""
     if lane not in STYLE_LANES:
         return []
-    weights = common_opponent_weights(profiles)
-    cards = []
-    for champion, (early, late) in phase_scores(profiles).items():
-        if champion in banned or (lane == "bottom" and champion not in MOBILE_BOTTOM) or max(early, late) <= 0:
-            continue
-        floor = matchup_floor(champion, profiles, weights, banned)
-        if floor is not None and floor >= MIN_FLOOR:
-            cards.append(LaneCard(champion, floor, early, late))
+    cards = [LaneCard(champion, early, late) for champion, (early, late) in phase_scores(profiles).items()
+             if champion in pre_picks and champion not in banned and max(early, late) > 0]
     return sorted(cards, key=lambda card: (not card.early_style, -max(card.early, card.late),
-                                           -card.floor, card.champion))
+                                           -pre_picks[card.champion][0], card.champion))
 
 
-def best_ban(champion, profiles, weights, banned=frozenset()):
-    """champion 을 선픽할 때 하나 더 밴하면 불리한 상성 평균이 가장 오르는 상대와 그때의 평균. 올릴 상대가 없으면 None."""
-    banned = set(banned)
-    options = [(floor, opponent) for opponent in sorted(weights) if opponent != champion and opponent not in banned
-               for floor in [matchup_floor(champion, profiles, weights, banned | {opponent})] if floor is not None]
-    current = matchup_floor(champion, profiles, weights, banned)
-    floor, opponent = max(options, default=(None, None))
-    return (opponent, floor) if opponent and (current is None or floor > current) else None
-
-
-def style_pick_rows(lane, profiles, banned=(), name=str):
-    """라인 칸에 표시할 유형별 1순위. 기준 미달이면 해당 유형은 비워 둔다."""
+def style_pick_rows(lane, profiles, pre_picks, banned=(), name=str):
+    """라인 칸에 표시할 유형별 1순위. pre_picks 는 {선픽 카드: (선픽 점수, 그 점수를 정한 상대, 밴할 상대)}. 없으면 해당 유형은 비워 둔다."""
     if lane not in STYLE_LANES:
         return []
-    cards = rank_lane_cards(profiles, lane, banned)
-    weights = common_opponent_weights(profiles)
+    cards = rank_lane_cards(profiles, lane, pre_picks, banned)
     rows = []
     for early_style, label in ((True, "초중반형 선픽"), (False, "후반형 선픽")):
         card = next((c for c in cards if c.early_style == early_style), None)
         if card is None:
             rows.append(f"{label}  " + ("조건 충족 없음" if profiles else "시간대 자료 없음"))
             continue
-        floor = f"{card.floor:.2f}%"
-        if banned:
-            base = matchup_floor(card.champion, profiles, weights, ())
-            floor = ("표본 부족" if base is None else f"{base:.2f}%") + " → " + floor
+        # ponytail: 선픽 점수는 선픽 카드 탭과 같은 값이라 적용 밴을 다시 계산하지 않는다 (밴된 후보만 뺀다)
+        win, opponent, ban = pre_picks[card.champion]
+        # 근거가 된 상대가 이미 밴됐으면 "그 챔피언을 밴하라"는 말이 틀리므로 점수만 보여 준다
+        basis = "" if {ban, opponent} & set(banned) else f"  (밴 {name(ban)} → {name(opponent)})"
         rows.extend([f"{label}  {name(card.champion)}",
                      f"  15–25분 {card.early:+.2f}%p · 30–40분 {card.late:+.2f}%p",
-                     f"  불리한 상성 {floor}"])
-        ban = best_ban(card.champion, profiles, weights, banned)
-        if ban:
-            rows.append(f"  추천 밴 {name(ban[0])} → 불리한 상성 {ban[1]:.2f}%")
+                     f"  선픽 점수 {win:.2f}{basis}"])
     return rows

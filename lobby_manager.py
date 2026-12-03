@@ -11,14 +11,15 @@ import ctypes
 import logging
 import webbrowser
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter, defaultdict
 from bottom_blind import STYLE_LANES, load_lane_snapshot
 from center_art import CenterArt
-from op_duos_tab import OpDuosTab
+from op_duos_tab import HIGHLIGHT_MIN_GAMES, HIGHLIGHT_WIN_RATE, OpDuosTab
 from ignore_tab import IgnoreTab
 from my_champions_tab import MyChampionsTab, load_my_champions
 from game_results import MATCH_HISTORY_PATH, fill_results, history_games, pending_snapshots
-from banpick_stats import load_region, regional_profiles, table_inflations, worst_matchups
+from banpick_stats import DUO_PARTNER, duo_pairs, load_region, regional_profiles, table_inflations, worst_matchups
+from pick_turn import local_lane, pick_turn, turn_record
 from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, PrePickTab
 from stats_tab import add_stats_tab
 from counter_synergy_tab import CounterSynergyTab
@@ -50,6 +51,7 @@ except ImportError:  # requests는 선택적 의존성
 
 ALIAS_FILE = resolve_resource_path("champion_aliases.json")
 IGNORED_CHAMPIONS_FILE = resolve_resource_path("ignored_champions.json")
+CLIENT_ALIASES = {"MonkeyKing": "Wukong"}  # 클라이언트 챔피언 목록의 alias 가 데이터 이름과 다른 챔피언
 AP_CHAMPIONS_FILE = resolve_resource_path("ap_champions.json")  # 주 피해가 마법 피해인 딜러
 AP_WARNING_COUNT = 2  # 아군 AP 딜러가 이만큼 이상이면 경고
 UI_SETTINGS_FILE = resolve_resource_path("ui_settings.json")
@@ -140,6 +142,8 @@ THEME_LIGHT = {
     "score_high": "#2B7A30",     # 숲의 초록
     "score_medium": "#9A5600",
     "score_low": "#B3243B",      # 모자의 진홍
+    "turn_now": "#D9480F",       # 지금 고르는 차례 (주황)
+    "turn_next": "#5B3A9B",      # 다음 차례 (보라)
 }
 
 THEME_DARK = {
@@ -170,6 +174,8 @@ THEME_DARK = {
     "score_high": "#A9D86E",     # 숲의 초록
     "score_medium": "#F2C864",   # 금테
     "score_low": "#FF8FA3",
+    "turn_now": "#F2C864",       # 지금 고르는 차례 (금테)
+    "turn_next": "#B79CF0",      # 다음 차례 (연보라)
 }
 
 BANPICK_DEFAULT_LANES = ['jungle', 'bottom', 'support', 'middle', 'top']
@@ -188,6 +194,18 @@ SYNERGY_RANK_PARTNER_LANES = {
     "top": ["jungle"],
 }
 RANK_TAG_LIMIT = 3  # 이 순위까지만 태그로 보여준다
+RECOMMEND_ROW_LIMIT = 20
+# 추천 표의 열: (전체 폭일 때 너비, 좌우 두 칸으로 나눴을 때 너비)
+LANE_TABLE_COLUMNS = {"챔피언": (100, 110), "태그": (50, 120), "최종 점수": (10, 60), "시너지": (500, 300), "카운터": (500, 300)}
+DUO_TABLE_COLUMNS = {"원딜": (110, 100), "서포터": (110, 100), "태그": (100, 100), "조합 점수": (70, 70), "듀오 승률": (120, 120),
+                     "원딜 점수": (70, 70), "원딜 근거": (400, 0), "서폿 점수": (70, 70), "서포터 근거": (400, 0)}
+DUO_DETAIL_COLUMNS = ("원딜 근거", "서포터 근거")  # 조합 표가 반쪽 폭이면 숨긴다
+DUO_MAX_ROWS_PER_CHAMPION = 3  # 제한이 없으면 조합 표 윗줄이 한 챔피언으로 채워진다
+DUO_LOW_SAMPLE_GAMES = 500
+DUO_OP_TAG = "OP 듀오"
+DUO_LOW_SAMPLE_TAG = f"{WARNING_ICON} 표본 적음"
+TURN_LABELS = {"now": "지금 픽", "next": "다음 차례"}
+TURN_SLOT_MARKS = {"now": "▶ 픽 중", "next": "▷ 다음"}  # 슬롯 제목 자리에 쓴다: '슬롯 N' 보다 넓으면 팀 열이 넓어진다
 CHOSEONG_LIST = [
     "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ",
     "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
@@ -576,6 +594,8 @@ else:
             self._pick_counter = 0  # synthetic pickTurn 카운터
             self._seen_picks: set[tuple[int, int]] = set()  # (cellId, championId)
             self._next_result_check = 0.0  # 픽창 밖에서 스냅샷 승패를 채우러 갈 시각
+            self._turn_game = None  # 차례 기록을 모으는 판의 gameId
+            self._turn_log: list[dict] = []  # 이번 픽창의 차례 기록 (turn_record 가 바뀔 때마다 한 건). 픽 확정 스냅샷에 넣는다
             if urllib3 is not None:
                 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -611,8 +631,9 @@ else:
             except LeagueClientError as exc:
                 return None, str(exc)
             snapshot = self._session_to_snapshot(session)
-            # phase가 있거나 myTeam/theirTeam 데이터가 있으면 유효한 스냅샷으로 간주
-            if snapshot.get("phase") or snapshot.get("allies") or snapshot.get("enemies"):
+            # phase가 있거나 myTeam/theirTeam 데이터가 있으면 유효한 스냅샷으로 간주.
+            # 밴 단계처럼 아직 아무도 챔피언을 올리지 않았어도 우리 팀이 있으면 픽창이다 (차례와 밴을 보여 줘야 한다)
+            if snapshot.get("phase") or snapshot.get("allies") or snapshot.get("enemies") or session.get("myTeam"):
                 return snapshot, "픽 정보를 불러왔습니다."
             return None, "픽 정보를 감지하지 못했습니다."
 
@@ -630,7 +651,14 @@ else:
                         self._first_pick_side = None
                         self._pick_counter = 0
                         self._seen_picks.clear()
+                    # 응답이 한 번 끊겼다 돌아온 것은 같은 판이다: 판이 바뀔 때만 차례 기록을 새로 시작한다
+                    if snapshot.get("gameId") != self._turn_game or not (self._had_session or snapshot.get("gameId")):
+                        self._turn_game, self._turn_log = snapshot.get("gameId"), []
                     self._had_session = True
+
+                    record = snapshot.pop("turnRecord", None)
+                    if record and (not self._turn_log or record != self._turn_log[-1]["record"]):
+                        self._turn_log.append({"time": round(time.time(), 1), "record": record})
                     
                     # 게임 시작 시점 감지 (FINALIZATION phase 또는 timer phase가 FINALIZATION)
                     current_phase = snapshot.get("phase")
@@ -675,14 +703,21 @@ else:
                     
                     # FINALIZATION phase이고 (모든 픽 완료 또는 일부라도 존재)하며 아직 스냅샷을 저장하지 않았으면 저장
                     if is_finalization and (all_picked or has_any_pick) and not self._snapshot_saved:
-                        save_game_snapshot(snapshot)
+                        # 스왑이 응답에 어떻게 나타났는지 나중에 확인하게 그 판의 차례 기록을 함께 남긴다 (새 픽창마다 지워지는 로그 대신)
+                        save_game_snapshot({**snapshot, "turnLog": list(self._turn_log)})
                         self._snapshot_saved = True
                     
                     self._last_phase = current_phase or timer_phase
                     
+                    # 챔피언이 그대로여도 스왑(차례·포지션)과 밴은 바뀐다: 그때도 화면에 알린다
                     signature = (
                         tuple(entry["championId"] for entry in snapshot.get("allies", [])),
-                        tuple(entry["championId"] for entry in snapshot.get("enemies", []))
+                        tuple(entry["championId"] for entry in snapshot.get("enemies", [])),
+                        tuple((entry.get("cellId"), entry.get("assignedPosition")) for entry in snapshot.get("allies", [])),
+                        json.dumps(snapshot.get("turn")),
+                        snapshot.get("localLane"),
+                        tuple(snapshot.get("allyBans", [])),
+                        tuple(snapshot.get("enemyBans", [])),
                     )
                     if signature != self._last_signature:
                         self._last_signature = signature
@@ -697,6 +732,10 @@ else:
                         self._first_pick_side = None
                         self._pick_counter = 0
                         self._seen_picks.clear()
+                        # 다음 픽창의 첫 응답이 반드시 전달되게 비교 값을 지우고, 화면의 차례 표시도 지우게 알린다
+                        self._last_signature = None
+                        if self._callback:
+                            self._callback(None, message)
                     if message and message != self._last_status:
                         self._last_status = message
                         if self._status_callback:
@@ -821,6 +860,9 @@ else:
                 # raw championId 리스트 (밴 정보는 이후 단계에서 이름으로 해석)
                 "allyBans": ally_bans,
                 "enemyBans": enemy_bans,
+                "turn": pick_turn(session),  # 우리 팀의 이번(또는 다음) 픽 차례. 없으면 None
+                "localLane": local_lane(session),
+                "turnRecord": turn_record(session),  # 감시 스레드가 꺼내 차례 기록 파일에 쌓는다
             }
 
         def _collect_team_entries(self, session, allies: bool):
@@ -857,9 +899,10 @@ else:
                     "isLocalPlayer": (cell_id == local_player_cell_id)
                 })
                 
-                # 액션의 챔피언 ID가 있으면 우선 사용 (실시간 픽)
+                # 멤버의 챔피언이 있으면 그것을 쓴다: 챔피언 교환 뒤에도 끝난 액션에는 교환 전 챔피언이 남을 수 있다.
+                # 멤버 값이 없을 때(상대 등)만 액션의 챔피언을 쓴다
                 action_champ_id = action.get("championId")
-                if action_champ_id:
+                if action_champ_id and not entry.get("championId"):
                     entry["championId"] = action_champ_id
                 
                 entry["completed"] = action.get("completed", entry.get("completed", False))
@@ -920,7 +963,7 @@ else:
                     if not isinstance(action_group, list):
                         continue
                     for action in action_group:
-                        if action.get("type") != "ban":
+                        if action.get("type") != "ban" or not action.get("completed"):  # 올려만 둔 밴은 아직 밴이 아니다
                             continue
                         is_ally_action = action.get("isAllyAction")
                         if is_ally_action is not None and is_ally_action != allies:
@@ -1004,6 +1047,7 @@ else:
             for champion in payload:
                 champ_id = champion.get("id")
                 alias = champion.get("alias") or champion.get("name")
+                alias = CLIENT_ALIASES.get(alias, alias)
                 if champ_id and alias:
                     self._champion_cache[int(champ_id)] = alias
                     updated = True
@@ -1168,6 +1212,9 @@ def diagnose_lcu_connection():
 
 
 class ChampionScraperApp:
+    pick_turn = None  # 클라이언트가 알려 준 우리 팀의 픽 차례 {"state", "lanes"}. 자동 동기화로 계속 읽는 동안만 둔다
+    _synced_local_lane = None  # 나의 라인을 마지막으로 맞춘 (gameId, 클라이언트의 내 포지션)
+
     def __init__(self, root):
         self.root = root
         self.root.title(f"TtimoTtabbong {APP_VERSION} (룰루 에디션)")
@@ -1185,7 +1232,8 @@ class ChampionScraperApp:
         self.notebook.add(self.dashboard_tab, text="챔피언 추천")
         self.inflation = {}  # {(kind, 파일의 라인, 칸의 라인): 승률에서 뺄 부풀림}. 데이터를 다 읽은 뒤 채운다
         self.pre_pick_worst = {}  # {라인: {챔피언: (선픽 점수, 그 점수를 정한 상대, 밴할 상대)}}
-        
+        self.duo_pairs = {}  # {(원딜, 서포터): (듀오 승률, 원딜 파일의 (판수, 픽률), 서포터 파일의 (판수, 픽률))}
+
         # 챔피언 데이터 캐시 및 사전 로딩
         self.champion_data_cache = {}
         threading.Thread(target=self.preload_all_champion_data, daemon=True).start()
@@ -1247,6 +1295,10 @@ class ChampionScraperApp:
             self.inflation = table_inflations(self.lane_files)
         except Exception as error:
             print(f"[WARN] Failed to prepare win rate correction: {error!r}")
+        try:
+            self.duo_pairs = duo_pairs(self.lane_files)
+        except Exception as error:
+            print(f"[WARN] Failed to prepare bottom duo win rates: {error!r}")
         self.region = load_region(DATA_DIR)
         for lane in LANES:
             try:
@@ -1547,7 +1599,14 @@ class ChampionScraperApp:
             text="선택 해제",
             command=lambda: self.my_lane_var.set("")
         ).pack(side="left", padx=10)
-        
+
+        # 켜면 추천 표가 나의 라인 대신 지금(또는 다음에) 고를 차례인 아군의 라인을 보여 준다 (자동 동기화 중에만)
+        self.follow_pick_var = tk.BooleanVar(value=self.ui_settings.get("follow_pick_order") is True)
+        self.follow_pick_var.trace_add("write", lambda *_: self._on_option_changed("follow_pick_order", self.follow_pick_var))
+        tk.Checkbutton(my_lane_frame, text="픽 순서 따라가기", variable=self.follow_pick_var).pack(side="left", padx=(10, 0))
+        self.turn_status_label = tk.Label(my_lane_frame, font=("Segoe UI", 9, "bold"))
+        self.turn_status_label.pack(side="left", padx=(8, 0))
+
         # Create PanedWindow for resizable layout
         # 구분선은 PanedWindow 의 배경이 비쳐 보이는 띠다
         self.paned_window = tk.PanedWindow(self.dashboard_tab, orient=tk.VERTICAL, sashwidth=5,
@@ -1587,8 +1646,8 @@ class ChampionScraperApp:
             "enemies": right_ban_label,
         }
 
-        # Bottom pane: recommendations
-        recommend_frame = tk.LabelFrame(self.paned_window, text="추천 챔피언")
+        # Bottom pane: recommendations. 필터 줄 아래에 추천 라인마다 제목 달린 칸을 둔다 (틀이 한 겹이라 표 줄 수는 그대로다)
+        recommend_frame = tk.Frame(self.paned_window)
         self.paned_window.add(recommend_frame, minsize=150)
         
         # Restore saved sash position after a delay to ensure window is rendered
@@ -1617,31 +1676,55 @@ class ChampionScraperApp:
         tk.Checkbutton(filter_frame, text="내 챔피언만", variable=self.my_champions_only_var).pack(side="left", padx=(10, 0))
         # 나를 뺀 아군 AP 딜러가 AP_WARNING_COUNT 명 이상이면(경고와 같은 조건) 추천에서 AP 딜러를 뺀다
         self.exclude_ap_var = tk.BooleanVar(value=self.ui_settings.get("exclude_ap_when_team_ap") is True)
-        self.exclude_ap_var.trace_add("write", lambda *_: self._on_exclude_ap_changed())
+        self.exclude_ap_var.trace_add("write", lambda *_: self._on_option_changed("exclude_ap_when_team_ap", self.exclude_ap_var))
         tk.Checkbutton(filter_frame, text=f"아군 AP {AP_WARNING_COUNT}명 이상이면 AP 제외",
                        variable=self.exclude_ap_var).pack(side="left", padx=(10, 0))
+        # 우리팀 바텀·서포터가 둘 다 비어 있는 동안 두 라인의 표 대신 원딜 + 서포터 조합 표를 보여 준다
+        self.bottom_duo_var = tk.BooleanVar(value=self.ui_settings.get("bottom_duo") is True)
+        self.bottom_duo_var.trace_add("write", lambda *_: self._on_option_changed("bottom_duo", self.bottom_duo_var))
+        tk.Checkbutton(filter_frame, text="바텀 듀오 조합", variable=self.bottom_duo_var).pack(side="left", padx=(10, 0))
 
-        columns = ("챔피언", "태그", "최종 점수", "시너지", "카운터")
-        self.recommend_tree = ttk.Treeview(recommend_frame, columns=columns, show="headings", height=8)
-        for col in columns:
-            self.recommend_tree.heading(col, text=col)
-            self.recommend_tree.column(col, anchor="center")
-        self.recommend_tree.column("챔피언", anchor="w", width=100)
-        self.recommend_tree.column("태그", anchor="w", width=50)
-        self.recommend_tree.column("최종 점수", width=10)
-        self.recommend_tree.column("시너지", width=500)
-        self.recommend_tree.column("카운터", width=500)
-        scroll = ttk.Scrollbar(recommend_frame, orient="vertical", command=self.recommend_tree.yview)
-        scroll.pack(side="right", fill="y")
-        self.recommend_tree.configure(yscrollcommand=scroll.set)
-        self.recommend_tree.pack(fill="both", expand=True)
         action_frame = tk.Frame(recommend_frame)
-        action_frame.pack(fill="x", padx=5, pady=(5, 5))
+        action_frame.pack(side="bottom", fill="x", padx=5, pady=(5, 5))
         tk.Button(
             action_frame,
             text="선택 챔피언 제외",
             command=self.ignore_selected_recommendations
         ).pack(side="right")
+        panels = tk.Frame(recommend_frame)
+        panels.pack(fill="both", expand=True)
+        panels.grid_rowconfigure(0, weight=1)
+        for column in range(2):
+            panels.grid_columnconfigure(column, weight=1, uniform="panel")
+        self.lane_panels = [self._create_recommend_panel(panels, LANE_TABLE_COLUMNS) for _ in range(2)]
+        self.duo_panel = self._create_recommend_panel(panels, DUO_TABLE_COLUMNS)
+        self._panel_layout = None  # 지금 놓인 칸들. 배치가 바뀔 때만 다시 놓는다
+        self.update_banpick_recommendations()
+
+    def _create_recommend_panel(self, parent, columns):
+        """제목 달린 추천 칸 하나: {"frame", "tree", "columns"}. 놓는 일은 update_banpick_recommendations 가 한다."""
+        frame = tk.LabelFrame(parent, text="추천 챔피언")
+        tree = ttk.Treeview(frame, columns=tuple(columns), show="headings", height=8)
+        for index, col in enumerate(columns):
+            tree.heading(col, text=col)
+            tree.column(col, anchor="w" if index < 2 else "center")
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        scroll.pack(side="right", fill="y")
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(fill="both", expand=True)
+        return {"frame": frame, "tree": tree, "columns": columns}
+
+    @staticmethod
+    def panel_title(panel, title=None):
+        """칸 제목을 읽거나 바꾼다. 테마 장식(center_art.decorate)이 제목을 그림 달린 Label 로 바꿔 두므로 그쪽을 고친다."""
+        frame = panel["frame"]
+        label = frame.nametowidget(frame.cget("labelwidget")) if frame.cget("labelwidget") else None
+        if title is None:
+            return (label.cget("text") if label else frame.cget("text")).strip()
+        if label:
+            label.configure(text=" " + title)
+        else:
+            frame.configure(text=title)
 
     def manual_client_import(self):
         if not self.client_sync_supported or not self.client_watcher:
@@ -1843,8 +1926,9 @@ class ChampionScraperApp:
 
     def ignore_selected_recommendations(self):
         if self.ignore_tab:
-            selection = self.recommend_tree.selection()
-            self.ignore_tab.ignore_selected_recommendations(selection)
+            # 어느 라인 칸에서 고른 줄이든 뺀다. 조합 표의 줄은 둘 중 누구를 뺄지 알 수 없어 다루지 않는다
+            names = [panel["tree"].item(item, "values")[0] for panel in self.lane_panels for item in panel["tree"].selection()]
+            self.ignore_tab.ignore_selected_recommendations(names)
 
     def persist_ignored_champions(self):
         canonical_names = []
@@ -1854,6 +1938,8 @@ class ChampionScraperApp:
         save_ignored_champion_names(canonical_names)
 
     def on_ignore_list_updated(self):
+        if hasattr(self, "stats_tab"):
+            self.stats_tab.refresh_styles()
         # Update caches if necessary (not directly exposed now, managed by tabs)
         # But wait, counter_synergy_tab has caches.
         if self.counter_synergy_tab:
@@ -1877,13 +1963,15 @@ class ChampionScraperApp:
         for idx in range(5):
             slot_frame = tk.Frame(column, highlightthickness=1, padx=6, pady=6)  # 테두리 색은 apply_theme 의 *Frame.highlightBackground
             slot_frame.pack(fill="x", pady=4)
-            
+
+            title_label = tk.Label(slot_frame, text=f"슬롯 {idx + 1}", font=(TITLE_FONT, 10))
+            title_label.grid(row=0, column=0, sticky="w")
+
             # 슬롯 프레임의 컬럼 가중치 설정 (가로 크기 최적화)
-            slot_frame.grid_columnconfigure(0, weight=1)  # entry 영역 확장
+            # 제목이 차례 표시(TURN_SLOT_MARKS)로 바뀌어도 열이 넓어지지 않게, 수동 체크박스 왼쪽에 두던 여백 10px 을 제목 칸에 준다
+            slot_frame.grid_columnconfigure(0, weight=1, minsize=title_label.winfo_reqwidth() + 10)  # entry 영역 확장
             slot_frame.grid_columnconfigure(2, weight=0)  # lane_box 영역 (고정 크기)
             slot_frame.grid_columnconfigure(4, weight=0)  # search_button 영역 (고정 크기)
-
-            tk.Label(slot_frame, text=f"슬롯 {idx + 1}", font=(TITLE_FONT, 10)).grid(row=0, column=0, sticky="w")
             
             # Manual Checkbox
             manual_var = tk.BooleanVar(value=False)
@@ -1892,7 +1980,7 @@ class ChampionScraperApp:
                 text="수동",
                 variable=manual_var
             )
-            manual_check.grid(row=0, column=1, padx=(10, 0), sticky="e")
+            manual_check.grid(row=0, column=1, sticky="e")
 
             # Exclude Checkbox
             exclude_var = tk.BooleanVar(value=False)
@@ -1931,6 +2019,8 @@ class ChampionScraperApp:
             slot = {
                 "side": side_key,
                 "index": idx,
+                "frame": slot_frame,
+                "title_label": title_label,
                 "entry": entry,
                 "lane": lane_box,
                 "button": search_button,
@@ -2050,9 +2140,17 @@ class ChampionScraperApp:
         if self.client_watcher:
             self.client_watcher.stop()
         self._set_client_status("클라이언트 연동 꺼짐")
+        self._set_pick_turn(None)
+
+    def _set_pick_turn(self, turn):
+        if turn != self.pick_turn:
+            self.pick_turn = turn
+            self.update_banpick_recommendations()
 
     def handle_client_snapshot(self, snapshot, _message=None):
         if not snapshot:
+            # 픽창이 사라졌다 (게임 시작, 닷지): 슬롯은 남기고 차례 표시만 지운다
+            self.root.after(0, lambda: self._set_pick_turn(None))
             return
         self.root.after(0, lambda: self._apply_snapshot_and_status(snapshot))
 
@@ -2081,6 +2179,8 @@ class ChampionScraperApp:
 
     def _apply_snapshot_and_status(self, snapshot):
         changed = self._apply_client_snapshot(snapshot)
+        # 차례는 감시 스레드가 계속 새로 읽어 줄 때만 따라간다 (자동 동기화를 끈 직후에 도착한 응답의 차례는 버린다)
+        self._set_pick_turn(snapshot.get("turn") if self.client_sync_var.get() else None)
         phase = snapshot.get("phase")
         
         # 자동 동기화 상태에서도 phase가 없을 때 메시지 구체화
@@ -2100,6 +2200,12 @@ class ChampionScraperApp:
         self._set_client_status(status)
 
     def _apply_client_snapshot(self, snapshot):
+        # 클라이언트가 알려 주는 내 포지션이 바뀌면(새 판, 포지션 스왑) 나의 라인을 거기에 맞춘다.
+        # 값이 그대로인 동안은 건드리지 않아서, 그 판에서 손으로 바꾼 라인은 남는다
+        local = (snapshot.get("gameId"), snapshot.get("localLane"))
+        if all(local) and local != self._synced_local_lane:
+            self._synced_local_lane = local
+            self.my_lane_var.set(local[1])
         allies = self._normalize_client_entries(snapshot.get("allies", []))
         enemies = self._normalize_client_entries(snapshot.get("enemies", []))
         changed = False
@@ -2146,7 +2252,9 @@ class ChampionScraperApp:
                 "isLocalPlayer": is_local_player,
                 "pickTurn": entry.get("pickTurn", 0), # Preserve data
                 "cellId": entry.get("cellId"),       # Preserve data
-                "assignedPosition": entry.get("assignedPosition") # Preserve data
+                "assignedPosition": entry.get("assignedPosition"), # Preserve data
+                # 클라이언트가 준 포지션인지 (없으면 _resolve_lane_conflicts_by_pick_rate 가 픽률로 추정해 채운다)
+                "positionFromClient": bool(entry.get("assignedPosition"))
             })
         return normalized_entries
 
@@ -2429,6 +2537,18 @@ class ChampionScraperApp:
                 changed |= self._populate_slot_from_client(slot, entries[idx])
             else:
                 changed |= self._clear_slot_from_client(slot)
+        if side_key == "allies":
+            # 포지션 스왑으로 채워진 슬롯이 다른 슬롯의 라인을 가져가면 그 라인이 둘이 되고 하나가 사라진다:
+            # 겹친 빈 슬롯에 사라진 라인을 돌려줘서 차례의 라인을 가진 슬롯이 늘 있게 한다
+            seen = set()
+            missing = [lane for lane in LANES if lane not in {slot["lane"].get() for slot in slots}]
+            for slot in sorted(slots, key=lambda slot: not slot["entry"].get()):  # 채워진 슬롯이 라인을 지킨다
+                lane = slot["lane"].get()
+                if lane in seen and missing and not slot["entry"].get():
+                    slot["lane"].set(missing.pop(0))
+                    self._update_slot_lane_cache(slot)
+                    changed = True
+                seen.add(slot["lane"].get())
         return changed
 
     def _populate_slot_from_client(self, slot, entry):
@@ -2451,20 +2571,28 @@ class ChampionScraperApp:
             if lane_value in LANES:
                 self.my_lane_var.set(lane_value)
         
+        is_manual = slot.get("manual_var") and slot.get("manual_var").get()
+        # 클라이언트가 알려 준 우리팀 포지션. 상대팀과 포지션 없는 방의 값은 픽률로 추정한 것이라 여기서 쓰지 않는다
+        client_lane = None
+        if slot.get("side") == "allies" and entry.get("positionFromClient"):
+            client_lane = (entry.get("assignedPosition") or "").lower().replace("utility", "support")
+
         if slot_canonical and normalized and slot_canonical.lower() == normalized:
             slot["client_last_champion"] = normalized
-            return False
-        
+            # 챔피언은 그대로인데 클라이언트의 포지션이 바뀌었으면(포지션 스왑) 아래에서 슬롯의 라인을 고친다.
+            # 클라이언트 값이 그대로면 손으로 바꾼 라인을 둔다
+            last_lane = slot.get("client_last_lane")
+            if is_manual or client_lane not in LANES or not last_lane or client_lane == last_lane:
+                return False
+
         widget = slot.get("entry")
         if widget:
             widget.delete(0, tk.END)
             widget.insert(0, display)
-        
+
         # LCU assignedPosition handling
         assigned_position = entry.get("assignedPosition")
         target_lane = None
-        
-        is_manual = slot.get("manual_var") and slot.get("manual_var").get()
         
         if assigned_position and not is_manual:
             assigned_position = assigned_position.lower()
@@ -2527,6 +2655,7 @@ class ChampionScraperApp:
         success = self.perform_banpick_search(slot, auto_trigger=True, force_lane=target_lane)
         if success:
             slot["client_last_champion"] = normalized or (canonical.lower() if isinstance(canonical, str) else canonical)
+            slot["client_last_lane"] = client_lane
         return success
 
     def _clear_slot_from_client(self, slot):
@@ -2534,6 +2663,7 @@ class ChampionScraperApp:
             return False
         self.clear_banpick_slot(slot, reset_lane=False, suppress_update=True)
         slot["client_last_champion"] = None
+        slot["client_last_lane"] = None
         return True
 
     def _set_client_status(self, message):
@@ -3147,15 +3277,17 @@ class ChampionScraperApp:
         
         return "\n".join(lines)
 
-    def _ally_ap_names(self):
-        """나를 뺀 아군 AP 딜러 이름들. 내 슬롯(나의 라인 칸)은 내가 AP 를 고를지 정하는 자리라 세지 않는다."""
-        my_lane = self.my_lane_var.get()
+    def _ally_ap_names(self, lane=None):
+        """그 라인(기본은 나의 라인)을 뺀 아군 AP 딜러 이름들. 그 라인의 슬롯은 AP 를 고를지 정하는 자리라 세지 않는다."""
+        if lane is None:
+            lane = self.my_lane_var.get()
         return [slot.get("display_name") or slot["canonical_name"] for slot in self.banpick_slots.get("allies", [])
                 if slot.get("canonical_name") and slot["canonical_name"].lower() in self.ap_champions
-                and not (my_lane and (slot["lane"].get() or "").lower() == my_lane)]
+                and not (lane and (slot["lane"].get() or "").lower() == lane)]
 
-    def _on_exclude_ap_changed(self):
-        self.ui_settings["exclude_ap_when_team_ap"] = self.exclude_ap_var.get()
+    def _on_option_changed(self, key, variable):
+        """추천 옵션 체크박스: 설정 파일에 저장하고 추천을 다시 계산한다."""
+        self.ui_settings[key] = variable.get()
         self._save_ui_settings()
         self.update_banpick_recommendations()
 
@@ -3227,39 +3359,189 @@ class ChampionScraperApp:
                 default_color = self.current_theme.get("score_default", "blue")
                 enemies_label.config(text="조합 점수: -", fg=default_color)
 
-    def update_banpick_recommendations(self):
-        tree = getattr(self, "recommend_tree", None)
-        if not tree:
-            return
-        for item in tree.get_children():
-            tree.delete(item)
-
+    def _recommend_lanes(self):
+        """(추천 표가 보여 줄 라인 1~2개, 차례 상태 "now"/"next"/None). 따라갈 차례가 없으면 나의 라인 하나다."""
+        turn = self.pick_turn if self.follow_pick_var.get() else None
+        if turn:
+            return turn["lanes"], turn["state"]
         my_lane = self.my_lane_var.get()
-        if not my_lane or my_lane not in LANES:
-            return
+        return ([my_lane] if my_lane in LANES else []), None
 
-        # Find the slot in allies team that matches my lane
-        target_slot = None
+    def _ally_slot(self, lane):
+        """우리팀에서 그 라인으로 보이는 슬롯 (없으면 None)"""
         for slot in self.banpick_slots.get("allies", []):
             slot_lane = slot.get("lane")
-            if slot_lane and slot_lane.get().lower() == my_lane:
-                target_slot = slot
-                break
-        
-        if not target_slot:
+            if slot_lane and slot_lane.get().lower() == lane:
+                return slot
+        return None
+
+    def _show_pick_turn(self, lanes, state):
+        """따라가는 차례를 '나의 라인' 줄의 글자와 우리팀 슬롯의 테두리·제목으로 보여 준다. state 가 None 이면 모두 되돌린다.
+
+        슬롯에는 줄이나 위젯을 더하지 않는다: 팀 열의 폭과 슬롯 높이가 그대로여야 가운데(LoL 클라이언트 자리)를 가리지 않는다."""
+        theme = self.current_theme
+        color = theme["turn_now"] if state == "now" else theme["turn_next"]
+        names = " · ".join(LANE_DISPLAY_NAMES[lane] for lane in lanes)
+        self.turn_status_label.config(text=f"{TURN_LABELS[state]}: {names}" if state else "", fg=color)
+        for side, slots in self.banpick_slots.items():
+            for slot in slots:
+                marked = bool(state) and side == "allies" and slot["lane"].get().lower() in lanes
+                # 차례인 슬롯은 테두리를 2px 색 선으로 굵히고 안쪽 여백을 1px 줄인다 (바깥 크기는 그대로)
+                slot["frame"].config(highlightbackground=color if marked else theme["border_color"],
+                                     highlightthickness=2 if marked else 1, padx=5 if marked else 6, pady=5 if marked else 6)
+                slot["title_label"].config(text=TURN_SLOT_MARKS[state] if marked else f"슬롯 {slot['index'] + 1}",
+                                           fg=color if marked else theme["fg_color"])
+
+    def update_banpick_recommendations(self):
+        if not getattr(self, "duo_panel", None):
             return
-        
-        # My lane is always in the allies team
+        lanes, state = self._recommend_lanes()
+        self._show_pick_turn(lanes, state)
+        # 조합 표는 추천 라인에 바텀이나 서포터가 있고 우리팀의 두 슬롯이 모두 비어 있는 동안만 쓴다.
+        # 한 명이라도 챔피언을 올리면 그 챔피언과의 시너지가 들어가는 한 라인 표로 돌아간다
+        duo = (self.bottom_duo_var.get() and any(lane in DUO_PARTNER for lane in lanes)
+               and all(slot is not None and not slot.get("canonical_name") for slot in map(self._ally_slot, DUO_PARTNER)))
+        units = list(dict.fromkeys("duo" if duo and lane in DUO_PARTNER else lane for lane in lanes))
+        half = len(units) == 2
+        turn_label = f" · {TURN_LABELS[state]}" if state else ""
+        free_panels = iter(self.lane_panels)
+        shown = []  # [(칸, 제목, 줄들)]: 픽 순서대로 왼쪽부터
+        for unit in units:
+            if unit == "duo":
+                shown.append((self.duo_panel, "바텀 듀오 조합" + turn_label, self._duo_rows()))
+            else:
+                rows, note = self._lane_rows(unit, 1 if half else 2)
+                shown.append((next(free_panels), (LANE_DISPLAY_NAMES[unit] + turn_label if state else "추천 챔피언") + note, rows))
+        if not shown:
+            shown.append((self.lane_panels[0], "추천 챔피언", []))
+
+        layout = [(id(panel), half) for panel, _, _ in shown]
+        if layout != self._panel_layout:
+            self._panel_layout = layout
+            for panel in (*self.lane_panels, self.duo_panel):
+                panel["frame"].grid_forget()
+            for column, (panel, _, _) in enumerate(shown):
+                for name, widths in panel["columns"].items():
+                    panel["tree"].column(name, width=widths[half])
+                panel["tree"].configure(displaycolumns=[name for name in panel["columns"]
+                                                        if not (half and name in DUO_DETAIL_COLUMNS)])
+                panel["frame"].grid(row=0, column=column, columnspan=1 if half else 2, sticky="nsew")
+        # 보이지 않는 칸도 비운다: 남은 선택이 '선택 챔피언 제외'에 걸리면 안 된다
+        for panel in (*self.lane_panels, self.duo_panel):
+            for item in panel["tree"].get_children():
+                panel["tree"].delete(item)
+        for panel, title, rows in shown:
+            self.panel_title(panel, title)
+            for values in rows:
+                panel["tree"].insert("", "end", values=values)
+
+        # 총 조합 점수 업데이트
+        self.update_team_total_scores()
+        # 모든 슬롯의 점수 표시 업데이트
+        self._update_all_slot_scores()
+
+    def _sample_thresholds(self):
+        """(최소 게임 수, 최소 픽률): 통계 한 칸은 둘 중 하나를 넘어야 쓴다. 추천 표 필터 줄에 적은 값이다."""
+        return (max(self.parse_int(self.recommend_min_games_entry.get()), 0),
+                max(self.parse_float(self.recommend_pick_rate_entry.get()), 0.0))
+
+    def _is_candidate(self, champ_name, lane, selected_lowers, exclude_ap):
+        """그 라인의 추천 칸에 올릴 수 있는 챔피언인지."""
+        # 목록 이름과 슬롯 이름이 다른 챔피언(Renata Glasc/renata, Nunu & Willump/nunu)도 걸러지게 정식 이름으로도 비교한다
+        canonical_name = self.resolve_champion_name(champ_name)
+        if champ_name.lower() in selected_lowers or (canonical_name and canonical_name.lower() in selected_lowers):
+            return False
+        # 밴된 챔피언은 추천 목록에서 제외
+        if self.is_champion_banned(champ_name):
+            return False
+        if self.my_champions_only_var.get() and lane == self.my_lane_var.get():
+            # 내 챔피언만 추천: 내 챔피언 탭에서 이 라인에 넣어 둔 챔피언만 남긴다 (직접 넣었으니 제외 목록보다 우선).
+            # 내가 뛰는 라인의 칸에만 건다: 따라가기로 보는 다른 라인은 친구가 고르는 자리다
+            if (canonical_name or champ_name).lower() not in self.my_champions[lane]:
+                return False
+        elif self.is_champion_ignored(champ_name):
+            return False
+        if exclude_ap and (canonical_name or champ_name).lower() in self.ap_champions:
+            return False
+        # 데이터 파일 존재 여부 확인 (추천 목록에서도 제외)
+        return self._check_champion_data_exists(champ_name, lane)
+
+    def _pre_pick_rows(self, lane):
+        """그 라인의 선픽 카드 순위 (선픽 카드 탭과 같은 점수): 보드가 비어 추천 점수를 낼 통계가 없을 때 추천 표에 대신 보여 준다."""
+        name = self.format_display_name
+        ranked = sorted(((win, champion, opponent, ban) for champion, (win, opponent, ban) in self.pre_pick_worst.get(lane, {}).items()
+                         if self._is_candidate(champion, lane, set(), False)), key=lambda row: row[0], reverse=True)
+        return [(name(champion), RECOMMEND_PRE_PICK_TAG if win >= PRE_PICK_MIN_WIN_RATE else "-", f"{win:.2f}", "-",
+                 f"밴 {name(ban)} → {name(opponent)}") for win, champion, opponent, ban in ranked[:RECOMMEND_ROW_LIMIT]]
+
+    def _duo_rows(self):
+        """바텀 듀오 조합 표의 줄들. 원딜과 서포터 각각의 추천 점수(아군 시너지 + 상대 카운터)에 둘의 듀오 승률을
+        시너지 한 항으로 더하고, 두 점수의 평균(조합 점수)이 높은 순으로 올린다."""
+        min_games, pick_rate_override = self._sample_thresholds()
+        sides = {}  # 라인: ({정식 이름: 점수 재료}, 이미 뽑힌 이름들, AP 를 뺄지, 듀오 승률에 줄 가중치)
+        for lane, partner_lane in DUO_PARTNER.items():
+            scores, selected_lowers, _, _ = self._score_lane(lane, self._ally_slot(lane), 1)
+            by_name = {}
+            for champ_name, components in scores.items():
+                by_name.setdefault((self.resolve_champion_name(champ_name) or champ_name).lower(), components)
+            # AP 제외는 원딜 쪽에만 건다 (팀의 주 피해 유형을 정하는 자리)
+            exclude_ap = lane == "bottom" and self.exclude_ap_var.get() and len(self._ally_ap_names(lane)) >= AP_WARNING_COUNT
+            sides[lane] = (by_name, selected_lowers, exclude_ap, self.get_lane_weight(lane, partner_lane, "synergy"))
+        allowed = {}
+
+        def side_score(lane, champion, duo_win):
+            """(점수, 근거 글자). 후보가 아니면 None"""
+            by_name, selected_lowers, exclude_ap, weight = sides[lane]
+            if (lane, champion) not in allowed:
+                allowed[lane, champion] = self._is_candidate(champion, lane, selected_lowers, exclude_ap)
+            if not allowed[lane, champion]:
+                return None
+            components = by_name.get(champion, {})
+            total = combine_scores(components.get("synergy_sum", 0.0) + duo_win * weight,
+                                   components.get("synergy_weight_sum", 0.0) + weight,
+                                   components.get("counter_sum", 0.0), components.get("counter_weight_sum", 0.0))[2]
+            reasons = [", ".join(components.get("synergy_sources", [])),
+                       "상대 " + ", ".join(components["counter_sources"]) if components.get("counter_sources") else ""]
+            return total, " · ".join(filter(None, reasons)) or "-"
+
+        pairs = []
+        for (adc, support), (duo_win, adc_sample, support_sample) in self.duo_pairs.items():
+            if adc == support or not all(games >= min_games or pick_rate >= pick_rate_override
+                                         for games, pick_rate in (adc_sample, support_sample)):
+                continue
+            adc_score = side_score("bottom", adc, duo_win)
+            support_score = adc_score and side_score("support", support, duo_win)
+            if not support_score or not adc_score[0] or not support_score[0]:
+                continue
+            games = min(adc_sample[0], support_sample[0])
+            tags = [DUO_OP_TAG] if duo_win >= HIGHLIGHT_WIN_RATE and games >= HIGHLIGHT_MIN_GAMES else []
+            if games < DUO_LOW_SAMPLE_GAMES:
+                tags.append(DUO_LOW_SAMPLE_TAG)
+            pairs.append(((adc_score[0] + support_score[0]) / 2, adc, support, ", ".join(tags) or "-",
+                          f"{duo_win:.1f}% ({games:,.0f}판)", adc_score, support_score))
+        pairs.sort(key=lambda pair: pair[0], reverse=True)
+
+        rows, appearances = [], Counter()
+        for total, adc, support, tag_label, duo_label, adc_score, support_score in pairs:
+            if max(appearances[adc], appearances[support]) >= DUO_MAX_ROWS_PER_CHAMPION:
+                continue
+            appearances.update((adc, support))
+            rows.append((self.format_display_name(adc), self.format_display_name(support), tag_label, f"{total:.2f}", duo_label,
+                         f"{adc_score[0]:.2f}", adc_score[1], f"{support_score[0]:.2f}", support_score[1]))
+            if len(rows) == RECOMMEND_ROW_LIMIT:
+                break
+        return rows
+
+    def _score_lane(self, target_lane, target_slot, decimals=2):
+        """보드에 올라온 챔피언들의 통계로 그 라인 후보들의 점수 재료를 모은다.
+
+        ({후보: 시너지·카운터 합과 근거}, 다른 슬롯에 이미 있는 이름들, 같은 라인 상대의 카운터 목록, {짝 라인: 그 아군의 시너지 목록})
+        decimals: 근거에 적는 승률의 소수 자리 (칸이 좁으면 1)"""
+        # 추천을 받는 자리는 늘 우리팀이다
         side_key = "allies"
-        target_lane = my_lane
 
         scores = {}
-        pick_rate_override = (
-            self.parse_float(self.recommend_pick_rate_entry.get())
-            if hasattr(self, "recommend_pick_rate_entry") else BANPICK_PICK_RATE_OVERRIDE
-        )
-        if pick_rate_override < 0:
-            pick_rate_override = 0.0
+        min_games, pick_rate_override = self._sample_thresholds()
 
         def ensure_score_entry(champion):
             entry = scores.get(champion)
@@ -3316,10 +3598,6 @@ class ChampionScraperApp:
                 if canon:
                     selected_lowers.add(canon.lower())
 
-        min_games = self.parse_int(self.recommend_min_games_entry.get()) if hasattr(self, "recommend_min_games_entry") else BANPICK_MIN_GAMES_DEFAULT
-        if min_games < 0:
-            min_games = 0
-
         def is_shown_in(slot, lane):
             """보드에 그 라인으로 보이고, 불러온 데이터도 그 라인 것인 슬롯인지 (라인만 바꾸고 다시 검색하지 않은 슬롯은 아니다)."""
             lane_box = slot.get("lane")
@@ -3369,7 +3647,7 @@ class ChampionScraperApp:
                 if value >= SYNERGY_OP_THRESHOLD:
                     components["has_op_synergy"] = True
                 
-                label = f"{source_name}({value:.2f})"
+                label = f"{source_name}({value:.{decimals}f})"
                 if low_sample:
                     label = f"{WARNING_ICON} {label}"
                 components["synergy_sources"].append(label)
@@ -3424,37 +3702,30 @@ class ChampionScraperApp:
                     components["all_counter_under_50"] = False
                 
                 display_val = value # This is My Score
-                label = f"{source_name}({display_val:.2f})"
+                label = f"{source_name}({display_val:.{decimals}f})"
                 if low_sample:
                     label = f"{WARNING_ICON} {label}"
                 components["counter_sources"].append(label)
 
+        return scores, selected_lowers, counter_rank_entries, synergy_rank_entries
 
+    def _lane_rows(self, target_lane, decimals=2):
+        """(그 라인 추천 표의 줄들, 칸 제목에 덧붙일 말)"""
+        target_slot = self._ally_slot(target_lane)
+        if not target_slot:
+            return [], ""
+        if not any(slot.get("canonical_name") for slots in self.banpick_slots.values() for slot in slots if slot is not target_slot):
+            # 보드가 비어 있으면(밴 단계, 첫 픽) 점수를 낼 통계가 없다: 표를 비워 두지 않고 선픽 카드 순위를 보여 준다
+            return self._pre_pick_rows(target_lane), " · 보드가 비어 선픽 카드 순위 (점수: 밴 하나 뒤 최저 승률 · 카운터 칸: 밴할 상대 → 그다음 상대)"
+        scores, selected_lowers, counter_rank_entries, synergy_rank_entries = self._score_lane(target_lane, target_slot, decimals)
+        partner_lanes = SYNERGY_RANK_PARTNER_LANES.get(target_lane, [])
 
         recommendations = []
-        exclude_ap = self.exclude_ap_var.get() and len(self._ally_ap_names()) >= AP_WARNING_COUNT
+        # 그 칸의 라인을 뺀 아군의 AP 딜러를 센다 (그 자리가 AP 를 고를지 정하는 중이므로)
+        exclude_ap = self.exclude_ap_var.get() and len(self._ally_ap_names(target_lane)) >= AP_WARNING_COUNT
 
         for champ_name, components in scores.items():
-            # 목록 이름과 슬롯 이름이 다른 챔피언(Renata Glasc/renata, Nunu & Willump/nunu)도 걸러지게 정식 이름으로도 비교한다
-            canonical_name = self.resolve_champion_name(champ_name)
-            if champ_name.lower() in selected_lowers or (canonical_name and canonical_name.lower() in selected_lowers):
-                continue
-            # 밴된 챔피언은 추천 목록에서 제외
-            if self.is_champion_banned(champ_name):
-                continue
-            if self.my_champions_only_var.get():
-                # 내 챔피언만 추천: 내 챔피언 탭에서 이 라인에 넣어 둔 챔피언만 남긴다 (직접 넣었으니 제외 목록보다 우선)
-                if (canonical_name or champ_name).lower() not in self.my_champions[target_lane]:
-                    continue
-            elif self.is_champion_ignored(champ_name):
-                continue
-            if exclude_ap and (canonical_name or champ_name).lower() in self.ap_champions:
-                continue
-            if components["has_low_pick_gap"]:
-                continue
-            
-            # 데이터 파일 존재 여부 확인 (추천 목록에서도 제외)
-            if not self._check_champion_data_exists(champ_name, target_lane):
+            if not self._is_candidate(champ_name, target_lane, selected_lowers, exclude_ap):
                 continue
 
             # 가중치 합으로 나눠서 정규화 (라인 간 비교 가능하게)
@@ -3464,13 +3735,13 @@ class ChampionScraperApp:
             if total == 0:
                 continue
             if components["counter_weight_sum"] > 0 and components["all_counter_under_50"]:
-                append_tag(components, RECOMMEND_FULL_COUNTER_TAG)
+                components["tags"].append(RECOMMEND_FULL_COUNTER_TAG)
             if components["all_high_sample"] and (components["synergy_weight_sum"] > 0 or components["counter_weight_sum"] > 0):
-                append_tag(components, RECOMMEND_HIGH_SAMPLE_TAG)
+                components["tags"].append(RECOMMEND_HIGH_SAMPLE_TAG)
             if components["has_op_synergy"]:
-                append_tag(components, RECOMMEND_OP_SYNERGY_TAG)
+                components["tags"].append(RECOMMEND_OP_SYNERGY_TAG)
             if self._qualifies_for_pre_pick_tag(champ_name, target_lane):
-                append_tag(components, RECOMMEND_PRE_PICK_TAG)
+                components["tags"].append(RECOMMEND_PRE_PICK_TAG)
             recommendations.append((
                 champ_name,
                 total,
@@ -3483,7 +3754,8 @@ class ChampionScraperApp:
             ))
 
         recommendations.sort(key=lambda item: item[1], reverse=True)
-        shown = recommendations[:20]
+        shown = recommendations[:RECOMMEND_ROW_LIMIT]
+        rows = []
         # 순위 태그: 표에 보이는 챔피언끼리만 순위를 매겨 태그 맨 앞에 둔다 (카운터, 시너지 순)
         candidates = {item[0] for item in shown}
         counter_ranks = self.rank_counters(counter_rank_entries, candidates)
@@ -3504,22 +3776,8 @@ class ChampionScraperApp:
             synergy_label = " / ".join(synergy_sources) if synergy_sources else "-"
             counter_label = " / ".join(counter_sources) if counter_sources else "-"
             tag_label = ", ".join(tags) if tags else "-"
-            tree.insert(
-                "",
-                "end",
-                values=(
-                    display_name,
-                    tag_label,
-                    f"{total:.2f}",
-                    synergy_label,
-                    counter_label
-                )
-            )
-        
-        # 총 조합 점수 업데이트
-        self.update_team_total_scores()
-        # 모든 슬롯의 점수 표시 업데이트
-        self._update_all_slot_scores()
+            rows.append((display_name, tag_label, f"{total:.2f}", synergy_label, counter_label))
+        return rows, ""
 
     def _resolve_canonical_for_dataset(self, champion_name: str | None) -> str | None:
         if not champion_name:
@@ -3896,6 +4154,7 @@ class ChampionScraperApp:
         self._refresh_all_widgets()
         self.center_art.schedule()
         self.center_art.paint()
+        self._show_pick_turn(*self._recommend_lanes())  # 차례 표시 색은 위 갱신이 기본색으로 덮는다
 
         # 조합 점수 및 추천 목록 색상 갱신
         self.update_team_total_scores()

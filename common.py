@@ -1,3 +1,4 @@
+import ctypes
 import tkinter as tk
 import re
 import os
@@ -35,6 +36,13 @@ def resolve_resource_path(*path_parts: str) -> str:
             return candidate
 
     return candidates[0]
+
+TITLE_FONT = "Jua"  # 탭·묶음 제목·버튼에 쓰는 둥근 글꼴 (assets/Jua-Regular.ttf, SIL OFL)
+try:
+    # FR_PRIVATE(0x10): 시스템에 설치하지 않고 이 프로그램에서만 쓴다
+    ctypes.windll.gdi32.AddFontResourceExW(resolve_resource_path("assets", "Jua-Regular.ttf"), 0x10, 0)
+except AttributeError:  # Windows 가 아니면 Tk 가 기본 글꼴로 대신한다
+    pass
 
 class AutocompletePopup:
     def __init__(self, entry_widget, values_provider, on_select=None, max_results=8):
@@ -237,7 +245,9 @@ class AutocompletePopup:
 
 class ScoreTooltip:
     """마우스 호버 시 점수 계산 상세 정보를 표시하는 툴팁"""
-    
+    bg_color = "#FFF6DC"  # 모든 툴팁이 함께 쓰는 색: 테마를 적용할 때 바뀐다 (lobby_manager.apply_theme)
+    fg_color = "#2A1E4A"
+
     def __init__(self, widget, text_provider):
         """
         widget: 툴팁을 표시할 위젯
@@ -252,16 +262,7 @@ class ScoreTooltip:
         self.widget.bind("<Enter>", self._on_enter, add="+")
         self.widget.bind("<Leave>", self._on_leave, add="+")
         self.widget.bind("<ButtonPress>", self._on_leave, add="+")
-        
-        # 기본 테마 색상 (라이트 모드 기준)
-        self.bg_color = "#FFFDE7"
-        self.fg_color = "#2D2D2D"
-    
-    def update_theme(self, bg_color, fg_color):
-        """툴팁 테마 색상을 업데이트합니다."""
-        self.bg_color = bg_color
-        self.fg_color = fg_color
-    
+
     def _on_enter(self, event):
         self._cancel_show()
         self.show_job = self.widget.after(self.show_delay, self._show_tooltip)

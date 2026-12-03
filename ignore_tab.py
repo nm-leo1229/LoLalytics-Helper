@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, ttk
 from common import AutocompletePopup, WARNING_ICON
 
 class IgnoreTab:
@@ -35,7 +35,7 @@ class IgnoreTab:
         self.ignore_listbox.grid(row=1, column=0, columnspan=2, sticky="nsew", padx=(5, 0), pady=(0, 5))
         self.ignore_listbox.bind("<Delete>", lambda _event: self.remove_selected_ignore())
 
-        ignore_scrollbar = tk.Scrollbar(self.ignore_section, orient="vertical", command=self.ignore_listbox.yview)
+        ignore_scrollbar = ttk.Scrollbar(self.ignore_section, orient="vertical", command=self.ignore_listbox.yview)
         ignore_scrollbar.grid(row=1, column=2, sticky="ns", padx=(0, 5), pady=(0, 5))
         self.ignore_listbox.configure(yscrollcommand=ignore_scrollbar.set)
 

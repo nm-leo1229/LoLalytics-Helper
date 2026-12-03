@@ -18,6 +18,7 @@ args = [
     "--add-data=ignored_champions.json;.",
     "--add-data=ap_champions.json;.",
     "--add-data=credits.json;.",
+    "--add-data=assets;assets",
     "--icon=icon.ico",
     "--exclude-module=scraper",
     "--clean",

@@ -1,8 +1,8 @@
 import tkinter as tk
-from tkinter import messagebox, simpledialog
+from tkinter import messagebox, simpledialog, ttk
 import json
 import os
-from common import resolve_resource_path
+from common import TITLE_FONT, resolve_resource_path
 
 CREDITS_FILE = "credits.json"
 
@@ -17,7 +17,7 @@ class CreditsTab(tk.Frame):
 
     def build_ui(self):
         # Title
-        tk.Label(self, text="고마운 분들 (Contributors)", font=("Segoe UI", 14, "bold")).pack(pady=(15, 10))
+        tk.Label(self, text="고마운 분들 (Contributors)", font=(TITLE_FONT, 16)).pack(pady=(15, 10))
         
         # Listbox frame
         list_frame = tk.Frame(self)
@@ -26,7 +26,7 @@ class CreditsTab(tk.Frame):
         self.listbox = tk.Listbox(list_frame, font=("Segoe UI", 10))
         self.listbox.pack(side="left", fill="both", expand=True)
         
-        scrollbar = tk.Scrollbar(list_frame, orient="vertical", command=self.listbox.yview)
+        scrollbar = ttk.Scrollbar(list_frame, orient="vertical", command=self.listbox.yview)
         scrollbar.pack(side="right", fill="y")
         self.listbox.config(yscrollcommand=scrollbar.set)
         

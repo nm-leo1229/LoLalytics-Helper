@@ -7,11 +7,13 @@ import re
 import sys
 import subprocess
 import copy
+import ctypes
 import logging
 import webbrowser
 from pathlib import Path
 from collections import defaultdict
 from bottom_blind import STYLE_LANES, load_lane_snapshot
+from center_art import CenterArt
 from op_duos_tab import OpDuosTab
 from ignore_tab import IgnoreTab
 from my_champions_tab import MyChampionsTab, load_my_champions
@@ -31,6 +33,7 @@ from common import (
     SYNERGY_LOW_GAMES_DEFAULT,
     LOW_SAMPLE_COLOR,
     NORMAL_SAMPLE_COLOR,
+    TITLE_FONT,
     WARNING_ICON
 )
 
@@ -108,53 +111,65 @@ def load_app_version() -> str:
 
 APP_VERSION = load_app_version()
 
-# 테마 정의
+# 테마 정의 (룰루 에디션): 색은 룰루 기본 일러스트에서 골랐다 - 보라 머리, 금테 두른 모자, 숲의 초록, 픽스의 분홍빛
 THEME_LIGHT = {
     "name": "light",
-    "bg_color": "#FDF6E3",       # Creamy White
-    "fg_color": "#2D2D2D",       # Dark Gray (가독성 향상)
-    "accent_color": "#D7CCC8",   # Light Brown
-    "select_color": "#FFECB3",   # Honey
-    "button_color": "#5D4037",   # Medium Brown
-    "button_fg": "#FFFFFF",      # White
-    "button_active_bg": "#8D6E63",
-    "button_pressed_bg": "#4E342E",
+    "bg_color": "#F4EEFB",       # 픽스 날개빛 안개
+    "fg_color": "#2A1E4A",       # 룰루 머리색 잉크
+    "accent_color": "#DDD0F3",   # 연보라 (탭, 표 머리, 라인 버튼)
+    "select_color": "#E6D5FA",   # 선택한 줄
+    "highlight_color": "#F3D57C",  # 모자 금테 (선택한 탭, 내 라인)
+    "border_color": "#C7B5E6",
+    "trim_color": "#C9A44C",     # 묶음 테두리
+    "button_color": "#5B3A9B",   # 보라
+    "button_fg": "#FFFFFF",
+    "button_active_bg": "#7450B8",
+    "button_pressed_bg": "#45297A",
+    "disabled_fg": "#B9A6DC",    # 보라 버튼 위에서도 읽히는 흐린 글자
     "entry_bg": "#FFFFFF",
-    "entry_fg": "#2D2D2D",       # Dark Gray
+    "entry_fg": "#2A1E4A",
     "treeview_bg": "#FFFFFF",
-    "treeview_heading_bg": "#D7CCC8",
-    "low_sample": "#444444",
-    "normal_sample": "#2D2D2D",  # Dark Gray
-    "tooltip_bg": "#FFFDE7",
-    "tooltip_fg": "#2D2D2D",     # Dark Gray
-    "score_default": "#1976D2",  # Blue (Darker for readability)
-    "score_high": "#2E7D32",     # Green
-    "score_medium": "#F57F17",   # Orange
-    "score_low": "#C62828",      # Red
+    "treeview_heading_bg": "#DDD0F3",
+    "low_sample": "#7A6C96",
+    "normal_sample": "#2A1E4A",
+    "tooltip_bg": "#FFF6DC",
+    "tooltip_fg": "#2A1E4A",
+    "titlebar_bg": "#5B3A9B",
+    "titlebar_fg": "#FFFFFF",
+    "score_default": "#5B3A9B",
+    "score_high": "#2B7A30",     # 숲의 초록
+    "score_medium": "#9A5600",
+    "score_low": "#B3243B",      # 모자의 진홍
 }
 
 THEME_DARK = {
     "name": "dark",
-    "bg_color": "#1E1E2E",       # Dark background (Catppuccin Base)
-    "fg_color": "#CDD6F4",       # Light text (Catppuccin Text)
-    "accent_color": "#313244",   # Dark accent (Catppuccin Surface0)
-    "select_color": "#45475A",   # Selection (Catppuccin Surface1)
-    "button_color": "#89B4FA",   # Blue button (Catppuccin Blue)
-    "button_fg": "#1E1E2E",      # Dark button text
-    "button_active_bg": "#74C7EC",  # Catppuccin Sapphire
-    "button_pressed_bg": "#89DCEB",  # Catppuccin Sky
-    "entry_bg": "#313244",       # Entry background
-    "entry_fg": "#CDD6F4",       # Entry text
-    "treeview_bg": "#1E1E2E",    # Treeview background
-    "treeview_heading_bg": "#313244",
-    "low_sample": "#6C7086",     # Catppuccin Overlay0
-    "normal_sample": "#CDD6F4",  # Catppuccin Text
-    "tooltip_bg": "#313244",
-    "tooltip_fg": "#CDD6F4",
-    "score_default": "#89B4FA",  # Catppuccin Blue
-    "score_high": "#A6E3A1",     # Catppuccin Green
-    "score_medium": "#F9E2AF",   # Catppuccin Yellow
-    "score_low": "#F38BA8",      # Catppuccin Red
+    "bg_color": "#1E1730",       # 밤의 숲
+    "fg_color": "#E9E1F7",
+    "accent_color": "#382B5C",
+    "select_color": "#56408C",
+    "highlight_color": "#8E2F52",  # 모자의 진홍 (선택한 탭, 내 라인)
+    "border_color": "#4A3A75",
+    "trim_color": "#8A7036",
+    "button_color": "#6A4BB3",
+    "button_fg": "#FFFFFF",
+    "button_active_bg": "#8263C9",
+    "button_pressed_bg": "#553A96",
+    "disabled_fg": "#CDC0EE",
+    "entry_bg": "#2B2145",
+    "entry_fg": "#E9E1F7",
+    "treeview_bg": "#241B3A",
+    "treeview_heading_bg": "#382B5C",
+    "low_sample": "#8D80A8",
+    "normal_sample": "#E9E1F7",
+    "tooltip_bg": "#382B5C",
+    "tooltip_fg": "#E9E1F7",
+    "titlebar_bg": "#2B2145",
+    "titlebar_fg": "#E9E1F7",
+    "score_default": "#B79CF0",
+    "score_high": "#A9D86E",     # 숲의 초록
+    "score_medium": "#F2C864",   # 금테
+    "score_low": "#FF8FA3",
 }
 
 BANPICK_DEFAULT_LANES = ['jungle', 'bottom', 'support', 'middle', 'top']
@@ -1155,7 +1170,7 @@ def diagnose_lcu_connection():
 class ChampionScraperApp:
     def __init__(self, root):
         self.root = root
-        self.root.title(f"TtimoTtabbong {APP_VERSION}")
+        self.root.title(f"TtimoTtabbong {APP_VERSION} (룰루 에디션)")
         try:
             self.root.iconbitmap("icon.ico")
         except tk.TclError:
@@ -1276,6 +1291,7 @@ class ChampionScraperApp:
         
         # Initialize other tabs
         self.counter_synergy_tab = CounterSynergyTab(self.notebook, self)
+        self.counter_synergy_tab.update_tree_colors(self.current_theme["low_sample"], self.current_theme["normal_sample"])
         self.op_duos_tab = OpDuosTab(self.notebook, self, DATA_DIR)
         self.ignore_tab = IgnoreTab(self.notebook, self)
         self.my_champions_tab = MyChampionsTab(self.notebook, self)
@@ -1286,6 +1302,7 @@ class ChampionScraperApp:
         # Weight settings tab
         self.weight_settings_tab = WeightSettingsTab(self.notebook, self)
         self.stats_tab = add_stats_tab(self.notebook, self)  # 라인별 설계는 초기화 때 한 번 계산한다
+        self.center_art.decorate(self.notebook)
 
     def apply_theme(self, theme=None):
         """현재 테마 또는 지정된 테마를 적용합니다."""
@@ -1306,10 +1323,10 @@ class ChampionScraperApp:
         button_active_bg = t["button_active_bg"]
         button_pressed_bg = t["button_pressed_bg"]
         
-        # 다크모드에서 비활성화 버튼 색상 조정
+        border_color = t["border_color"]
+        highlight_color = t["highlight_color"]
+        disabled_fg = t["disabled_fg"]
         is_dark = t["name"] == "dark"
-        disabled_bg = "#45475A" if is_dark else "#E0E0E0"
-        disabled_fg = "#6C7086" if is_dark else "#5D4037"
         
         # Configure standard Tk widgets via option database
         self.root.option_add("*Background", bg_color)
@@ -1326,16 +1343,37 @@ class ChampionScraperApp:
         self.root.option_add("*Label.Background", bg_color)
         self.root.option_add("*Label.Foreground", fg_color)
         self.root.option_add("*Frame.Background", bg_color)
-        self.root.option_add("*LabelFrame.Background", bg_color)
-        self.root.option_add("*LabelFrame.Foreground", fg_color)
         self.root.option_add("*Checkbutton.Background", bg_color)
         self.root.option_add("*Checkbutton.Foreground", fg_color)
-        self.root.option_add("*Checkbutton.selectColor", accent_color)
-        self.root.option_add("*Radiobutton.Background", bg_color)
+        self.root.option_add("*Checkbutton.selectColor", entry_bg)
+        self.root.option_add("*Radiobutton.Background", accent_color)  # 라인 버튼: 고르면 highlight_color 로 칠해진다
         self.root.option_add("*Radiobutton.Foreground", fg_color)
-        self.root.option_add("*Radiobutton.selectColor", accent_color)
+        self.root.option_add("*Radiobutton.selectColor", highlight_color)
+        for pattern, value in {
+            "*Button.font": f"{TITLE_FONT} 10", "*Radiobutton.font": f"{TITLE_FONT} 10",
+            "*Labelframe.font": f"{TITLE_FONT} 10",
+            # 입체 테두리 대신 한 줄 선. 안쪽 여백(padX·padY)은 테두리를 뺀 만큼 더해 위젯 크기를 그대로 둔다
+            "*Button.relief": "flat", "*Button.borderWidth": 0, "*Button.padX": 2, "*Button.padY": 2,
+            "*Button.highlightThickness": 1, "*Button.highlightBackground": bg_color,  # 붙어 있는 버튼 사이의 틈
+            "*Button.highlightColor": highlight_color,
+            "*Radiobutton.offRelief": "flat", "*Radiobutton.borderWidth": 0,
+            "*Radiobutton.padX": 3, "*Radiobutton.padY": 3,
+            "*Entry.relief": "flat", "*Entry.borderWidth": 1, "*Entry.highlightThickness": 1,
+            "*Entry.highlightBackground": border_color, "*Entry.highlightColor": button_color,
+            "*Entry.insertBackground": entry_fg,
+            "*Listbox.relief": "flat", "*Listbox.borderWidth": 0, "*Listbox.highlightThickness": 1,
+            "*Listbox.highlightBackground": border_color, "*Listbox.highlightColor": border_color,
+            "*Listbox.selectBackground": select_color, "*Listbox.selectForeground": fg_color,
+            "*Listbox.activeStyle": "none",
+            "*Labelframe.relief": "flat", "*Labelframe.borderWidth": 1, "*Labelframe.highlightThickness": 1,
+            "*Labelframe.highlightBackground": t["trim_color"],
+            "*Frame.highlightBackground": border_color,  # 슬롯 칸의 테두리
+        }.items():
+            self.root.option_add(pattern, value)
         
         self.root.configure(bg=bg_color)
+        self.dashboard_tab.configure(bg=bg_color)  # 테마를 적용하기 전에 만들어진 프레임
+        ScoreTooltip.bg_color, ScoreTooltip.fg_color = t["tooltip_bg"], t["tooltip_fg"]
         
         # Configure TTK styles
         style = ttk.Style(self.root)
@@ -1346,27 +1384,38 @@ class ChampionScraperApp:
         style.configure("TLabel", background=bg_color, foreground=fg_color)
         style.configure("TButton", background=button_color, foreground=button_fg, borderwidth=1)
         style.map("TButton",
-            background=[("pressed", button_pressed_bg), ("active", button_active_bg), ("disabled", disabled_bg)],
+            background=[("pressed", button_pressed_bg), ("active", button_active_bg)],
             foreground=[("pressed", button_fg), ("active", button_fg), ("disabled", disabled_fg)]
         )
-        style.configure("TNotebook", background=bg_color, tabposition='n')
-        style.configure("TNotebook.Tab", background=accent_color, foreground=fg_color, padding=[10, 2])
+        # clam 의 회색 입체 테두리(bordercolor·lightcolor·darkcolor)를 테마 색으로 맞춘다
+        style.configure("TNotebook", background=bg_color, tabposition='n',
+                        bordercolor=border_color, lightcolor=bg_color, darkcolor=bg_color)
+        style.configure("TNotebook.Tab", background=accent_color, foreground=fg_color, padding=[12, 1],
+                        font=(TITLE_FONT, 11),
+                        bordercolor=border_color, lightcolor=accent_color, darkcolor=accent_color)
         style.map("TNotebook.Tab",
-            background=[("selected", select_color)],
+            background=[("selected", highlight_color)],
+            lightcolor=[("selected", highlight_color)],
             foreground=[("selected", fg_color)]
         )
         style.configure("Treeview", 
             background=treeview_bg,
             foreground=fg_color,
             fieldbackground=treeview_bg,
-            borderwidth=0
+            borderwidth=0,
+            bordercolor=border_color, lightcolor=border_color, darkcolor=border_color
         )
         style.configure("Treeview.Heading", 
             background=treeview_heading_bg, 
             foreground=fg_color,
-            font=("Segoe UI", 9, "bold")
+            font=(TITLE_FONT, 10),
+            relief="flat"
         )
+        style.map("Treeview.Heading", background=[("active", border_color)])
         style.map("Treeview", background=[("selected", select_color)], foreground=[("selected", fg_color)])
+        style.configure("TScrollbar", background=accent_color, troughcolor=bg_color, arrowcolor=fg_color,
+                        bordercolor=bg_color, lightcolor=accent_color, darkcolor=accent_color, gripcount=0)
+        style.map("TScrollbar", background=[("active", border_color)])
         
         # TCombobox 스타일 (다크모드 호환)
         style.configure("TCombobox",
@@ -1374,7 +1423,9 @@ class ChampionScraperApp:
             foreground=entry_fg,
             fieldbackground=entry_bg,
             selectbackground=select_color,
-            selectforeground=fg_color
+            selectforeground=fg_color,
+            arrowcolor=entry_fg,
+            bordercolor=border_color, lightcolor=entry_bg, darkcolor=entry_bg
         )
         style.map("TCombobox",
             fieldbackground=[("readonly", entry_bg)],
@@ -1399,6 +1450,16 @@ class ChampionScraperApp:
                 self.theme_toggle_button.config(text="☀️ 라이트")
             else:
                 self.theme_toggle_button.config(text="🌙 다크")
+
+        # 창 제목 표시줄도 테마 색으로 (Windows 11 에서만 되고, 다른 환경에서는 그대로 둔다)
+        try:
+            frame_handle = int(self.root.wm_frame(), 16)
+            for attribute, key in ((35, "titlebar_bg"), (36, "titlebar_fg")):  # DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR
+                red, green, blue = (channel >> 8 for channel in self.root.winfo_rgb(t[key]))
+                ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                    frame_handle, attribute, ctypes.byref(ctypes.c_int(blue << 16 | green << 8 | red)), 4)
+        except (AttributeError, OSError):
+            pass
 
 
     def build_dashboard_tab(self):
@@ -1488,7 +1549,9 @@ class ChampionScraperApp:
         ).pack(side="left", padx=10)
         
         # Create PanedWindow for resizable layout
-        self.paned_window = tk.PanedWindow(self.dashboard_tab, orient=tk.VERTICAL, sashrelief=tk.RAISED, sashwidth=5)
+        # 구분선은 PanedWindow 의 배경이 비쳐 보이는 띠다
+        self.paned_window = tk.PanedWindow(self.dashboard_tab, orient=tk.VERTICAL, sashwidth=5,
+                                           bg=self.current_theme["border_color"])
         self.paned_window.pack(fill="both", expand=True, padx=10, pady=10)
         
         # Top pane: slots container
@@ -1499,6 +1562,7 @@ class ChampionScraperApp:
         container.pack(fill="both", expand=True)
         container.columnconfigure(0, weight=1)
         container.columnconfigure(1, weight=1)
+        self.center_art = CenterArt(container, self)
 
         tk.Button(
             top_pane,
@@ -1511,7 +1575,7 @@ class ChampionScraperApp:
         
         right_column, right_total_label, right_ban_label = self._create_banpick_column(container, "상대팀", "enemies")
         right_column.grid(row=0, column=1, sticky="nse", padx=(5, 0))
-        
+
         self.team_total_labels = {
             "allies": left_total_label,
             "enemies": right_total_label
@@ -1567,7 +1631,7 @@ class ChampionScraperApp:
         self.recommend_tree.column("최종 점수", width=10)
         self.recommend_tree.column("시너지", width=500)
         self.recommend_tree.column("카운터", width=500)
-        scroll = tk.Scrollbar(recommend_frame, orient="vertical", command=self.recommend_tree.yview)
+        scroll = ttk.Scrollbar(recommend_frame, orient="vertical", command=self.recommend_tree.yview)
         scroll.pack(side="right", fill="y")
         self.recommend_tree.configure(yscrollcommand=scroll.set)
         self.recommend_tree.pack(fill="both", expand=True)
@@ -1811,7 +1875,7 @@ class ChampionScraperApp:
     def _create_banpick_column(self, parent, title, side_key):
         column = tk.LabelFrame(parent, text=title)
         for idx in range(5):
-            slot_frame = tk.Frame(column, bd=1, relief="groove", padx=6, pady=6)
+            slot_frame = tk.Frame(column, highlightthickness=1, padx=6, pady=6)  # 테두리 색은 apply_theme 의 *Frame.highlightBackground
             slot_frame.pack(fill="x", pady=4)
             
             # 슬롯 프레임의 컬럼 가중치 설정 (가로 크기 최적화)
@@ -1819,7 +1883,7 @@ class ChampionScraperApp:
             slot_frame.grid_columnconfigure(2, weight=0)  # lane_box 영역 (고정 크기)
             slot_frame.grid_columnconfigure(4, weight=0)  # search_button 영역 (고정 크기)
 
-            tk.Label(slot_frame, text=f"슬롯 {idx + 1}", font=("Segoe UI", 9, "bold")).grid(row=0, column=0, sticky="w")
+            tk.Label(slot_frame, text=f"슬롯 {idx + 1}", font=(TITLE_FONT, 10)).grid(row=0, column=0, sticky="w")
             
             # Manual Checkbox
             manual_var = tk.BooleanVar(value=False)
@@ -1917,13 +1981,13 @@ class ChampionScraperApp:
 
         # 조합 점수 레이블을 컬럼 내부 하단에 추가
         default_color = self.current_theme.get("score_default", "blue")
-        total_label = tk.Label(column, text="조합 점수: 0.00", font=("Segoe UI", 10, "bold"), fg=default_color)
+        total_label = tk.Label(column, text="조합 점수: 0.00", font=(TITLE_FONT, 11), fg=default_color)
         total_label.pack(fill="x", pady=(0, 5))
 
         if side_key == "allies":
             # AP 딜러 경고(나를 뺀 아군 AP 딜러가 2명 이상)는 "우리팀" 제목 줄 옆에 둔다: 줄을 새로 쓰면 열이 높아져 아래 버튼이 눌린다
             title_row = tk.Frame(column)
-            tk.Label(title_row, text=title).pack(side="left")
+            tk.Label(title_row, text=title, font=(TITLE_FONT, 10)).pack(side="left")
             self.ap_warning_label = tk.Label(title_row, font=("Segoe UI", 9, "bold"),
                                              fg=self.current_theme.get("score_low", "#C62828"))
             self.ap_warning_names = []
@@ -2748,6 +2812,15 @@ class ChampionScraperApp:
         self.update_team_total_scores()
         return True
     
+    def _score_style(self, score):
+        """점수에 따른 (이모지, 테마 색)"""
+        t = self.current_theme
+        if score > 102:
+            return "🟢", t["score_high"]
+        if score >= 98:
+            return "🟡", t["score_medium"]
+        return "🔴", t["score_low"]
+
     def _update_slot_score_display(self, slot):
         """슬롯의 점수를 계산하고 표시를 업데이트합니다"""
         result_var = slot.get("result_var")
@@ -2771,17 +2844,8 @@ class ChampionScraperApp:
         score, details = self.calculate_champion_score_with_details(slot)
         slot["score_details"] = details
         
-        # 점수에 따른 이모지와 색상 결정
-        if score > 102:
-            emoji = "🟢"
-            color = "#2E7D32"  # Green
-        elif score >= 98:
-            emoji = "🟡"
-            color = "#F57F17"  # Yellow/Orange
-        else:
-            emoji = "🔴"
-            color = "#C62828"  # Red
-        
+        emoji, color = self._score_style(score)
+
         result_var.set(f"{emoji} {display_name} ({selected_lane}) score: {score:.2f}")
         if result_label:
             result_label.config(fg=color)
@@ -3129,15 +3193,6 @@ class ChampionScraperApp:
             allies_win_rate = None
             enemies_win_rate = None
         
-        def get_score_style(score):
-            t = self.current_theme
-            if score > 102:
-                return "🟢", t.get("score_high", "#2E7D32")  # Green
-            elif score >= 98:
-                return "🟡", t.get("score_medium", "#F57F17")  # Yellow/Orange
-            else:
-                return "🔴", t.get("score_low", "#C62828")  # Red
-        
         allies_label = self.team_total_labels.get("allies")
         enemies_label = self.team_total_labels.get("enemies")
 
@@ -3152,7 +3207,7 @@ class ChampionScraperApp:
         
         if allies_label:
             if allies_complete and allies_avg > 0:
-                emoji, color = get_score_style(allies_avg)
+                emoji, color = self._score_style(allies_avg)
                 if allies_win_rate is not None:
                     allies_label.config(text=f"{emoji} 조합 점수: {allies_avg:.2f} (승률 {allies_win_rate:.1f}%)", fg=color)
                 else:
@@ -3163,7 +3218,7 @@ class ChampionScraperApp:
                 allies_label.config(text="조합 점수: -", fg=default_color)
         if enemies_label:
             if enemies_complete and enemies_avg > 0:
-                emoji, color = get_score_style(enemies_avg)
+                emoji, color = self._score_style(enemies_avg)
                 if enemies_win_rate is not None:
                     enemies_label.config(text=f"{emoji} 조합 점수: {enemies_avg:.2f} (승률 {enemies_win_rate:.1f}%)", fg=color)
                 else:
@@ -3839,7 +3894,9 @@ class ChampionScraperApp:
         
         # 모든 위젯 색상 갱신
         self._refresh_all_widgets()
-        
+        self.center_art.schedule()
+        self.center_art.paint()
+
         # 조합 점수 및 추천 목록 색상 갱신
         self.update_team_total_scores()
         
@@ -3863,23 +3920,29 @@ class ChampionScraperApp:
             
             try:
                 if widget_class == "Labelframe":
-                    widget.configure(bg=bg_color, fg=fg_color)
+                    widget.configure(bg=bg_color, fg=fg_color, highlightbackground=t["trim_color"])
                 elif widget_class in ("Frame", "Toplevel"):
-                    widget.configure(bg=bg_color)
+                    widget.configure(bg=bg_color, highlightbackground=t["border_color"])
+                elif widget_class == "Panedwindow":
+                    widget.configure(bg=t["border_color"])
                 elif widget_class == "Label":
                     widget.configure(bg=bg_color, fg=fg_color)
                 elif widget_class == "Button":
-                    widget.configure(bg=button_color, fg=button_fg, activebackground=t["button_active_bg"])
+                    widget.configure(bg=button_color, fg=button_fg, activebackground=t["button_active_bg"],
+                                     disabledforeground=t["disabled_fg"], highlightbackground=bg_color,
+                                     highlightcolor=t["highlight_color"])
                 elif widget_class == "Entry":
-                    widget.configure(bg=entry_bg, fg=entry_fg, insertbackground=entry_fg)
+                    widget.configure(bg=entry_bg, fg=entry_fg, insertbackground=entry_fg,
+                                     highlightbackground=t["border_color"], highlightcolor=button_color)
                 elif widget_class == "Listbox":
-                    widget.configure(bg=entry_bg, fg=entry_fg, selectbackground=t["select_color"])
+                    widget.configure(bg=entry_bg, fg=entry_fg, selectbackground=t["select_color"],
+                                     selectforeground=fg_color, highlightbackground=t["border_color"],
+                                     highlightcolor=t["border_color"])
                 elif widget_class == "Checkbutton":
-                    widget.configure(bg=bg_color, fg=fg_color, selectcolor=accent_color, activebackground=bg_color)
+                    widget.configure(bg=bg_color, fg=fg_color, selectcolor=entry_bg, activebackground=bg_color)
                 elif widget_class == "Radiobutton":
-                    widget.configure(bg=bg_color, fg=fg_color, selectcolor=accent_color, activebackground=bg_color)
-                elif widget_class == "Scrollbar":
-                    widget.configure(bg=accent_color, troughcolor=bg_color)
+                    widget.configure(bg=accent_color, fg=fg_color, selectcolor=t["highlight_color"],
+                                     activebackground=accent_color)
             except tk.TclError:
                 pass  # 일부 위젯은 특정 옵션을 지원하지 않음
             

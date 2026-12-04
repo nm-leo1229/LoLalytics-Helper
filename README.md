@@ -1,4 +1,4 @@
-# LoLalytics Helper
+# LuluStaff
 
 <img width="1918" height="1077" alt="image" src="https://github.com/user-attachments/assets/33386ad7-dac8-4e8f-bfaa-de2e04b9e555" />
 
@@ -16,7 +16,7 @@
 
 ### 1. 로비 매니저 실행
 
-게임 로비에서 챔피언 추천을 받으려면 `LoLalyticsHelper.exe` 혹은 `lobby_manager.py`를 실행합니다.
+게임 로비에서 챔피언 추천을 받으려면 `LuluStaff_<버전>.exe` 혹은 `lobby_manager.py`를 실행합니다.
 
 ```bash
 python lobby_manager.py

@@ -1217,7 +1217,7 @@ class ChampionScraperApp:
 
     def __init__(self, root):
         self.root = root
-        self.root.title(f"TtimoTtabbong {APP_VERSION} (룰루 에디션)")
+        self.root.title(f"LuluStaff {APP_VERSION}")
         try:
             self.root.iconbitmap("icon.ico")
         except tk.TclError:

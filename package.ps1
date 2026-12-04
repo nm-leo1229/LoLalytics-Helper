@@ -1,11 +1,11 @@
 # powershell -ExecutionPolicy Bypass -File package.ps1
 $version = (Get-Content -Path "VERSION" -TotalCount 1).Trim()
-$releaseDir = "TtimoTtabbong_$version"
+$releaseDir = "LuluStaff_$version"
 if (Test-Path $releaseDir) { Remove-Item $releaseDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
 
 Write-Host "Copying files..."
-Copy-Item "dist/TtimoTtabbong_$version.exe" -Destination $releaseDir
+Copy-Item "dist/LuluStaff_$version.exe" -Destination $releaseDir
 Copy-Item "data" -Destination $releaseDir -Recurse
 Copy-Item "ignored_champions.json" -Destination $releaseDir
 Copy-Item "ap_champions.json" -Destination $releaseDir

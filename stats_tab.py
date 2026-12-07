@@ -35,7 +35,7 @@ class StatsTab:
 
         for lane in LANES:
             try:
-                plan = lane_plan(app.lane_files, lane, app.ignored_champions, app.ap_champions, getattr(app, "region", None))
+                plan = lane_plan(app.lane_files, lane, app.ignored_champions[lane], app.ap_champions, getattr(app, "region", None))
                 profiles = app.blind_snapshots.get(lane, {}).get("profiles", {})
                 phases = phase_scores(profiles) if lane in STYLE_LANES else None
                 self.plan_lines[lane] = plan_rows(plan, LANE_DISPLAY_NAMES, app.format_display_name, phases)

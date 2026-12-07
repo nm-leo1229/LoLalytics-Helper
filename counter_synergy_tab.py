@@ -487,7 +487,7 @@ class CounterSynergyTab:
         filtered_data = {lane: {} for lane in LANES}
         for lane, champions in self.all_data.items():
             for name, details in champions.items():
-                if self.app.is_champion_ignored(name):
+                if self.app.is_champion_ignored(name, lane):
                     continue
                 if self.app.parse_float(details.get("popularity")) >= min_popularity:
                     filtered_data[lane][name] = details
@@ -508,7 +508,7 @@ class CounterSynergyTab:
         filtered_data = {lane: {} for lane in LANES}
         for lane, champions in self.synergy_data.items():
             for name, details in champions.items():
-                if self.app.is_champion_ignored(name):
+                if self.app.is_champion_ignored(name, lane):
                     continue
                 if self.app.parse_float(details.get("pick_rate")) >= min_pick_rate:
                     filtered_data[lane][name] = details

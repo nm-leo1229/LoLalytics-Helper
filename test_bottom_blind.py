@@ -2,6 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from common import LANES
 from lobby_manager import ChampionScraperApp
 
 
@@ -74,7 +75,7 @@ def test_stats_tab_compares_bans_without_changing_live_recommendations(stats_roo
                            for lane in ("top", "middle", "bottom", "support")}
     app.banned_champions = set()
     app.lane_files = {}
-    app.ignored_champions = {"ezreal"}
+    app.ignored_champions = {lane: {"ezreal"} for lane in LANES}
     app.ap_champions = set()
     app.format_display_name = str.title
     app.ban_labels = {}

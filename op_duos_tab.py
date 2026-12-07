@@ -158,7 +158,7 @@ class OpDuosTab:
                 stem = stem[:-(len(my_lane) + 1)]
                 
             # Accessing app method
-            if self.app.is_champion_ignored(stem):
+            if self.app.is_champion_ignored(stem, my_lane):
                 continue
                 
             # Accessing app method
@@ -172,7 +172,7 @@ class OpDuosTab:
                     continue
                     
                 # Accessing app method
-                if self.app.is_champion_ignored(partner_name):
+                if self.app.is_champion_ignored(partner_name, partner_lane):
                     continue
                 
                 # Accessing app static methods (or methods)

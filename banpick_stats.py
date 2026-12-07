@@ -416,8 +416,8 @@ if __name__ == "__main__":
     data_dir = Path(resolve_resource_path("data"))
     champion_data = load_data(data_dir)
     region_data = load_region(data_dir)
-    with open(resolve_resource_path("ignored_champions.json"), encoding="utf-8") as handle:
-        ignored_names = json.load(handle)
+    from my_champions_tab import load_lane_champions
+    _, ignored_names = load_lane_champions(resolve_resource_path("ignored_champions.json"))
     with open(resolve_resource_path("ap_champions.json"), encoding="utf-8") as handle:
         ap_names = {_key(ap_name) for ap_name in json.load(handle)}
     for lane_name in LANES:
@@ -428,6 +428,6 @@ if __name__ == "__main__":
             profiles = regional_profiles(load_lane_snapshot(data_dir, lane_name).get("profiles", {}), region_data, lane_name)
             rows = style_pick_rows(lane_name, profiles)
             phases = phase_scores(profiles)
-        rows.extend(plan_rows(lane_plan(champion_data, lane_name, ignored_names, ap_names, region_data), LANE_DISPLAY_NAMES,
+        rows.extend(plan_rows(lane_plan(champion_data, lane_name, ignored_names[lane_name], ap_names, region_data), LANE_DISPLAY_NAMES,
                               phases=phases))
         print("\n".join(rows), end="\n\n")

@@ -16,7 +16,7 @@ from bottom_blind import STYLE_LANES, load_lane_snapshot
 from center_art import CenterArt
 from op_duos_tab import OpDuosTab
 from ignore_tab import IgnoreTab
-from my_champions_tab import MyChampionsTab, load_my_champions
+from my_champions_tab import MyChampionsTab, load_lane_champions, load_my_champions, save_lane_champions
 from game_results import MATCH_HISTORY_PATH, fill_results, history_games, pending_snapshots
 from banpick_stats import load_region, regional_profiles, table_inflations, worst_matchups
 from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, PrePickTab
@@ -407,25 +407,6 @@ def load_alias_tables():
 
     autocomplete_list = sorted(value for value in autocomplete_values if value)
     return canonical_lookup, alias_lookup, display_lookup, autocomplete_list
-
-
-def load_ignored_champion_names() -> list[str]:
-    try:
-        with open(IGNORED_CHAMPIONS_FILE, "r", encoding="utf-8") as handle:
-            data = json.load(handle)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
-    if isinstance(data, list):
-        return [name for name in data if isinstance(name, str)]
-    return []
-
-
-def save_ignored_champion_names(names: list[str]) -> None:
-    try:
-        with open(IGNORED_CHAMPIONS_FILE, "w", encoding="utf-8") as handle:
-            json.dump(sorted(names), handle, ensure_ascii=False, indent=2)
-    except OSError as error:
-        print(f"[WARN] Failed to persist ignored champions: {error}")
 
 
 LOCKFILE_ENV = "LOL_LOCKFILE"
@@ -1847,11 +1828,7 @@ class ChampionScraperApp:
             self.ignore_tab.ignore_selected_recommendations(selection)
 
     def persist_ignored_champions(self):
-        canonical_names = []
-        for normalized in self.ignored_champions:
-            canonical = self.canonical_lookup.get(normalized, normalized)
-            canonical_names.append(canonical)
-        save_ignored_champion_names(canonical_names)
+        save_lane_champions(IGNORED_CHAMPIONS_FILE, self.ignored_champions)
 
     def on_ignore_list_updated(self):
         # Update caches if necessary (not directly exposed now, managed by tabs)
@@ -1870,7 +1847,7 @@ class ChampionScraperApp:
         if self.op_duos_tab:
             self.op_duos_tab.populate_synergy_highlights()
         if self.ignore_tab:
-            self.ignore_tab.refresh_ignore_listbox()
+            self.ignore_tab.refresh()
 
     def _create_banpick_column(self, parent, title, side_key):
         column = tk.LabelFrame(parent, text=title)
@@ -3446,7 +3423,7 @@ class ChampionScraperApp:
                 # 내 챔피언만 추천: 내 챔피언 탭에서 이 라인에 넣어 둔 챔피언만 남긴다 (직접 넣었으니 제외 목록보다 우선)
                 if (canonical_name or champ_name).lower() not in self.my_champions[target_lane]:
                     continue
-            elif self.is_champion_ignored(champ_name):
+            elif self.is_champion_ignored(champ_name, target_lane):
                 continue
             if exclude_ap and (canonical_name or champ_name).lower() in self.ap_champions:
                 continue
@@ -3775,38 +3752,33 @@ class ChampionScraperApp:
         sanitized["win_rate"] = f"{self.parse_float(entry.get('win_rate')):.2f}"
         return sanitized
 
-    def _initialize_ignored_champions(self) -> set[str]:
-        stored_names = load_ignored_champion_names()
-        normalized = set()
-        for name in stored_names:
-            lowered = name.lower().strip()
-            if not lowered:
-                continue
-            canonical = self.canonical_lookup.get(lowered, name)
-            normalized.add(canonical.lower())
-        return normalized
+    def _initialize_ignored_champions(self) -> dict[str, set[str]]:
+        _, lanes = load_lane_champions(IGNORED_CHAMPIONS_FILE)
+        return {lane: {self.canonical_lookup.get(name.strip(), name.strip()).lower() for name in names if name.strip()}
+                for lane, names in lanes.items()}
 
     def _apply_ignore_filter(self, dataset):
-        if not dataset or not self.ignored_champions:
+        if not dataset:
             return
         for lane, champions in dataset.items():
             if not isinstance(champions, dict):
                 continue
             for champ_name in list(champions.keys()):
-                if self.is_champion_ignored(champ_name):
+                if self.is_champion_ignored(champ_name, lane):
                     champions.pop(champ_name, None)
 
-    def is_champion_ignored(self, name: str) -> bool:
-        if not name or not self.ignored_champions:
+    def is_champion_ignored(self, name: str, lane: str) -> bool:
+        ignored = self.ignored_champions.get(lane)
+        if not name or not ignored:
             return False
         lowered = str(name).strip().lower()
-        if lowered in self.ignored_champions:
+        if lowered in ignored:
             return True
         canonical = self.canonical_lookup.get(lowered)
-        if canonical and canonical.lower() in self.ignored_champions:
+        if canonical and canonical.lower() in ignored:
             return True
         resolved = self.resolve_champion_name(name)
-        if resolved and resolved.lower() in self.ignored_champions:
+        if resolved and resolved.lower() in ignored:
             return True
         return False
 

@@ -1,5 +1,5 @@
 """통계 분석 탭의 계산(banpick_stats) 검증: 손으로 답을 알 수 있는 작은 데이터로 확인한다 (창을 띄우지 않는다)."""
-from banpick_stats import lane_plan, table_inflations, worst_matchups
+from banpick_stats import duo_pairs, lane_plan, table_inflations, worst_matchups
 
 
 def entry(win, games=100_000):
@@ -68,3 +68,26 @@ def test_region_replaces_shares_and_shrinks_small_samples():
     mixed = _regional({"big": 0.5, "small": 0.3, "gone": 0.2}, region, "bottom")
     assert mixed["big"] > mixed["small"] and abs(sum(mixed.values()) - 1) < 1e-9  # 한국 목록에 없으면 전 지역 값
     assert _regional({"big": 1.0}, {}, "bottom") == {"big": 1.0}
+
+
+def test_duo_pairs_need_both_files_and_pull_small_samples_toward_the_champions():
+    # 원딜 a1·a2 와 서포터 s1·s2 는 모두 평범하다(50%). a1+s2 만 60% 인데 한쪽은 표본이 많고(20만 판) 한쪽은 적다(40판).
+    def files(lucky_games):
+        duo = {("a1", "s1"): (50, 200_000), ("a1", "s2"): (60, lucky_games), ("a2", "s1"): (50, 200_000), ("a2", "s2"): (50, 200_000)}
+        data = {(a, "bottom"): {"synergy": {"support": {s.title(): {**entry(win, games), "pick_rate": "12.50"}
+                                                        for (x, s), (win, games) in duo.items() if x == a}}} for a in ("a1", "a2")}
+        data.update({(s, "support"): {"synergy": {"bottom": {a.title(): {**entry(win, games), "pick_rate": "7.25"}
+                                                             for (a, x), (win, games) in duo.items() if x == s}}} for s in ("s1", "s2")})
+        return data
+
+    proven, lucky = duo_pairs(files(200_000)), duo_pairs(files(40))
+
+    assert set(proven) == {("a1", "s1"), ("a1", "s2"), ("a2", "s1"), ("a2", "s2")}
+    assert proven["a1", "s2"][1:] == ((200_000, 12.5), (200_000, 7.25))  # (원딜 파일의 판수·픽률, 서포터 파일의 판수·픽률)
+    # 네 칸 평균이 52.5 라 부풀림 2.5 가 빠진다: 표본이 많으면 남은 57.5 를 거의 그대로 믿는다
+    assert abs(proven["a1", "s2"][0] - 57.5) < 0.1
+    assert lucky["a1", "s2"][0] < 54  # 40판짜리 60% 는 평범한 두 챔피언 쪽으로 당긴다
+    # 한쪽 파일에만 있는 조합은 넣지 않는다
+    one_sided = files(200_000)
+    del one_sided["s2", "support"]["synergy"]["bottom"]["A1"]
+    assert ("a1", "s2") not in duo_pairs(one_sided) and ("a2", "s2") in duo_pairs(one_sided)

@@ -2,16 +2,15 @@ import tkinter as tk
 from tkinter import ttk
 
 from banpick_stats import MIN_CANDIDATE_SHARE, lane_plan, plan_rows
-from bottom_blind import MIN_FLOOR, STYLE_LANES, phase_scores, style_pick_rows
+from bottom_blind import STYLE_LANES, phase_scores, style_pick_rows
 from common import LANES
-from pre_pick_tab import add_lane_lists
+from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, add_lane_lists
 from weight_settings_tab import LANE_DISPLAY_NAMES
 
 FOOTER = (
-    f"유형별 선픽은 자주 만나는 상대 중 불리한 쪽 20%의 평균 승률이 {MIN_FLOOR:g}% 이상인 후보에서 고릅니다.\n"
-    "15–25분과 30–40분은 그 시간에 끝난 경기의 라인 평균 대비 승률 차이입니다. 불리한 상성의 화살표는 밴 없음 → 밴 적용입니다.\n"
-    "추천 밴은 그 선픽을 할 때 하나 더 밴하면 불리한 상성 평균이 가장 오르는 상대이고, 화살표 뒤는 그렇게 밴했을 때의 평균입니다.\n"
-    f"종합 설계는 추천 제외 목록을 반영하고 점유율 {MIN_CANDIDATE_SHARE:.0%} 이상을 봅니다. 선픽·대안 점수는 최악의 상대 하나를 밴한 뒤 남은 최저 승률입니다.\n"
+    f"유형별 선픽은 선픽 카드(최악의 상대 하나를 밴한 뒤 남은 최저 승률 {PRE_PICK_MIN_WIN_RATE:g}% 이상, 선픽 카드 탭의 ★) 중에서 고릅니다.\n"
+    "15–25분과 30–40분은 그 시간에 끝난 경기의 라인 평균 대비 승률 차이입니다. 밴된 챔피언은 후보에서 뺍니다.\n"
+    f"유형별 선픽과 종합 설계는 추천 제외 목록을 반영합니다. 종합 설계는 점유율 {MIN_CANDIDATE_SHARE:.0%} 이상을 봅니다. 선픽·대안 점수는 최악의 상대 하나를 밴한 뒤 남은 최저 승률입니다.\n"
     "AD·AP는 피해 유형별 선픽입니다. 후픽의 +값은 준비했을 때의 전체 승률 이득(%p), 들여 쓴 줄은 그 상황에서의 승률입니다."
 )
 
@@ -52,7 +51,9 @@ class StatsTab:
             bans.add(extra)
         for lane in STYLE_LANES:
             profiles = self.app.blind_snapshots.get(lane, {}).get("profiles", {})
-            prefix = style_pick_rows(lane, profiles, bans, self.app.format_display_name)
+            pre_picks = {champion: pick for champion, pick in self.app.pre_pick_worst.get(lane, {}).items()
+                         if pick[0] >= PRE_PICK_MIN_WIN_RATE and champion not in self.app.ignored_champions.get(lane, ())}
+            prefix = style_pick_rows(lane, profiles, pre_picks, bans, self.app.format_display_name)
             box = self.lane_lists[lane]
             # 종합 설계와 그 스크롤 위치는 유지하고 시간대별 선픽 문구만 갱신한다.
             position = box.yview()[0]

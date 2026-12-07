@@ -18,20 +18,17 @@ class IgnoreTab(LaneChampionsTab):
         self.app.on_ignore_list_updated()  # refresh 도 여기서 부른다
 
     def ignore_selected_recommendations(self, selection):
-        """추천 표에서 고른 챔피언을 지금 내 라인의 제외 목록에 넣는다."""
-        lane = self.app.my_lane_var.get()
-        if lane not in self.champions:
-            messagebox.showinfo(self.TITLE, "내 라인을 먼저 선택하세요.")
-            return
+        """selection: 추천 표에서 고른 줄의 (라인, 챔피언 칸 글자). 라인을 모르는 칸이면 내 라인의 제외 목록에 넣는다."""
         if not selection:
             messagebox.showinfo(self.TITLE, "추천 리스트에서 제외할 챔피언을 선택하세요.")
             return
         added, duplicates = [], []
-        for item_id in selection:
-            values = self.app.recommend_tree.item(item_id, "values")
-            if not values:
-                continue
-            canonical = self.app.resolve_champion_name(str(values[0]).removeprefix(f"{WARNING_ICON} ").strip())
+        for lane, name in selection:
+            lane = lane or self.app.my_lane_var.get()
+            if lane not in self.champions:
+                messagebox.showinfo(self.TITLE, "내 라인을 먼저 선택하세요.")
+                return
+            canonical = self.app.resolve_champion_name(str(name).removeprefix(f"{WARNING_ICON} ").strip())
             if not canonical:
                 continue
             normalized = canonical.lower()

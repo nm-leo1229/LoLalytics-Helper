@@ -187,6 +187,25 @@ def _shrunk(cells):
     return win
 
 
+def _pick_rates(data, lane, other):
+    """{챔피언: {짝: 픽률(%)}}: lane 파일들의 시너지 안 other 라인 칸"""
+    return {key[0]: {_key(name): _number(_dict(entry).get("pick_rate")) or 0.0
+                     for name, entry in _dict(_dict(_dict(content).get("synergy")).get(other)).items()}
+            for key, content in data.items() if len(key) == 2 and key[1] == lane}
+
+
+def duo_pairs(data):
+    """{(원딜, 서포터): (듀오 승률, (원딜 파일의 판수, 픽률), (서포터 파일의 판수, 픽률))}: 두 파일에 서로의 칸이 모두 있는 조합.
+
+    승률은 두 파일을 합쳐 부풀림을 빼고, 표본이 적으면 두 챔피언의 평소 강함 쪽으로 당긴 값이다
+    (원본 승률이 가장 높은 조합은 대개 표본이 적어 우연히 높다)."""
+    adc, support = _table(data, "bottom", "synergy", "support"), _table(data, "support", "synergy", "bottom")
+    adc_rate, support_rate = _pick_rates(data, "bottom", "support"), _pick_rates(data, "support", "bottom")
+    win = _shrunk(_corrected(adc, support, True))
+    return {(a, s): (win(a, s), (games, adc_rate[a][s]), (support[s][a][1], support_rate[s][a]))
+            for a, row in adc.items() for s, (_, games) in row.items() if a in support.get(s, {})}
+
+
 def _counter_pick_tilt(table, share, win):
     """상대가 내 픽을 보고 카운터를 골라 오는 정도. 상성이 벌어진 조합이 기대보다 얼마나 자주 나오는지로 잰다 (쏠림이 없으면 0)."""
     total = sum(games for row in table.values() for _, games in row.values())
@@ -411,6 +430,7 @@ def plan_rows(plan, lane_names, name=str, phases=None):
 
 if __name__ == "__main__":
     from bottom_blind import STYLE_LANES, load_lane_snapshot, phase_scores, style_pick_rows
+    from pre_pick_tab import PRE_PICK_MIN_WIN_RATE
     from weight_settings_tab import LANE_DISPLAY_NAMES
 
     data_dir = Path(resolve_resource_path("data"))
@@ -426,7 +446,8 @@ if __name__ == "__main__":
         phases = None
         if lane_name in STYLE_LANES:
             profiles = regional_profiles(load_lane_snapshot(data_dir, lane_name).get("profiles", {}), region_data, lane_name)
-            rows = style_pick_rows(lane_name, profiles)
+            rows = style_pick_rows(lane_name, profiles, {champion: pick for champion, pick in worst_matchups(
+                champion_data, lane_name, region_data).items() if pick[0] >= PRE_PICK_MIN_WIN_RATE})
             phases = phase_scores(profiles)
         rows.extend(plan_rows(lane_plan(champion_data, lane_name, ignored_names[lane_name], ap_names, region_data), LANE_DISPLAY_NAMES,
                               phases=phases))

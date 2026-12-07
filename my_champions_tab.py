@@ -36,9 +36,9 @@ def save_lane_champions(path, lanes, **extra):
 
 
 def load_my_champions():
-    """(내 챔피언만 추천 여부, {라인: {정식 이름 소문자}})"""
+    """(내 챔피언만 추천 여부, {라인: {정식 이름 소문자}}). 끈 적이 없으면 켠 채로 시작한다."""
     data, lanes = load_lane_champions(MY_CHAMPIONS_FILE)
-    return data.get("enabled") is True, lanes
+    return data.get("enabled") is not False, lanes
 
 
 class LaneChampionsTab:

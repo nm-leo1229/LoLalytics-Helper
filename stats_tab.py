@@ -4,7 +4,7 @@ from tkinter import ttk
 from banpick_stats import MIN_CANDIDATE_SHARE, lane_plan, plan_rows
 from bottom_blind import STYLE_LANES, phase_scores, style_pick_rows
 from common import LANES
-from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, add_lane_lists
+from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, add_lane_lists, fill_lane_lists
 from weight_settings_tab import LANE_DISPLAY_NAMES
 
 FOOTER = (
@@ -25,13 +25,21 @@ class StatsTab:
         controls.pack(side="bottom", fill="x", padx=10, pady=(0, 6))
         self.status = tk.Label(controls, anchor="w")
         self.status.pack(side="left")
-        champions = {name for snapshot in app.blind_snapshots.values() for name in snapshot.get("profiles", {})}
-        self.ban_names = {app.format_display_name(name): name for name in champions}
-        self.extra_ban = ttk.Combobox(controls, state="readonly", width=15, values=["없음", *sorted(self.ban_names)])
-        self.extra_ban.current(0)
+        self.extra_ban = ttk.Combobox(controls, state="readonly", width=15)
         self.extra_ban.pack(side="right")
         tk.Label(controls, text="유형별 선픽에 추가할 밴").pack(side="right", padx=4)
+        self._compute()
+        self.lane_lists = add_lane_lists(tab, self.plan_lines.get, FOOTER)
+        self.extra_ban.bind("<<ComboboxSelected>>", lambda _: self.refresh_styles())
+        tab.after_idle(self.refresh_styles)
 
+    def _compute(self):
+        app = self.app
+        champions = {name for snapshot in app.blind_snapshots.values() for name in snapshot.get("profiles", {})}
+        self.ban_names = {app.format_display_name(name): name for name in champions}
+        self.extra_ban.configure(values=["없음", *sorted(self.ban_names)])
+        if self.extra_ban.get() not in self.ban_names:  # 새 통계에도 있는 챔피언이면 고른 밴을 유지한다
+            self.extra_ban.current(0)
         for lane in LANES:
             try:
                 plan = lane_plan(app.lane_files, lane, app.ignored_champions[lane], app.ap_champions, getattr(app, "region", None))
@@ -40,9 +48,12 @@ class StatsTab:
                 self.plan_lines[lane] = plan_rows(plan, LANE_DISPLAY_NAMES, app.format_display_name, phases)
             except Exception as error:
                 self.plan_lines[lane] = [f"종합 설계를 계산하지 못했습니다: {error!r}"]
-        self.lane_lists = add_lane_lists(tab, self.plan_lines.get, FOOTER)
-        self.extra_ban.bind("<<ComboboxSelected>>", lambda _: self.refresh_styles())
-        tab.after_idle(self.refresh_styles)
+
+    def refresh(self):
+        """통계를 새로 받은 뒤 종합 설계와 유형별 선픽을 다시 계산한다."""
+        self._compute()
+        fill_lane_lists(self.lane_lists, self.plan_lines.get)
+        self.refresh_styles()
 
     def refresh_styles(self):
         bans = set(self.app.banned_champions)

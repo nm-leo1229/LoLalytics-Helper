@@ -20,12 +20,18 @@ def add_lane_lists(tab, rows_of, footer, lanes=LANES):
         listbox = tk.Listbox(frame, exportselection=False)
         lists[lane] = listbox
         listbox.pack(fill="both", expand=True, padx=5, pady=5)
+    fill_lane_lists(lists, rows_of)
+    tk.Label(tab, text=footer, anchor="w", justify="left").pack(fill="x", padx=10, pady=(0, 10))
+    return lists
+
+
+def fill_lane_lists(lists, rows_of):
+    for lane, listbox in lists.items():
+        listbox.delete(0, tk.END)
         # 한 줄씩 넣는다: 탭은 백그라운드 스레드(preload_all_champion_data)에서 만들어지고, Python 3.13 tkinter 는
         # 다른 스레드에서 인자가 64개를 넘는 Tk 호출을 하면 프로세스가 죽는다 (insert(END, *rows) 로 64줄이면 앱이 꺼짐)
         for row in rows_of(lane):
             listbox.insert(tk.END, row)
-    tk.Label(tab, text=footer, anchor="w", justify="left").pack(fill="x", padx=10, pady=(0, 10))
-    return lists
 
 
 class PrePickTab:
@@ -35,7 +41,11 @@ class PrePickTab:
         footer = (f"★ 가장 불리한 상대 하나를 밴한 뒤 남은 상대 중 최저 승률이 {PRE_PICK_MIN_WIN_RATE:g}% 이상 "
                   f"· 괄호는 밴할 상대 → 그다음 상대 · 후보 점유율 {MIN_CANDIDATE_SHARE:.0%} 이상, "
                   f"상대 점유율 {MIN_OPPONENT_SHARE:.1%} 이상")
-        add_lane_lists(tab, lambda lane: self._rows(app, lane), footer)
+        self.app = app
+        self.lists = add_lane_lists(tab, lambda lane: self._rows(app, lane), footer)
+
+    def refresh(self):
+        fill_lane_lists(self.lists, lambda lane: self._rows(self.app, lane))
 
     @staticmethod
     def _rows(app, lane):

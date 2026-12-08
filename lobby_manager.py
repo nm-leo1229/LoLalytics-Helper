@@ -24,6 +24,7 @@ from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, PrePickTab
 from stats_tab import add_stats_tab
 from counter_synergy_tab import CounterSynergyTab
 from credits_tab import CreditsTab
+from data_update import update_data
 from weight_settings_tab import LANE_DISPLAY_NAMES, WeightSettingsTab, load_weight_settings
 from common import (
     resolve_resource_path,
@@ -1198,7 +1199,8 @@ class ChampionScraperApp:
 
     def __init__(self, root):
         self.root = root
-        self.root.title(f"luluStaff for lyn {APP_VERSION}")
+        self.base_title = f"luluStaff for lyn {APP_VERSION}"
+        self.root.title(self.base_title)
         try:
             self.root.iconbitmap("icon.ico")
         except tk.TclError:
@@ -1217,7 +1219,11 @@ class ChampionScraperApp:
 
         # 챔피언 데이터 캐시 및 사전 로딩
         self.champion_data_cache = {}
-        threading.Thread(target=self.preload_all_champion_data, daemon=True).start()
+        self.data_update_result = None  # 백그라운드 스레드가 "updated" / "latest" / "failed" 로 채운다
+        threading.Thread(target=self._load_and_update_data, daemon=True).start()
+        if getattr(sys, "frozen", False):
+            self.root.title(f"{self.base_title} · 통계 업데이트 확인 중…")
+            self.root.after(500, self._poll_data_update)
         
         self._lane_swap_guard = False
         self.paned_window = None  # Will be set in build_dashboard_tab
@@ -1244,15 +1250,53 @@ class ChampionScraperApp:
             self.autocomplete_candidates
         ) = load_alias_tables()
 
-    def preload_all_champion_data(self):
-        """
-        data 디렉토리의 모든 JSON 파일을 읽어 메모리에 캐싱합니다.
-        백그라운드 스레드에서 실행됩니다.
-        """
+    def _load_and_update_data(self):
+        """백그라운드 스레드: 있는 통계로 먼저 뜨고, 배포 exe 면 GitHub 의 최신 통계를 받아 다시 읽는다.
+        받은 결과를 화면에 반영하는 일은 메인 스레드의 _poll_data_update 가 한다."""
+        self.preload_all_champion_data()
+        if not getattr(sys, "frozen", False):  # 개발 중에는 git 으로 받은 data/ 를 그대로 쓴다
+            return
+        try:
+            updated = update_data(Path(sys.executable).parent / "data")
+            if updated:
+                self._read_stats()
+        except Exception as error:  # 오프라인·GitHub 제한 등: 있는 통계로 계속 쓴다
+            print(f"[WARN] Data update failed: {error!r}")
+            self.data_update_result = "failed"
+            return
+        self.data_update_result = "updated" if updated else "latest"
+
+    def _poll_data_update(self):
+        """메인 스레드: 업데이트가 끝나면 제목을 바꾸고, 새 통계를 미리 계산해 둔 탭들에 반영한다."""
+        result = self.data_update_result
+        if result is None:
+            self.root.after(500, self._poll_data_update)
+            return
+        self.root.title(self.base_title + (" · 최신 통계로 업데이트됨" if result == "updated" else ""))
+        if result == "updated":
+            self.op_duos_tab.data_dir = Path(resolve_resource_path("data"))
+            self.op_duos_tab.populate_synergy_highlights()
+            self.pre_pick_tab.refresh()
+            self.stats_tab.refresh()
+            # 이미 올린 챔피언은 옛 통계로 읽어 둔 상성·시너지를 들고 있으므로 새 통계로 다시 읽는다
+            for slot in (slot for slots in self.banpick_slots.values() for slot in slots):
+                if slot.get("canonical_name"):
+                    for field, label, key, sanitize in (
+                            ("synergy_dataset", "Synergy", "synergy", self.sanitize_synergy_entry),
+                            ("counter_dataset", "Counter", "counters", self.sanitize_counter_entry)):
+                        slot[field] = self._load_lane_dataset(slot["canonical_name"], slot.get("selected_lane"),
+                                                              label, key, sanitize, suppress_errors=True)[0]
+            self.counter_synergy_tab.reset_main_tab()  # 옛 통계로 검색해 둔 결과는 비운다. 다시 검색하면 새 통계로 나온다
+            self._update_all_slot_scores()
+            self.update_banpick_recommendations()
+            self.update_team_total_scores()
+
+    def _read_stats(self):
+        """data/ 의 통계를 읽어 계산해 둔다. 새 통계를 받은 뒤 다시 부른다. data/ 가 없으면 False."""
         data_dir = resolve_resource_path("data")
         if not os.path.exists(data_dir):
-            return
-            
+            return False
+        cache = {}  # 다시 읽을 때 빠진 파일이 남지 않도록 새 dict 에 모은 뒤 바꾼다
         try:
             for filename in os.listdir(data_dir):
                 if not filename.endswith(".json"):
@@ -1262,37 +1306,50 @@ class ChampionScraperApp:
                 try:
                     with open(path, "r", encoding="utf-8") as f:
                         data = json.load(f)
-                        self.champion_data_cache[filename] = data
+                        cache[filename] = data
                 except Exception as e:
                     print(f"Failed to load {filename}: {e}")
         except Exception as e:
             print(f"Error during data preload: {e}")
-            
-        print(f"Preloaded {len(self.champion_data_cache)} champion data files.")
-        self.lane_files = {tuple(filename[:-len(".json")].rsplit("_", 1)): content
-                           for filename, content in self.champion_data_cache.items()}
+        print(f"Preloaded {len(cache)} champion data files.")
+        # 화면이 떠 있는 동안 다시 읽을 수 있으므로 지역 변수에 다 만든 뒤 마지막에 한꺼번에 바꾼다
+        lane_files = {tuple(filename[:-len(".json")].rsplit("_", 1)): content for filename, content in cache.items()}
         # 데이터가 없거나 깨져도 앱은 떠야 한다: 실패한 부분만 빼고 (보정 없이, 그 라인의 선픽 카드 없이) 뜬다
+        inflation = {}
         try:
-            self.inflation = table_inflations(self.lane_files)
+            inflation = table_inflations(lane_files)
         except Exception as error:
             print(f"[WARN] Failed to prepare win rate correction: {error!r}")
+        pairs = {}
         try:
-            self.duo_pairs = duo_pairs(self.lane_files)
+            pairs = duo_pairs(lane_files)
         except Exception as error:
             print(f"[WARN] Failed to prepare bottom duo win rates: {error!r}")
-        self.region = load_region(DATA_DIR)
+        region = load_region(data_dir)
+        pre_pick_worst = {}
         for lane in LANES:
             try:
-                self.pre_pick_worst[lane] = worst_matchups(self.lane_files, lane, self.region)
+                pre_pick_worst[lane] = worst_matchups(lane_files, lane, region)
             except Exception as error:
                 print(f"[WARN] Failed to prepare pre-pick scores for {lane}: {error!r}")
 
-        self.blind_snapshots = {}
+        blind_snapshots = {}
         for lane in STYLE_LANES:
-            snapshot = load_lane_snapshot(DATA_DIR, lane)
+            snapshot = load_lane_snapshot(data_dir, lane)
             if snapshot:
-                snapshot["profiles"] = regional_profiles(snapshot["profiles"], self.region, lane)
-            self.blind_snapshots[lane] = snapshot
+                snapshot["profiles"] = regional_profiles(snapshot["profiles"], region, lane)
+            blind_snapshots[lane] = snapshot
+        (self.champion_data_cache, self.lane_files, self.inflation, self.duo_pairs, self.region, self.pre_pick_worst,
+         self.blind_snapshots) = cache, lane_files, inflation, pairs, region, pre_pick_worst, blind_snapshots
+        return True
+
+    def preload_all_champion_data(self):
+        """
+        data 디렉토리의 모든 JSON 파일을 읽어 메모리에 캐싱하고 나머지 탭을 만듭니다.
+        백그라운드 스레드에서 실행됩니다.
+        """
+        if not self._read_stats():
+            return
         self.ignored_champions = self._initialize_ignored_champions()
         try:
             with open(AP_CHAMPIONS_FILE, "r", encoding="utf-8") as handle:
@@ -2331,7 +2388,7 @@ class ChampionScraperApp:
         
         for lane in LANES:
             data_filename = f"{full_name}_{lane}.json".replace(" ", "_")
-            filename = resolve_resource_path("data", data_filename)
+            filename = os.path.join(resolve_resource_path("data"), data_filename)
             
             try:
                 with open(filename, "r", encoding="utf-8") as file:
@@ -2976,7 +3033,7 @@ class ChampionScraperApp:
             return False
             
         data_filename = f"{full_name.lower()}_{lane.lower()}.json".replace(" ", "_")
-        filename = resolve_resource_path("data", data_filename)
+        filename = os.path.join(resolve_resource_path("data"), data_filename)
         return os.path.exists(filename)
 
     def calculate_champion_score(self, champion_slot, target_lane=None):
@@ -3831,7 +3888,7 @@ class ChampionScraperApp:
 
         for lane in LANES:
             data_filename = f"{full_name}_{lane}.json".replace(" ", "_")
-            filename = resolve_resource_path("data", data_filename)
+            filename = os.path.join(resolve_resource_path("data"), data_filename)
             if not os.path.exists(filename):
                 continue
             
@@ -3882,7 +3939,7 @@ class ChampionScraperApp:
             raw_data = self.champion_data_cache.get(data_filename)
             
             if raw_data is None:
-                filename = resolve_resource_path("data", data_filename)
+                filename = os.path.join(resolve_resource_path("data"), data_filename)
                 try:
                     with open(filename, "r", encoding="utf-8") as file:
                         raw_data = json.load(file)

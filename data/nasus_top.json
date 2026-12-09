@@ -1,828 +1,821 @@
 {
     "counters": {
         "top": {
-            "Malphite": {
-                "Name": "Malphite",
-                "win_rate": "56.55",
-                "popularity": "4.00",
-                "games": "992",
-                "win_rate_diff": 6.55
-            },
             "Garen": {
                 "Name": "Garen",
-                "win_rate": "49.85",
-                "popularity": "3.97",
-                "games": "985",
-                "win_rate_diff": -0.15
+                "win_rate": "49.70",
+                "popularity": "4.04",
+                "games": "998",
+                "win_rate_diff": -0.3
+            },
+            "Malphite": {
+                "Name": "Malphite",
+                "win_rate": "56.40",
+                "popularity": "3.99",
+                "games": "984",
+                "win_rate_diff": 6.4
             },
             "Aatrox": {
                 "Name": "Aatrox",
-                "win_rate": "50.72",
-                "popularity": "3.38",
-                "games": "838",
-                "win_rate_diff": 0.72
+                "win_rate": "50.30",
+                "popularity": "3.35",
+                "games": "827",
+                "win_rate_diff": 0.3
             },
             "Jayce": {
                 "Name": "Jayce",
-                "win_rate": "53.00",
-                "popularity": "3.30",
-                "games": "817",
-                "win_rate_diff": 3.0
+                "win_rate": "52.90",
+                "popularity": "3.29",
+                "games": "811",
+                "win_rate_diff": 2.9
             },
             "Yone": {
                 "Name": "Yone",
-                "win_rate": "50.13",
-                "popularity": "3.23",
-                "games": "800",
-                "win_rate_diff": 0.13
+                "win_rate": "50.06",
+                "popularity": "3.25",
+                "games": "803",
+                "win_rate_diff": 0.06
             },
             "Singed": {
                 "Name": "Singed",
-                "win_rate": "52.80",
-                "popularity": "2.88",
-                "games": "714",
-                "win_rate_diff": 2.8
-            },
-            "Camille": {
-                "Name": "Camille",
-                "win_rate": "47.99",
-                "popularity": "2.61",
-                "games": "648",
-                "win_rate_diff": -2.01
+                "win_rate": "52.29",
+                "popularity": "2.91",
+                "games": "719",
+                "win_rate_diff": 2.29
             },
             "Darius": {
                 "Name": "Darius",
-                "win_rate": "46.06",
-                "popularity": "2.61",
-                "games": "647",
-                "win_rate_diff": -3.94
+                "win_rate": "46.11",
+                "popularity": "2.71",
+                "games": "668",
+                "win_rate_diff": -3.89
+            },
+            "Camille": {
+                "Name": "Camille",
+                "win_rate": "47.40",
+                "popularity": "2.65",
+                "games": "654",
+                "win_rate_diff": -2.6
             },
             "Gnar": {
                 "Name": "Gnar",
-                "win_rate": "53.79",
-                "popularity": "2.61",
-                "games": "647",
-                "win_rate_diff": 3.79
-            },
-            "Renekton": {
-                "Name": "Renekton",
-                "win_rate": "55.69",
-                "popularity": "2.38",
-                "games": "589",
-                "win_rate_diff": 5.69
-            },
-            "Kayle": {
-                "Name": "Kayle",
-                "win_rate": "51.37",
-                "popularity": "2.36",
-                "games": "586",
-                "win_rate_diff": 1.37
+                "win_rate": "53.04",
+                "popularity": "2.54",
+                "games": "626",
+                "win_rate_diff": 3.04
             },
             "Ambessa": {
                 "Name": "Ambessa",
-                "win_rate": "49.74",
-                "popularity": "2.35",
-                "games": "583",
-                "win_rate_diff": -0.26
+                "win_rate": "50.84",
+                "popularity": "2.40",
+                "games": "592",
+                "win_rate_diff": 0.84
+            },
+            "Kayle": {
+                "Name": "Kayle",
+                "win_rate": "51.90",
+                "popularity": "2.34",
+                "games": "578",
+                "win_rate_diff": 1.9
+            },
+            "Renekton": {
+                "Name": "Renekton",
+                "win_rate": "55.38",
+                "popularity": "2.33",
+                "games": "576",
+                "win_rate_diff": 5.38
             },
             "Dr. Mundo": {
                 "Name": "Dr. Mundo",
-                "win_rate": "54.80",
-                "popularity": "2.31",
-                "games": "573",
-                "win_rate_diff": 4.8
+                "win_rate": "54.88",
+                "popularity": "2.33",
+                "games": "574",
+                "win_rate_diff": 4.88
             },
             "Fiora": {
                 "Name": "Fiora",
-                "win_rate": "49.55",
-                "popularity": "2.23",
-                "games": "553",
-                "win_rate_diff": -0.45
+                "win_rate": "49.02",
+                "popularity": "2.27",
+                "games": "559",
+                "win_rate_diff": -0.98
             },
             "Jax": {
                 "Name": "Jax",
-                "win_rate": "52.39",
-                "popularity": "2.20",
-                "games": "544",
-                "win_rate_diff": 2.39
+                "win_rate": "52.09",
+                "popularity": "2.22",
+                "games": "549",
+                "win_rate_diff": 2.09
             },
             "Ornn": {
                 "Name": "Ornn",
-                "win_rate": "51.98",
-                "popularity": "2.13",
+                "win_rate": "52.17",
+                "popularity": "2.14",
                 "games": "529",
-                "win_rate_diff": 1.98
+                "win_rate_diff": 2.17
             },
             "Olaf": {
                 "Name": "Olaf",
-                "win_rate": "49.62",
-                "popularity": "2.11",
-                "games": "524",
-                "win_rate_diff": -0.38
+                "win_rate": "49.03",
+                "popularity": "2.09",
+                "games": "516",
+                "win_rate_diff": -0.97
             },
             "Akali": {
                 "Name": "Akali",
-                "win_rate": "55.05",
-                "popularity": "2.04",
-                "games": "505",
-                "win_rate_diff": 5.05
+                "win_rate": "55.15",
+                "popularity": "2.01",
+                "games": "495",
+                "win_rate_diff": 5.15
             },
             "Gangplank": {
                 "Name": "Gangplank",
-                "win_rate": "47.13",
+                "win_rate": "46.61",
                 "popularity": "1.97",
-                "games": "488",
-                "win_rate_diff": -2.87
+                "games": "487",
+                "win_rate_diff": -3.39
             },
             "Irelia": {
                 "Name": "Irelia",
-                "win_rate": "51.46",
-                "popularity": "1.94",
-                "games": "480",
-                "win_rate_diff": 1.46
+                "win_rate": "51.49",
+                "popularity": "1.90",
+                "games": "470",
+                "win_rate_diff": 1.49
             },
             "Sion": {
                 "Name": "Sion",
-                "win_rate": "51.56",
-                "popularity": "1.82",
-                "games": "450",
-                "win_rate_diff": 1.56
+                "win_rate": "52.33",
+                "popularity": "1.83",
+                "games": "451",
+                "win_rate_diff": 2.33
             },
             "Mordekaiser": {
                 "Name": "Mordekaiser",
-                "win_rate": "52.18",
+                "win_rate": "52.41",
                 "popularity": "1.76",
                 "games": "435",
-                "win_rate_diff": 2.18
-            },
-            "Gragas": {
-                "Name": "Gragas",
-                "win_rate": "50.36",
-                "popularity": "1.70",
-                "games": "421",
-                "win_rate_diff": 0.36
+                "win_rate_diff": 2.41
             },
             "Zaahen": {
                 "Name": "Zaahen",
-                "win_rate": "47.10",
-                "popularity": "1.67",
+                "win_rate": "46.62",
+                "popularity": "1.68",
                 "games": "414",
-                "win_rate_diff": -2.9
+                "win_rate_diff": -3.38
             },
             "Tryndamere": {
                 "Name": "Tryndamere",
-                "win_rate": "53.27",
+                "win_rate": "52.80",
                 "popularity": "1.67",
-                "games": "413",
-                "win_rate_diff": 3.27
+                "games": "411",
+                "win_rate_diff": 2.8
+            },
+            "Gragas": {
+                "Name": "Gragas",
+                "win_rate": "49.39",
+                "popularity": "1.66",
+                "games": "409",
+                "win_rate_diff": -0.61
             },
             "K'Sante": {
                 "Name": "K'Sante",
-                "win_rate": "52.58",
+                "win_rate": "52.59",
                 "popularity": "1.64",
-                "games": "407",
-                "win_rate_diff": 2.58
+                "games": "405",
+                "win_rate_diff": 2.59
             },
             "Shen": {
                 "Name": "Shen",
-                "win_rate": "48.27",
-                "popularity": "1.63",
-                "games": "404",
-                "win_rate_diff": -1.73
+                "win_rate": "48.63",
+                "popularity": "1.62",
+                "games": "401",
+                "win_rate_diff": -1.37
             },
             "Yasuo": {
                 "Name": "Yasuo",
-                "win_rate": "55.10",
-                "popularity": "1.58",
-                "games": "392",
-                "win_rate_diff": 5.1
+                "win_rate": "54.78",
+                "popularity": "1.57",
+                "games": "387",
+                "win_rate_diff": 4.78
             },
             "Kennen": {
                 "Name": "Kennen",
-                "win_rate": "55.11",
-                "popularity": "1.50",
+                "win_rate": "55.65",
+                "popularity": "1.51",
                 "games": "372",
-                "win_rate_diff": 5.11
+                "win_rate_diff": 5.65
             },
             "Gwen": {
                 "Name": "Gwen",
-                "win_rate": "47.70",
-                "popularity": "1.49",
-                "games": "369",
-                "win_rate_diff": -2.3
+                "win_rate": "48.12",
+                "popularity": "1.51",
+                "games": "372",
+                "win_rate_diff": -1.88
             },
             "Pantheon": {
                 "Name": "Pantheon",
-                "win_rate": "53.13",
-                "popularity": "1.48",
-                "games": "367",
-                "win_rate_diff": 3.13
+                "win_rate": "53.02",
+                "popularity": "1.47",
+                "games": "364",
+                "win_rate_diff": 3.02
             },
             "Sett": {
                 "Name": "Sett",
-                "win_rate": "52.01",
+                "win_rate": "49.38",
                 "popularity": "1.30",
-                "games": "323",
-                "win_rate_diff": 2.01
+                "games": "320",
+                "win_rate_diff": -0.62
             },
             "Volibear": {
                 "Name": "Volibear",
-                "win_rate": "54.57",
-                "popularity": "1.28",
-                "games": "317",
-                "win_rate_diff": 4.57
-            },
-            "Cho'Gath": {
-                "Name": "Cho'Gath",
-                "win_rate": "52.43",
-                "popularity": "1.25",
-                "games": "309",
-                "win_rate_diff": 2.43
-            },
-            "Teemo": {
-                "Name": "Teemo",
-                "win_rate": "49.31",
-                "popularity": "1.17",
-                "games": "290",
-                "win_rate_diff": -0.69
+                "win_rate": "53.99",
+                "popularity": "1.27",
+                "games": "313",
+                "win_rate_diff": 3.99
             },
             "Vladimir": {
                 "Name": "Vladimir",
-                "win_rate": "61.25",
-                "popularity": "1.17",
-                "games": "289",
-                "win_rate_diff": 11.25
+                "win_rate": "60.87",
+                "popularity": "1.21",
+                "games": "299",
+                "win_rate_diff": 10.87
+            },
+            "Teemo": {
+                "Name": "Teemo",
+                "win_rate": "49.83",
+                "popularity": "1.20",
+                "games": "295",
+                "win_rate_diff": -0.17
+            },
+            "Cho'Gath": {
+                "Name": "Cho'Gath",
+                "win_rate": "52.54",
+                "popularity": "1.20",
+                "games": "295",
+                "win_rate_diff": 2.54
             },
             "Illaoi": {
                 "Name": "Illaoi",
-                "win_rate": "48.79",
-                "popularity": "1.17",
-                "games": "289",
-                "win_rate_diff": -1.21
+                "win_rate": "47.70",
+                "popularity": "1.15",
+                "games": "283",
+                "win_rate_diff": -2.3
             },
             "Riven": {
                 "Name": "Riven",
-                "win_rate": "52.80",
-                "popularity": "1.01",
-                "games": "250",
-                "win_rate_diff": 2.8
+                "win_rate": "52.17",
+                "popularity": "1.03",
+                "games": "253",
+                "win_rate_diff": 2.17
             },
             "Yorick": {
                 "Name": "Yorick",
-                "win_rate": "50.00",
+                "win_rate": "50.43",
                 "popularity": "0.94",
-                "games": "234",
-                "win_rate_diff": 0.0
+                "games": "232",
+                "win_rate_diff": 0.43
             },
             "Rumble": {
                 "Name": "Rumble",
-                "win_rate": "61.40",
-                "popularity": "0.92",
-                "games": "228",
-                "win_rate_diff": 11.4
+                "win_rate": "60.44",
+                "popularity": "0.91",
+                "games": "225",
+                "win_rate_diff": 10.44
             },
             "Vayne": {
                 "Name": "Vayne",
-                "win_rate": "53.64",
-                "popularity": "0.89",
-                "games": "220",
-                "win_rate_diff": 3.64
+                "win_rate": "53.24",
+                "popularity": "0.88",
+                "games": "216",
+                "win_rate_diff": 3.24
             },
             "Urgot": {
                 "Name": "Urgot",
-                "win_rate": "44.81",
-                "popularity": "0.86",
-                "games": "212",
-                "win_rate_diff": -5.19
+                "win_rate": "45.02",
+                "popularity": "0.85",
+                "games": "211",
+                "win_rate_diff": -4.98
             },
             "Sylas": {
                 "Name": "Sylas",
-                "win_rate": "49.17",
-                "popularity": "0.73",
-                "games": "181",
-                "win_rate_diff": -0.83
-            },
-            "Kled": {
-                "Name": "Kled",
-                "win_rate": "53.63",
-                "popularity": "0.72",
-                "games": "179",
-                "win_rate_diff": 3.63
+                "win_rate": "48.90",
+                "popularity": "0.74",
+                "games": "182",
+                "win_rate_diff": -1.1
             },
             "Zed": {
                 "Name": "Zed",
-                "win_rate": "64.61",
-                "popularity": "0.72",
-                "games": "178",
-                "win_rate_diff": 14.61
+                "win_rate": "65.38",
+                "popularity": "0.74",
+                "games": "182",
+                "win_rate_diff": 15.38
+            },
+            "Kled": {
+                "Name": "Kled",
+                "win_rate": "54.86",
+                "popularity": "0.71",
+                "games": "175",
+                "win_rate_diff": 4.86
             },
             "Tahm Kench": {
                 "Name": "Tahm Kench",
-                "win_rate": "52.07",
+                "win_rate": "53.57",
                 "popularity": "0.68",
-                "games": "169",
-                "win_rate_diff": 2.07
+                "games": "168",
+                "win_rate_diff": 3.57
             },
-            "Heimerdinger": {
-                "Name": "Heimerdinger",
-                "win_rate": "54.84",
-                "popularity": "0.63",
-                "games": "155",
-                "win_rate_diff": 4.84
+            "Trundle": {
+                "Name": "Trundle",
+                "win_rate": "60.13",
+                "popularity": "0.64",
+                "games": "158",
+                "win_rate_diff": 10.13
             }
         },
         "jungle": {
             "Lee Sin": {
                 "Name": "Lee Sin",
-                "win_rate": "51.79",
-                "popularity": "7.21",
-                "games": "1,786",
-                "win_rate_diff": 1.79
+                "win_rate": "51.70",
+                "popularity": "7.29",
+                "games": "1,799",
+                "win_rate_diff": 1.7
             },
             "Jarvan IV": {
                 "Name": "Jarvan IV",
-                "win_rate": "51.22",
-                "popularity": "4.47",
-                "games": "1,107",
-                "win_rate_diff": 1.22
+                "win_rate": "51.05",
+                "popularity": "4.45",
+                "games": "1,099",
+                "win_rate_diff": 1.05
             },
             "Graves": {
                 "Name": "Graves",
-                "win_rate": "52.06",
-                "popularity": "4.11",
-                "games": "1,018",
-                "win_rate_diff": 2.06
+                "win_rate": "51.54",
+                "popularity": "4.09",
+                "games": "1,009",
+                "win_rate_diff": 1.54
             },
             "Viego": {
                 "Name": "Viego",
-                "win_rate": "52.02",
-                "popularity": "3.89",
-                "games": "963",
-                "win_rate_diff": 2.02
+                "win_rate": "51.98",
+                "popularity": "3.90",
+                "games": "962",
+                "win_rate_diff": 1.98
             },
             "Qiyana": {
                 "Name": "Qiyana",
-                "win_rate": "55.79",
-                "popularity": "3.59",
-                "games": "889",
-                "win_rate_diff": 5.79
+                "win_rate": "56.02",
+                "popularity": "3.50",
+                "games": "864",
+                "win_rate_diff": 6.02
             },
             "Hecarim": {
                 "Name": "Hecarim",
-                "win_rate": "51.64",
-                "popularity": "3.45",
-                "games": "856",
-                "win_rate_diff": 1.64
+                "win_rate": "50.64",
+                "popularity": "3.46",
+                "games": "855",
+                "win_rate_diff": 0.64
             },
             "Kha'Zix": {
                 "Name": "Kha'Zix",
-                "win_rate": "53.95",
-                "popularity": "3.37",
-                "games": "836",
-                "win_rate_diff": 3.95
+                "win_rate": "53.70",
+                "popularity": "3.40",
+                "games": "838",
+                "win_rate_diff": 3.7
             },
             "Talon": {
                 "Name": "Talon",
-                "win_rate": "52.88",
-                "popularity": "3.37",
-                "games": "834",
-                "win_rate_diff": 2.88
+                "win_rate": "53.47",
+                "popularity": "3.39",
+                "games": "836",
+                "win_rate_diff": 3.47
             },
             "Sylas": {
                 "Name": "Sylas",
-                "win_rate": "50.79",
-                "popularity": "3.32",
-                "games": "823",
-                "win_rate_diff": 0.79
+                "win_rate": "50.37",
+                "popularity": "3.29",
+                "games": "812",
+                "win_rate_diff": 0.37
             },
             "Wukong": {
                 "Name": "Wukong",
-                "win_rate": "52.82",
-                "popularity": "3.00",
-                "games": "744",
-                "win_rate_diff": 2.82
+                "win_rate": "52.40",
+                "popularity": "3.04",
+                "games": "750",
+                "win_rate_diff": 2.4
             },
             "Jayce": {
                 "Name": "Jayce",
-                "win_rate": "56.31",
-                "popularity": "2.62",
-                "games": "650",
-                "win_rate_diff": 6.31
+                "win_rate": "55.93",
+                "popularity": "2.63",
+                "games": "649",
+                "win_rate_diff": 5.93
             },
             "Kayn": {
                 "Name": "Kayn",
-                "win_rate": "54.42",
+                "win_rate": "54.36",
                 "popularity": "2.56",
-                "games": "634",
-                "win_rate_diff": 4.42
+                "games": "631",
+                "win_rate_diff": 4.36
             },
             "Naafiri": {
                 "Name": "Naafiri",
-                "win_rate": "50.49",
+                "win_rate": "49.75",
                 "popularity": "2.45",
-                "games": "608",
-                "win_rate_diff": 0.49
+                "games": "605",
+                "win_rate_diff": -0.25
             },
             "Vi": {
                 "Name": "Vi",
-                "win_rate": "50.33",
-                "popularity": "2.41",
-                "games": "598",
-                "win_rate_diff": 0.33
+                "win_rate": "50.75",
+                "popularity": "2.42",
+                "games": "597",
+                "win_rate_diff": 0.75
             },
             "Rengar": {
                 "Name": "Rengar",
-                "win_rate": "57.98",
-                "popularity": "2.40",
-                "games": "595",
-                "win_rate_diff": 7.98
+                "win_rate": "58.05",
+                "popularity": "2.42",
+                "games": "596",
+                "win_rate_diff": 8.05
             },
             "Lillia": {
                 "Name": "Lillia",
-                "win_rate": "51.27",
-                "popularity": "2.23",
-                "games": "552",
-                "win_rate_diff": 1.27
+                "win_rate": "50.99",
+                "popularity": "2.24",
+                "games": "553",
+                "win_rate_diff": 0.99
             },
             "Master Yi": {
                 "Name": "Master Yi",
-                "win_rate": "47.17",
-                "popularity": "2.07",
-                "games": "513",
-                "win_rate_diff": -2.83
-            },
-            "Taliyah": {
-                "Name": "Taliyah",
-                "win_rate": "50.80",
-                "popularity": "2.02",
-                "games": "500",
-                "win_rate_diff": 0.8
+                "win_rate": "47.71",
+                "popularity": "2.04",
+                "games": "503",
+                "win_rate_diff": -2.29
             },
             "Ekko": {
                 "Name": "Ekko",
-                "win_rate": "52.40",
-                "popularity": "2.02",
+                "win_rate": "52.00",
+                "popularity": "2.03",
                 "games": "500",
-                "win_rate_diff": 2.4
+                "win_rate_diff": 2.0
+            },
+            "Taliyah": {
+                "Name": "Taliyah",
+                "win_rate": "51.92",
+                "popularity": "2.01",
+                "games": "495",
+                "win_rate_diff": 1.92
             },
             "Cho'Gath": {
                 "Name": "Cho'Gath",
-                "win_rate": "52.39",
-                "popularity": "1.94",
-                "games": "481",
-                "win_rate_diff": 2.39
+                "win_rate": "52.12",
+                "popularity": "1.91",
+                "games": "472",
+                "win_rate_diff": 2.12
             },
             "Nidalee": {
                 "Name": "Nidalee",
-                "win_rate": "48.63",
-                "popularity": "1.92",
-                "games": "475",
-                "win_rate_diff": -1.37
+                "win_rate": "49.15",
+                "popularity": "1.90",
+                "games": "468",
+                "win_rate_diff": -0.85
             },
             "Shaco": {
                 "Name": "Shaco",
-                "win_rate": "51.04",
+                "win_rate": "50.12",
                 "popularity": "1.75",
-                "games": "433",
-                "win_rate_diff": 1.04
+                "games": "431",
+                "win_rate_diff": 0.12
             },
             "Kindred": {
                 "Name": "Kindred",
-                "win_rate": "50.75",
-                "popularity": "1.62",
-                "games": "402",
-                "win_rate_diff": 0.75
+                "win_rate": "50.74",
+                "popularity": "1.65",
+                "games": "406",
+                "win_rate_diff": 0.74
             },
             "Bel'Veth": {
                 "Name": "Bel'Veth",
-                "win_rate": "52.41",
-                "popularity": "1.59",
-                "games": "395",
-                "win_rate_diff": 2.41
-            },
-            "Nocturne": {
-                "Name": "Nocturne",
                 "win_rate": "52.93",
                 "popularity": "1.59",
                 "games": "393",
                 "win_rate_diff": 2.93
             },
+            "Nocturne": {
+                "Name": "Nocturne",
+                "win_rate": "52.94",
+                "popularity": "1.58",
+                "games": "391",
+                "win_rate_diff": 2.94
+            },
             "Elise": {
                 "Name": "Elise",
-                "win_rate": "52.79",
-                "popularity": "1.44",
-                "games": "358",
-                "win_rate_diff": 2.79
-            },
-            "Zed": {
-                "Name": "Zed",
-                "win_rate": "53.04",
-                "popularity": "1.39",
-                "games": "345",
-                "win_rate_diff": 3.04
+                "win_rate": "51.66",
+                "popularity": "1.47",
+                "games": "362",
+                "win_rate_diff": 1.66
             },
             "Diana": {
                 "Name": "Diana",
-                "win_rate": "52.77",
-                "popularity": "1.38",
-                "games": "343",
-                "win_rate_diff": 2.77
+                "win_rate": "51.87",
+                "popularity": "1.41",
+                "games": "347",
+                "win_rate_diff": 1.87
+            },
+            "Zed": {
+                "Name": "Zed",
+                "win_rate": "53.62",
+                "popularity": "1.40",
+                "games": "345",
+                "win_rate_diff": 3.62
             },
             "Xin Zhao": {
                 "Name": "Xin Zhao",
-                "win_rate": "50.30",
-                "popularity": "1.33",
-                "games": "330",
-                "win_rate_diff": 0.3
-            },
-            "Evelynn": {
-                "Name": "Evelynn",
-                "win_rate": "54.43",
-                "popularity": "1.32",
-                "games": "327",
-                "win_rate_diff": 4.43
-            },
-            "Shyvana": {
-                "Name": "Shyvana",
-                "win_rate": "59.13",
-                "popularity": "1.30",
+                "win_rate": "51.39",
+                "popularity": "1.31",
                 "games": "323",
-                "win_rate_diff": 9.13
+                "win_rate_diff": 1.39
             },
             "Briar": {
                 "Name": "Briar",
-                "win_rate": "50.62",
+                "win_rate": "49.53",
                 "popularity": "1.30",
-                "games": "322",
-                "win_rate_diff": 0.62
+                "games": "321",
+                "win_rate_diff": -0.47
+            },
+            "Shyvana": {
+                "Name": "Shyvana",
+                "win_rate": "60.19",
+                "popularity": "1.29",
+                "games": "319",
+                "win_rate_diff": 10.19
+            },
+            "Evelynn": {
+                "Name": "Evelynn",
+                "win_rate": "54.72",
+                "popularity": "1.29",
+                "games": "318",
+                "win_rate_diff": 4.72
             },
             "Zac": {
                 "Name": "Zac",
-                "win_rate": "46.18",
-                "popularity": "1.21",
-                "games": "301",
-                "win_rate_diff": -3.82
+                "win_rate": "46.13",
+                "popularity": "1.20",
+                "games": "297",
+                "win_rate_diff": -3.87
             },
             "Rek'Sai": {
                 "Name": "Rek'Sai",
-                "win_rate": "48.34",
-                "popularity": "1.09",
-                "games": "271",
-                "win_rate_diff": -1.66
-            },
-            "Nunu & Willump": {
-                "Name": "Nunu & Willump",
-                "win_rate": "55.98",
-                "popularity": "1.05",
-                "games": "259",
-                "win_rate_diff": 5.98
+                "win_rate": "49.05",
+                "popularity": "1.07",
+                "games": "263",
+                "win_rate_diff": -0.95
             },
             "Zyra": {
                 "Name": "Zyra",
-                "win_rate": "47.45",
-                "popularity": "1.03",
-                "games": "255",
-                "win_rate_diff": -2.55
+                "win_rate": "46.74",
+                "popularity": "1.06",
+                "games": "261",
+                "win_rate_diff": -3.26
+            },
+            "Nunu & Willump": {
+                "Name": "Nunu & Willump",
+                "win_rate": "55.77",
+                "popularity": "1.05",
+                "games": "260",
+                "win_rate_diff": 5.77
             },
             "Dr. Mundo": {
                 "Name": "Dr. Mundo",
-                "win_rate": "50.66",
-                "popularity": "0.92",
-                "games": "229",
-                "win_rate_diff": 0.66
-            },
-            "Sejuani": {
-                "Name": "Sejuani",
-                "win_rate": "53.85",
-                "popularity": "0.84",
-                "games": "208",
-                "win_rate_diff": 3.85
+                "win_rate": "50.21",
+                "popularity": "0.94",
+                "games": "233",
+                "win_rate_diff": 0.21
             },
             "Karthus": {
                 "Name": "Karthus",
-                "win_rate": "54.68",
-                "popularity": "0.82",
-                "games": "203",
-                "win_rate_diff": 4.68
+                "win_rate": "54.85",
+                "popularity": "0.83",
+                "games": "206",
+                "win_rate_diff": 4.85
+            },
+            "Sejuani": {
+                "Name": "Sejuani",
+                "win_rate": "52.94",
+                "popularity": "0.83",
+                "games": "204",
+                "win_rate_diff": 2.94
             },
             "Udyr": {
                 "Name": "Udyr",
-                "win_rate": "45.16",
-                "popularity": "0.75",
-                "games": "186",
-                "win_rate_diff": -4.84
+                "win_rate": "44.69",
+                "popularity": "0.73",
+                "games": "179",
+                "win_rate_diff": -5.31
             },
             "Fiddlesticks": {
                 "Name": "Fiddlesticks",
-                "win_rate": "53.45",
+                "win_rate": "52.91",
                 "popularity": "0.70",
-                "games": "174",
-                "win_rate_diff": 3.45
+                "games": "172",
+                "win_rate_diff": 2.91
             },
             "Warwick": {
                 "Name": "Warwick",
-                "win_rate": "50.61",
-                "popularity": "0.66",
-                "games": "164",
-                "win_rate_diff": 0.61
+                "win_rate": "50.00",
+                "popularity": "0.67",
+                "games": "166",
+                "win_rate_diff": 0.0
             },
             "Skarner": {
                 "Name": "Skarner",
-                "win_rate": "53.99",
-                "popularity": "0.66",
-                "games": "163",
-                "win_rate_diff": 3.99
+                "win_rate": "52.73",
+                "popularity": "0.67",
+                "games": "165",
+                "win_rate_diff": 2.73
             },
             "Ivern": {
                 "Name": "Ivern",
-                "win_rate": "48.68",
-                "popularity": "0.61",
-                "games": "152",
-                "win_rate_diff": -1.32
+                "win_rate": "49.37",
+                "popularity": "0.64",
+                "games": "158",
+                "win_rate_diff": -0.63
             },
             "Gwen": {
                 "Name": "Gwen",
-                "win_rate": "50.99",
-                "popularity": "0.61",
-                "games": "151",
-                "win_rate_diff": 0.99
+                "win_rate": "51.35",
+                "popularity": "0.60",
+                "games": "148",
+                "win_rate_diff": 1.35
             },
             "Malphite": {
                 "Name": "Malphite",
-                "win_rate": "58.33",
-                "popularity": "0.58",
-                "games": "144",
-                "win_rate_diff": 8.33
+                "win_rate": "58.16",
+                "popularity": "0.57",
+                "games": "141",
+                "win_rate_diff": 8.16
             },
             "Zaahen": {
                 "Name": "Zaahen",
-                "win_rate": "48.82",
-                "popularity": "0.51",
-                "games": "127",
-                "win_rate_diff": -1.18
+                "win_rate": "47.29",
+                "popularity": "0.52",
+                "games": "129",
+                "win_rate_diff": -2.71
             }
         },
         "middle": {
             "Ahri": {
                 "Name": "Ahri",
-                "win_rate": "49.36",
+                "win_rate": "50.00",
                 "popularity": "4.72",
-                "games": "1,169",
-                "win_rate_diff": -0.64
+                "games": "1,164",
+                "win_rate_diff": 0.0
             },
             "Viktor": {
                 "Name": "Viktor",
-                "win_rate": "52.96",
-                "popularity": "4.16",
-                "games": "1,031",
-                "win_rate_diff": 2.96
-            },
-            "Syndra": {
-                "Name": "Syndra",
-                "win_rate": "51.27",
-                "popularity": "4.12",
-                "games": "1,022",
-                "win_rate_diff": 1.27
+                "win_rate": "52.57",
+                "popularity": "4.19",
+                "games": "1,033",
+                "win_rate_diff": 2.57
             },
             "Yasuo": {
                 "Name": "Yasuo",
-                "win_rate": "55.14",
-                "popularity": "4.04",
-                "games": "1,001",
-                "win_rate_diff": 5.14
+                "win_rate": "54.23",
+                "popularity": "4.02",
+                "games": "992",
+                "win_rate_diff": 4.23
+            },
+            "Syndra": {
+                "Name": "Syndra",
+                "win_rate": "51.59",
+                "popularity": "3.95",
+                "games": "975",
+                "win_rate_diff": 1.59
             },
             "Zed": {
                 "Name": "Zed",
-                "win_rate": "53.01",
+                "win_rate": "53.34",
                 "popularity": "3.88",
-                "games": "962",
-                "win_rate_diff": 3.01
-            },
-            "Akali": {
-                "Name": "Akali",
-                "win_rate": "52.72",
-                "popularity": "3.70",
-                "games": "918",
-                "win_rate_diff": 2.72
+                "games": "958",
+                "win_rate_diff": 3.34
             },
             "Sylas": {
                 "Name": "Sylas",
-                "win_rate": "53.03",
-                "popularity": "3.66",
-                "games": "907",
-                "win_rate_diff": 3.03
+                "win_rate": "53.36",
+                "popularity": "3.68",
+                "games": "909",
+                "win_rate_diff": 3.36
             },
-            "Yone": {
-                "Name": "Yone",
-                "win_rate": "53.21",
-                "popularity": "3.40",
-                "games": "842",
-                "win_rate_diff": 3.21
+            "Akali": {
+                "Name": "Akali",
+                "win_rate": "52.15",
+                "popularity": "3.68",
+                "games": "909",
+                "win_rate_diff": 2.15
             },
             "Twisted Fate": {
                 "Name": "Twisted Fate",
-                "win_rate": "50.48",
-                "popularity": "3.40",
-                "games": "842",
-                "win_rate_diff": 0.48
+                "win_rate": "50.24",
+                "popularity": "3.44",
+                "games": "848",
+                "win_rate_diff": 0.24
+            },
+            "Yone": {
+                "Name": "Yone",
+                "win_rate": "53.36",
+                "popularity": "3.38",
+                "games": "834",
+                "win_rate_diff": 3.36
             },
             "Katarina": {
                 "Name": "Katarina",
-                "win_rate": "52.84",
-                "popularity": "2.92",
-                "games": "723",
-                "win_rate_diff": 2.84
+                "win_rate": "52.53",
+                "popularity": "2.96",
+                "games": "731",
+                "win_rate_diff": 2.53
             },
             "Locke": {
                 "Name": "Locke",
-                "win_rate": "47.63",
-                "popularity": "2.89",
-                "games": "716",
-                "win_rate_diff": -2.37
+                "win_rate": "47.32",
+                "popularity": "2.87",
+                "games": "708",
+                "win_rate_diff": -2.68
             },
             "Ekko": {
                 "Name": "Ekko",
-                "win_rate": "49.70",
-                "popularity": "2.72",
-                "games": "674",
-                "win_rate_diff": -0.3
-            },
-            "Orianna": {
-                "Name": "Orianna",
-                "win_rate": "55.02",
-                "popularity": "2.66",
-                "games": "658",
-                "win_rate_diff": 5.02
+                "win_rate": "49.18",
+                "popularity": "2.73",
+                "games": "673",
+                "win_rate_diff": -0.82
             },
             "Galio": {
                 "Name": "Galio",
-                "win_rate": "49.38",
-                "popularity": "2.61",
-                "games": "646",
-                "win_rate_diff": -0.62
+                "win_rate": "49.24",
+                "popularity": "2.67",
+                "games": "660",
+                "win_rate_diff": -0.76
+            },
+            "Orianna": {
+                "Name": "Orianna",
+                "win_rate": "54.74",
+                "popularity": "2.65",
+                "games": "654",
+                "win_rate_diff": 4.74
             },
             "Lissandra": {
                 "Name": "Lissandra",
-                "win_rate": "53.15",
-                "popularity": "2.44",
+                "win_rate": "51.82",
+                "popularity": "2.45",
                 "games": "604",
-                "win_rate_diff": 3.15
+                "win_rate_diff": 1.82
             },
             "Vladimir": {
                 "Name": "Vladimir",
-                "win_rate": "53.21",
-                "popularity": "2.39",
-                "games": "592",
-                "win_rate_diff": 3.21
+                "win_rate": "53.49",
+                "popularity": "2.38",
+                "games": "587",
+                "win_rate_diff": 3.49
             },
             "LeBlanc": {
                 "Name": "LeBlanc",
-                "win_rate": "51.23",
-                "popularity": "2.13",
-                "games": "529",
-                "win_rate_diff": 1.23
+                "win_rate": "52.01",
+                "popularity": "2.12",
+                "games": "523",
+                "win_rate_diff": 2.01
             },
             "Kassadin": {
                 "Name": "Kassadin",
-                "win_rate": "53.28",
+                "win_rate": "53.77",
                 "popularity": "2.09",
-                "games": "518",
-                "win_rate_diff": 3.28
+                "games": "517",
+                "win_rate_diff": 3.77
             },
             "Xerath": {
                 "Name": "Xerath",
                 "win_rate": "55.86",
-                "popularity": "2.03",
+                "popularity": "2.04",
                 "games": "503",
                 "win_rate_diff": 5.86
             },
             "Hwei": {
                 "Name": "Hwei",
-                "win_rate": "50.77",
-                "popularity": "1.83",
-                "games": "453",
-                "win_rate_diff": 0.77
+                "win_rate": "50.00",
+                "popularity": "1.82",
+                "games": "448",
+                "win_rate_diff": 0.0
             },
             "Fizz": {
                 "Name": "Fizz",
-                "win_rate": "52.18",
-                "popularity": "1.76",
-                "games": "435",
-                "win_rate_diff": 2.18
+                "win_rate": "51.66",
+                "popularity": "1.71",
+                "games": "422",
+                "win_rate_diff": 1.66
             },
             "Zoe": {
                 "Name": "Zoe",
-                "win_rate": "51.24",
-                "popularity": "1.62",
-                "games": "402",
-                "win_rate_diff": 1.24
-            },
-            "Akshan": {
-                "Name": "Akshan",
-                "win_rate": "53.35",
-                "popularity": "1.51",
-                "games": "373",
-                "win_rate_diff": 3.35
+                "win_rate": "50.13",
+                "popularity": "1.61",
+                "games": "397",
+                "win_rate_diff": 0.13
             },
             "Lux": {
                 "Name": "Lux",
@@ -831,413 +824,420 @@
                 "games": "371",
                 "win_rate_diff": -0.13
             },
-            "Aurora": {
-                "Name": "Aurora",
-                "win_rate": "53.01",
-                "popularity": "1.48",
-                "games": "366",
-                "win_rate_diff": 3.01
-            },
             "Taliyah": {
                 "Name": "Taliyah",
-                "win_rate": "55.52",
-                "popularity": "1.46",
-                "games": "362",
-                "win_rate_diff": 5.52
+                "win_rate": "55.16",
+                "popularity": "1.49",
+                "games": "368",
+                "win_rate_diff": 5.16
             },
-            "Malzahar": {
-                "Name": "Malzahar",
-                "win_rate": "52.96",
-                "popularity": "1.43",
-                "games": "355",
-                "win_rate_diff": 2.96
+            "Akshan": {
+                "Name": "Akshan",
+                "win_rate": "53.26",
+                "popularity": "1.49",
+                "games": "368",
+                "win_rate_diff": 3.26
+            },
+            "Aurora": {
+                "Name": "Aurora",
+                "win_rate": "52.65",
+                "popularity": "1.45",
+                "games": "359",
+                "win_rate_diff": 2.65
             },
             "Irelia": {
                 "Name": "Irelia",
                 "win_rate": "54.26",
-                "popularity": "1.42",
+                "popularity": "1.43",
                 "games": "352",
                 "win_rate_diff": 4.26
             },
+            "Malzahar": {
+                "Name": "Malzahar",
+                "win_rate": "52.99",
+                "popularity": "1.42",
+                "games": "351",
+                "win_rate_diff": 2.99
+            },
             "Ezreal": {
                 "Name": "Ezreal",
-                "win_rate": "60.83",
-                "popularity": "1.27",
-                "games": "314",
-                "win_rate_diff": 10.83
+                "win_rate": "60.68",
+                "popularity": "1.31",
+                "games": "323",
+                "win_rate_diff": 10.68
             },
             "Diana": {
                 "Name": "Diana",
-                "win_rate": "54.19",
-                "popularity": "1.25",
+                "win_rate": "53.87",
+                "popularity": "1.26",
                 "games": "310",
-                "win_rate_diff": 4.19
+                "win_rate_diff": 3.87
             },
             "Annie": {
                 "Name": "Annie",
-                "win_rate": "46.05",
-                "popularity": "1.17",
-                "games": "291",
-                "win_rate_diff": -3.95
+                "win_rate": "46.44",
+                "popularity": "1.20",
+                "games": "295",
+                "win_rate_diff": -3.56
             },
             "Qiyana": {
                 "Name": "Qiyana",
                 "win_rate": "50.00",
-                "popularity": "1.14",
-                "games": "282",
+                "popularity": "1.13",
+                "games": "278",
                 "win_rate_diff": 0.0
             },
             "Vex": {
                 "Name": "Vex",
-                "win_rate": "53.56",
-                "popularity": "1.08",
-                "games": "267",
-                "win_rate_diff": 3.56
-            },
-            "Anivia": {
-                "Name": "Anivia",
-                "win_rate": "45.45",
-                "popularity": "1.07",
-                "games": "264",
-                "win_rate_diff": -4.55
+                "win_rate": "53.90",
+                "popularity": "1.09",
+                "games": "269",
+                "win_rate_diff": 3.9
             },
             "Azir": {
                 "Name": "Azir",
-                "win_rate": "55.13",
-                "popularity": "1.06",
-                "games": "263",
-                "win_rate_diff": 5.13
+                "win_rate": "54.51",
+                "popularity": "1.08",
+                "games": "266",
+                "win_rate_diff": 4.51
+            },
+            "Anivia": {
+                "Name": "Anivia",
+                "win_rate": "44.91",
+                "popularity": "1.07",
+                "games": "265",
+                "win_rate_diff": -5.09
             },
             "Veigar": {
                 "Name": "Veigar",
-                "win_rate": "55.36",
+                "win_rate": "54.94",
                 "popularity": "0.94",
                 "games": "233",
-                "win_rate_diff": 5.36
+                "win_rate_diff": 4.94
             },
             "Ryze": {
                 "Name": "Ryze",
-                "win_rate": "47.62",
-                "popularity": "0.93",
-                "games": "231",
-                "win_rate_diff": -2.38
+                "win_rate": "48.71",
+                "popularity": "0.94",
+                "games": "232",
+                "win_rate_diff": -1.29
             },
             "Talon": {
                 "Name": "Talon",
-                "win_rate": "51.79",
+                "win_rate": "51.13",
                 "popularity": "0.90",
-                "games": "224",
-                "win_rate_diff": 1.79
+                "games": "221",
+                "win_rate_diff": 1.13
             },
             "Cassiopeia": {
                 "Name": "Cassiopeia",
-                "win_rate": "54.21",
-                "popularity": "0.86",
-                "games": "214",
-                "win_rate_diff": 4.21
+                "win_rate": "52.31",
+                "popularity": "0.88",
+                "games": "216",
+                "win_rate_diff": 2.31
             },
             "Mel": {
                 "Name": "Mel",
-                "win_rate": "52.58",
+                "win_rate": "50.94",
                 "popularity": "0.86",
-                "games": "213",
-                "win_rate_diff": 2.58
+                "games": "212",
+                "win_rate_diff": 0.94
             },
             "Kayle": {
                 "Name": "Kayle",
-                "win_rate": "56.25",
-                "popularity": "0.84",
-                "games": "208",
-                "win_rate_diff": 6.25
+                "win_rate": "57.55",
+                "popularity": "0.86",
+                "games": "212",
+                "win_rate_diff": 7.55
             },
             "Aurelion Sol": {
                 "Name": "Aurelion Sol",
-                "win_rate": "49.03",
+                "win_rate": "49.27",
                 "popularity": "0.83",
-                "games": "206",
-                "win_rate_diff": -0.97
+                "games": "205",
+                "win_rate_diff": -0.73
             },
             "Vel'Koz": {
                 "Name": "Vel'Koz",
-                "win_rate": "48.99",
-                "popularity": "0.60",
-                "games": "149",
-                "win_rate_diff": -1.01
+                "win_rate": "50.00",
+                "popularity": "0.61",
+                "games": "150",
+                "win_rate_diff": 0.0
             },
             "Jayce": {
                 "Name": "Jayce",
-                "win_rate": "47.73",
-                "popularity": "0.53",
-                "games": "132",
-                "win_rate_diff": -2.27
+                "win_rate": "49.21",
+                "popularity": "0.51",
+                "games": "126",
+                "win_rate_diff": -0.79
             },
             "Pantheon": {
                 "Name": "Pantheon",
-                "win_rate": "48.33",
-                "popularity": "0.48",
-                "games": "120",
-                "win_rate_diff": -1.67
+                "win_rate": "47.11",
+                "popularity": "0.49",
+                "games": "121",
+                "win_rate_diff": -2.89
             },
             "Swain": {
                 "Name": "Swain",
-                "win_rate": "39.29",
+                "win_rate": "38.74",
                 "popularity": "0.45",
-                "games": "112",
-                "win_rate_diff": -10.71
+                "games": "111",
+                "win_rate_diff": -11.26
             },
             "Malphite": {
                 "Name": "Malphite",
-                "win_rate": "53.85",
-                "popularity": "0.42",
-                "games": "104",
-                "win_rate_diff": 3.85
+                "win_rate": "53.92",
+                "popularity": "0.41",
+                "games": "102",
+                "win_rate_diff": 3.92
             }
         },
         "bottom": {
             "Kai'Sa": {
                 "Name": "Kai'Sa",
-                "win_rate": "54.29",
-                "popularity": "10.78",
-                "games": "2,671",
-                "win_rate_diff": 4.29
+                "win_rate": "54.31",
+                "popularity": "10.71",
+                "games": "2,642",
+                "win_rate_diff": 4.31
             },
             "Jhin": {
                 "Name": "Jhin",
-                "win_rate": "53.21",
-                "popularity": "9.29",
-                "games": "2,302",
-                "win_rate_diff": 3.21
+                "win_rate": "53.11",
+                "popularity": "9.32",
+                "games": "2,301",
+                "win_rate_diff": 3.11
             },
             "Ezreal": {
                 "Name": "Ezreal",
-                "win_rate": "54.88",
-                "popularity": "8.93",
-                "games": "2,212",
-                "win_rate_diff": 4.88
+                "win_rate": "54.75",
+                "popularity": "8.92",
+                "games": "2,201",
+                "win_rate_diff": 4.75
             },
             "Yunara": {
                 "Name": "Yunara",
-                "win_rate": "52.32",
-                "popularity": "6.19",
-                "games": "1,533",
-                "win_rate_diff": 2.32
+                "win_rate": "52.61",
+                "popularity": "6.12",
+                "games": "1,511",
+                "win_rate_diff": 2.61
             },
             "Xayah": {
                 "Name": "Xayah",
-                "win_rate": "51.54",
-                "popularity": "4.57",
-                "games": "1,133",
-                "win_rate_diff": 1.54
+                "win_rate": "51.62",
+                "popularity": "4.62",
+                "games": "1,141",
+                "win_rate_diff": 1.62
             },
             "Jinx": {
                 "Name": "Jinx",
-                "win_rate": "54.41",
-                "popularity": "4.21",
-                "games": "1,044",
-                "win_rate_diff": 4.41
+                "win_rate": "54.21",
+                "popularity": "4.24",
+                "games": "1,046",
+                "win_rate_diff": 4.21
             },
             "Lucian": {
                 "Name": "Lucian",
-                "win_rate": "53.04",
-                "popularity": "4.12",
-                "games": "1,020",
-                "win_rate_diff": 3.04
+                "win_rate": "53.31",
+                "popularity": "4.10",
+                "games": "1,011",
+                "win_rate_diff": 3.31
             },
             "Caitlyn": {
                 "Name": "Caitlyn",
-                "win_rate": "53.22",
-                "popularity": "3.89",
-                "games": "964",
-                "win_rate_diff": 3.22
+                "win_rate": "52.02",
+                "popularity": "3.90",
+                "games": "963",
+                "win_rate_diff": 2.02
             },
             "Corki": {
                 "Name": "Corki",
-                "win_rate": "49.79",
-                "popularity": "3.80",
+                "win_rate": "49.47",
+                "popularity": "3.82",
                 "games": "942",
-                "win_rate_diff": -0.21
+                "win_rate_diff": -0.53
             },
             "Aphelios": {
                 "Name": "Aphelios",
-                "win_rate": "52.53",
-                "popularity": "3.27",
-                "games": "811",
-                "win_rate_diff": 2.53
+                "win_rate": "52.25",
+                "popularity": "3.24",
+                "games": "800",
+                "win_rate_diff": 2.25
             },
             "Zeri": {
                 "Name": "Zeri",
-                "win_rate": "52.11",
-                "popularity": "3.24",
-                "games": "804",
-                "win_rate_diff": 2.11
+                "win_rate": "51.90",
+                "popularity": "3.20",
+                "games": "790",
+                "win_rate_diff": 1.9
             },
             "Kalista": {
                 "Name": "Kalista",
-                "win_rate": "50.28",
-                "popularity": "2.87",
-                "games": "712",
-                "win_rate_diff": 0.28
+                "win_rate": "50.14",
+                "popularity": "2.86",
+                "games": "706",
+                "win_rate_diff": 0.14
             },
             "Tristana": {
                 "Name": "Tristana",
-                "win_rate": "51.65",
-                "popularity": "2.57",
-                "games": "637",
-                "win_rate_diff": 1.65
-            },
-            "Miss Fortune": {
-                "Name": "Miss Fortune",
-                "win_rate": "51.97",
-                "popularity": "2.36",
-                "games": "585",
-                "win_rate_diff": 1.97
+                "win_rate": "51.44",
+                "popularity": "2.53",
+                "games": "624",
+                "win_rate_diff": 1.44
             },
             "Twitch": {
                 "Name": "Twitch",
-                "win_rate": "53.81",
+                "win_rate": "53.45",
+                "popularity": "2.35",
+                "games": "580",
+                "win_rate_diff": 3.45
+            },
+            "Miss Fortune": {
+                "Name": "Miss Fortune",
+                "win_rate": "51.91",
                 "popularity": "2.33",
-                "games": "578",
-                "win_rate_diff": 3.81
+                "games": "576",
+                "win_rate_diff": 1.91
             },
             "Sivir": {
                 "Name": "Sivir",
-                "win_rate": "52.41",
+                "win_rate": "53.45",
                 "popularity": "2.18",
-                "games": "540",
-                "win_rate_diff": 2.41
+                "games": "537",
+                "win_rate_diff": 3.45
             },
             "Draven": {
                 "Name": "Draven",
-                "win_rate": "48.29",
-                "popularity": "2.12",
-                "games": "526",
-                "win_rate_diff": -1.71
+                "win_rate": "48.00",
+                "popularity": "2.13",
+                "games": "525",
+                "win_rate_diff": -2.0
             },
             "Ashe": {
                 "Name": "Ashe",
-                "win_rate": "50.00",
-                "popularity": "2.10",
-                "games": "520",
-                "win_rate_diff": 0.0
+                "win_rate": "50.86",
+                "popularity": "2.11",
+                "games": "521",
+                "win_rate_diff": 0.86
             },
             "Smolder": {
                 "Name": "Smolder",
-                "win_rate": "50.00",
-                "popularity": "1.99",
-                "games": "494",
-                "win_rate_diff": 0.0
+                "win_rate": "49.60",
+                "popularity": "2.03",
+                "games": "500",
+                "win_rate_diff": -0.4
             },
             "Varus": {
                 "Name": "Varus",
-                "win_rate": "55.33",
-                "popularity": "1.63",
-                "games": "403",
-                "win_rate_diff": 5.33
+                "win_rate": "55.39",
+                "popularity": "1.62",
+                "games": "399",
+                "win_rate_diff": 5.39
             },
             "Vayne": {
                 "Name": "Vayne",
-                "win_rate": "54.32",
+                "win_rate": "53.87",
                 "popularity": "1.31",
-                "games": "324",
-                "win_rate_diff": 4.32
+                "games": "323",
+                "win_rate_diff": 3.87
             },
             "Samira": {
                 "Name": "Samira",
-                "win_rate": "51.32",
+                "win_rate": "50.50",
                 "popularity": "1.22",
-                "games": "302",
-                "win_rate_diff": 1.32
+                "games": "301",
+                "win_rate_diff": 0.5
             },
             "Kog'Maw": {
                 "Name": "Kog'Maw",
-                "win_rate": "48.63",
-                "popularity": "1.18",
-                "games": "292",
-                "win_rate_diff": -1.37
+                "win_rate": "49.50",
+                "popularity": "1.21",
+                "games": "299",
+                "win_rate_diff": -0.5
             },
             "Yasuo": {
                 "Name": "Yasuo",
-                "win_rate": "50.34",
+                "win_rate": "50.69",
                 "popularity": "1.18",
-                "games": "292",
-                "win_rate_diff": 0.34
+                "games": "290",
+                "win_rate_diff": 0.69
             },
             "Ziggs": {
                 "Name": "Ziggs",
-                "win_rate": "51.41",
-                "popularity": "1.00",
-                "games": "249",
-                "win_rate_diff": 1.41
+                "win_rate": "50.00",
+                "popularity": "1.03",
+                "games": "254",
+                "win_rate_diff": 0.0
             },
             "Viktor": {
                 "Name": "Viktor",
-                "win_rate": "52.38",
-                "popularity": "0.76",
-                "games": "189",
-                "win_rate_diff": 2.38
+                "win_rate": "52.17",
+                "popularity": "0.75",
+                "games": "184",
+                "win_rate_diff": 2.17
             },
             "Mel": {
                 "Name": "Mel",
-                "win_rate": "57.30",
-                "popularity": "0.72",
-                "games": "178",
-                "win_rate_diff": 7.3
+                "win_rate": "57.71",
+                "popularity": "0.71",
+                "games": "175",
+                "win_rate_diff": 7.71
             },
             "Vel'Koz": {
                 "Name": "Vel'Koz",
-                "win_rate": "38.46",
+                "win_rate": "37.87",
                 "popularity": "0.68",
                 "games": "169",
-                "win_rate_diff": -11.54
+                "win_rate_diff": -12.13
             },
             "Hwei": {
                 "Name": "Hwei",
-                "win_rate": "46.15",
-                "popularity": "0.63",
-                "games": "156",
-                "win_rate_diff": -3.85
-            },
-            "Lux": {
-                "Name": "Lux",
-                "win_rate": "44.81",
-                "popularity": "0.62",
-                "games": "154",
-                "win_rate_diff": -5.19
+                "win_rate": "46.01",
+                "popularity": "0.66",
+                "games": "163",
+                "win_rate_diff": -3.99
             },
             "Syndra": {
                 "Name": "Syndra",
-                "win_rate": "53.29",
-                "popularity": "0.61",
-                "games": "152",
-                "win_rate_diff": 3.29
+                "win_rate": "53.02",
+                "popularity": "0.60",
+                "games": "149",
+                "win_rate_diff": 3.02
+            },
+            "Lux": {
+                "Name": "Lux",
+                "win_rate": "43.45",
+                "popularity": "0.59",
+                "games": "145",
+                "win_rate_diff": -6.55
             },
             "Karthus": {
                 "Name": "Karthus",
-                "win_rate": "52.14",
-                "popularity": "0.56",
-                "games": "140",
-                "win_rate_diff": 2.14
-            },
-            "Swain": {
-                "Name": "Swain",
-                "win_rate": "45.93",
-                "popularity": "0.54",
-                "games": "135",
-                "win_rate_diff": -4.07
+                "win_rate": "50.70",
+                "popularity": "0.58",
+                "games": "142",
+                "win_rate_diff": 0.7
             },
             "Vladimir": {
                 "Name": "Vladimir",
-                "win_rate": "46.27",
+                "win_rate": "45.99",
+                "popularity": "0.56",
+                "games": "137",
+                "win_rate_diff": -4.01
+            },
+            "Swain": {
+                "Name": "Swain",
+                "win_rate": "47.01",
                 "popularity": "0.54",
                 "games": "134",
-                "win_rate_diff": -3.73
+                "win_rate_diff": -2.99
             },
             "Katarina": {
                 "Name": "Katarina",
-                "win_rate": "42.06",
+                "win_rate": "40.48",
                 "popularity": "0.51",
                 "games": "126",
-                "win_rate_diff": -7.94
+                "win_rate_diff": -9.52
             },
             "Aurelion Sol": {
                 "Name": "Aurelion Sol",
@@ -1255,66 +1255,66 @@
             },
             "Veigar": {
                 "Name": "Veigar",
-                "win_rate": "44.79",
-                "popularity": "0.39",
-                "games": "96",
-                "win_rate_diff": -5.21
+                "win_rate": "42.86",
+                "popularity": "0.40",
+                "games": "98",
+                "win_rate_diff": -7.14
             },
             "Seraphine": {
                 "Name": "Seraphine",
-                "win_rate": "48.31",
-                "popularity": "0.36",
-                "games": "89",
-                "win_rate_diff": -1.69
+                "win_rate": "48.42",
+                "popularity": "0.38",
+                "games": "95",
+                "win_rate_diff": -1.58
             },
             "Xerath": {
                 "Name": "Xerath",
-                "win_rate": "52.27",
-                "popularity": "0.36",
-                "games": "88",
-                "win_rate_diff": 2.27
+                "win_rate": "51.76",
+                "popularity": "0.34",
+                "games": "85",
+                "win_rate_diff": 1.76
             },
             "Taliyah": {
                 "Name": "Taliyah",
-                "win_rate": "42.67",
-                "popularity": "0.30",
-                "games": "75",
-                "win_rate_diff": -7.33
+                "win_rate": "41.56",
+                "popularity": "0.31",
+                "games": "77",
+                "win_rate_diff": -8.44
             },
             "Brand": {
                 "Name": "Brand",
-                "win_rate": "52.94",
-                "popularity": "0.27",
-                "games": "68",
-                "win_rate_diff": 2.94
+                "win_rate": "53.23",
+                "popularity": "0.25",
+                "games": "62",
+                "win_rate_diff": 3.23
             },
             "Cassiopeia": {
                 "Name": "Cassiopeia",
-                "win_rate": "51.72",
-                "popularity": "0.23",
-                "games": "58",
-                "win_rate_diff": 1.72
+                "win_rate": "51.67",
+                "popularity": "0.24",
+                "games": "60",
+                "win_rate_diff": 1.67
             },
             "Senna": {
                 "Name": "Senna",
-                "win_rate": "40.48",
+                "win_rate": "39.53",
                 "popularity": "0.17",
-                "games": "42",
-                "win_rate_diff": -9.52
+                "games": "43",
+                "win_rate_diff": -10.47
             },
             "Yone": {
                 "Name": "Yone",
-                "win_rate": "40.00",
-                "popularity": "0.14",
-                "games": "35",
-                "win_rate_diff": -10.0
+                "win_rate": "40.54",
+                "popularity": "0.15",
+                "games": "37",
+                "win_rate_diff": -9.46
             },
             "Akshan": {
                 "Name": "Akshan",
-                "win_rate": "44.83",
-                "popularity": "0.12",
-                "games": "29",
-                "win_rate_diff": -5.17
+                "win_rate": "48.39",
+                "popularity": "0.13",
+                "games": "31",
+                "win_rate_diff": -1.61
             },
             "Twisted Fate": {
                 "Name": "Twisted Fate",
@@ -1327,311 +1327,311 @@
         "support": {
             "Lulu": {
                 "Name": "Lulu",
-                "win_rate": "55.70",
-                "popularity": "7.25",
-                "games": "1,797",
-                "win_rate_diff": 5.7
+                "win_rate": "55.58",
+                "popularity": "7.22",
+                "games": "1,783",
+                "win_rate_diff": 5.58
             },
             "Thresh": {
                 "Name": "Thresh",
-                "win_rate": "50.68",
+                "win_rate": "51.08",
                 "popularity": "6.54",
-                "games": "1,620",
-                "win_rate_diff": 0.68
+                "games": "1,615",
+                "win_rate_diff": 1.08
             },
             "Nautilus": {
                 "Name": "Nautilus",
-                "win_rate": "51.22",
-                "popularity": "5.96",
-                "games": "1,478",
-                "win_rate_diff": 1.22
+                "win_rate": "50.62",
+                "popularity": "5.88",
+                "games": "1,452",
+                "win_rate_diff": 0.62
             },
             "Nami": {
                 "Name": "Nami",
-                "win_rate": "50.70",
+                "win_rate": "50.48",
                 "popularity": "5.47",
-                "games": "1,355",
-                "win_rate_diff": 0.7
+                "games": "1,349",
+                "win_rate_diff": 0.48
             },
             "Karma": {
                 "Name": "Karma",
-                "win_rate": "53.57",
-                "popularity": "4.64",
-                "games": "1,150",
-                "win_rate_diff": 3.57
+                "win_rate": "54.13",
+                "popularity": "4.61",
+                "games": "1,138",
+                "win_rate_diff": 4.13
             },
             "Alistar": {
                 "Name": "Alistar",
-                "win_rate": "49.77",
-                "popularity": "4.39",
-                "games": "1,087",
-                "win_rate_diff": -0.23
+                "win_rate": "49.08",
+                "popularity": "4.40",
+                "games": "1,086",
+                "win_rate_diff": -0.92
             },
             "Blitzcrank": {
                 "Name": "Blitzcrank",
-                "win_rate": "50.78",
-                "popularity": "4.12",
-                "games": "1,020",
-                "win_rate_diff": 0.78
+                "win_rate": "50.68",
+                "popularity": "4.15",
+                "games": "1,024",
+                "win_rate_diff": 0.68
             },
             "Leona": {
                 "Name": "Leona",
-                "win_rate": "50.54",
-                "popularity": "3.77",
-                "games": "934",
-                "win_rate_diff": 0.54
-            },
-            "Yuumi": {
-                "Name": "Yuumi",
-                "win_rate": "57.14",
-                "popularity": "2.94",
-                "games": "728",
-                "win_rate_diff": 7.14
-            },
-            "Rakan": {
-                "Name": "Rakan",
-                "win_rate": "51.59",
-                "popularity": "2.92",
-                "games": "723",
-                "win_rate_diff": 1.59
+                "win_rate": "50.63",
+                "popularity": "3.83",
+                "games": "946",
+                "win_rate_diff": 0.63
             },
             "Janna": {
                 "Name": "Janna",
-                "win_rate": "51.46",
-                "popularity": "2.89",
-                "games": "717",
-                "win_rate_diff": 1.46
+                "win_rate": "51.99",
+                "popularity": "2.95",
+                "games": "729",
+                "win_rate_diff": 1.99
+            },
+            "Rakan": {
+                "Name": "Rakan",
+                "win_rate": "50.76",
+                "popularity": "2.95",
+                "games": "727",
+                "win_rate_diff": 0.76
+            },
+            "Yuumi": {
+                "Name": "Yuumi",
+                "win_rate": "57.54",
+                "popularity": "2.93",
+                "games": "723",
+                "win_rate_diff": 7.54
             },
             "Milio": {
                 "Name": "Milio",
-                "win_rate": "53.28",
+                "win_rate": "53.23",
                 "popularity": "2.89",
-                "games": "717",
-                "win_rate_diff": 3.28
+                "games": "712",
+                "win_rate_diff": 3.23
             },
             "Seraphine": {
                 "Name": "Seraphine",
-                "win_rate": "52.79",
-                "popularity": "2.89",
-                "games": "716",
-                "win_rate_diff": 2.79
-            },
-            "Pyke": {
-                "Name": "Pyke",
-                "win_rate": "50.80",
-                "popularity": "2.78",
-                "games": "689",
-                "win_rate_diff": 0.8
+                "win_rate": "52.40",
+                "popularity": "2.87",
+                "games": "708",
+                "win_rate_diff": 2.4
             },
             "Senna": {
                 "Name": "Senna",
-                "win_rate": "48.55",
-                "popularity": "2.78",
-                "games": "688",
-                "win_rate_diff": -1.45
+                "win_rate": "47.68",
+                "popularity": "2.80",
+                "games": "690",
+                "win_rate_diff": -2.32
+            },
+            "Pyke": {
+                "Name": "Pyke",
+                "win_rate": "51.09",
+                "popularity": "2.79",
+                "games": "689",
+                "win_rate_diff": 1.09
             },
             "Rell": {
                 "Name": "Rell",
                 "win_rate": "48.89",
-                "popularity": "2.73",
+                "popularity": "2.74",
                 "games": "677",
                 "win_rate_diff": -1.11
             },
             "Bard": {
                 "Name": "Bard",
-                "win_rate": "52.62",
-                "popularity": "2.69",
-                "games": "667",
-                "win_rate_diff": 2.62
+                "win_rate": "52.96",
+                "popularity": "2.67",
+                "games": "659",
+                "win_rate_diff": 2.96
             },
             "Braum": {
                 "Name": "Braum",
-                "win_rate": "46.71",
-                "popularity": "2.57",
+                "win_rate": "46.08",
+                "popularity": "2.59",
                 "games": "638",
-                "win_rate_diff": -3.29
+                "win_rate_diff": -3.92
             },
             "Sona": {
                 "Name": "Sona",
-                "win_rate": "52.94",
-                "popularity": "2.40",
-                "games": "595",
-                "win_rate_diff": 2.94
+                "win_rate": "53.42",
+                "popularity": "2.43",
+                "games": "599",
+                "win_rate_diff": 3.42
             },
             "Soraka": {
                 "Name": "Soraka",
-                "win_rate": "50.34",
-                "popularity": "2.36",
-                "games": "586",
-                "win_rate_diff": 0.34
+                "win_rate": "50.08",
+                "popularity": "2.39",
+                "games": "589",
+                "win_rate_diff": 0.08
             },
             "Zilean": {
                 "Name": "Zilean",
-                "win_rate": "48.40",
-                "popularity": "1.64",
+                "win_rate": "48.16",
+                "popularity": "1.65",
                 "games": "407",
-                "win_rate_diff": -1.6
+                "win_rate_diff": -1.84
             },
             "Lux": {
                 "Name": "Lux",
-                "win_rate": "54.08",
-                "popularity": "1.58",
-                "games": "392",
-                "win_rate_diff": 4.08
+                "win_rate": "54.59",
+                "popularity": "1.54",
+                "games": "381",
+                "win_rate_diff": 4.59
             },
             "Pantheon": {
                 "Name": "Pantheon",
-                "win_rate": "56.21",
-                "popularity": "1.36",
-                "games": "338",
-                "win_rate_diff": 6.21
+                "win_rate": "56.36",
+                "popularity": "1.34",
+                "games": "330",
+                "win_rate_diff": 6.36
             },
             "Renata Glasc": {
                 "Name": "Renata Glasc",
-                "win_rate": "50.62",
-                "popularity": "1.31",
-                "games": "324",
-                "win_rate_diff": 0.62
+                "win_rate": "50.31",
+                "popularity": "1.29",
+                "games": "318",
+                "win_rate_diff": 0.31
             },
             "Morgana": {
                 "Name": "Morgana",
-                "win_rate": "56.35",
-                "popularity": "1.24",
-                "games": "307",
-                "win_rate_diff": 6.35
+                "win_rate": "56.58",
+                "popularity": "1.23",
+                "games": "304",
+                "win_rate_diff": 6.58
             },
             "Vel'Koz": {
                 "Name": "Vel'Koz",
-                "win_rate": "51.77",
-                "popularity": "1.14",
-                "games": "282",
-                "win_rate_diff": 1.77
+                "win_rate": "51.24",
+                "popularity": "1.15",
+                "games": "283",
+                "win_rate_diff": 1.24
             },
             "Neeko": {
                 "Name": "Neeko",
-                "win_rate": "49.59",
+                "win_rate": "49.79",
                 "popularity": "0.98",
-                "games": "244",
-                "win_rate_diff": -0.41
+                "games": "243",
+                "win_rate_diff": -0.21
             },
             "Poppy": {
                 "Name": "Poppy",
-                "win_rate": "51.75",
+                "win_rate": "51.33",
                 "popularity": "0.92",
-                "games": "228",
-                "win_rate_diff": 1.75
+                "games": "226",
+                "win_rate_diff": 1.33
             },
             "Swain": {
                 "Name": "Swain",
-                "win_rate": "49.56",
-                "popularity": "0.91",
+                "win_rate": "48.23",
+                "popularity": "0.92",
                 "games": "226",
-                "win_rate_diff": -0.44
-            },
-            "Zyra": {
-                "Name": "Zyra",
-                "win_rate": "54.98",
-                "popularity": "0.85",
-                "games": "211",
-                "win_rate_diff": 4.98
+                "win_rate_diff": -1.77
             },
             "Maokai": {
                 "Name": "Maokai",
-                "win_rate": "50.00",
-                "popularity": "0.82",
+                "win_rate": "50.49",
+                "popularity": "0.83",
+                "games": "206",
+                "win_rate_diff": 0.49
+            },
+            "Zyra": {
+                "Name": "Zyra",
+                "win_rate": "53.92",
+                "popularity": "0.83",
                 "games": "204",
-                "win_rate_diff": 0.0
+                "win_rate_diff": 3.92
             },
             "Camille": {
                 "Name": "Camille",
-                "win_rate": "56.32",
-                "popularity": "0.77",
-                "games": "190",
-                "win_rate_diff": 6.32
+                "win_rate": "54.84",
+                "popularity": "0.75",
+                "games": "186",
+                "win_rate_diff": 4.84
             },
             "Xerath": {
                 "Name": "Xerath",
-                "win_rate": "56.99",
-                "popularity": "0.75",
-                "games": "186",
-                "win_rate_diff": 6.99
+                "win_rate": "55.49",
+                "popularity": "0.74",
+                "games": "182",
+                "win_rate_diff": 5.49
             },
             "Taric": {
                 "Name": "Taric",
-                "win_rate": "46.74",
-                "popularity": "0.74",
-                "games": "184",
-                "win_rate_diff": -3.26
+                "win_rate": "47.75",
+                "popularity": "0.72",
+                "games": "178",
+                "win_rate_diff": -2.25
             },
             "Sylas": {
                 "Name": "Sylas",
-                "win_rate": "46.91",
+                "win_rate": "46.88",
                 "popularity": "0.65",
-                "games": "162",
-                "win_rate_diff": -3.09
+                "games": "160",
+                "win_rate_diff": -3.12
             },
             "Tahm Kench": {
                 "Name": "Tahm Kench",
-                "win_rate": "43.48",
-                "popularity": "0.65",
-                "games": "161",
-                "win_rate_diff": -6.52
+                "win_rate": "44.03",
+                "popularity": "0.64",
+                "games": "159",
+                "win_rate_diff": -5.97
             },
             "Zoe": {
                 "Name": "Zoe",
-                "win_rate": "56.34",
-                "popularity": "0.57",
-                "games": "142",
-                "win_rate_diff": 6.34
+                "win_rate": "55.41",
+                "popularity": "0.60",
+                "games": "148",
+                "win_rate_diff": 5.41
             },
             "Elise": {
                 "Name": "Elise",
-                "win_rate": "48.20",
-                "popularity": "0.56",
-                "games": "139",
-                "win_rate_diff": -1.8
-            },
-            "Brand": {
-                "Name": "Brand",
-                "win_rate": "58.70",
-                "popularity": "0.56",
-                "games": "138",
-                "win_rate_diff": 8.7
+                "win_rate": "49.29",
+                "popularity": "0.57",
+                "games": "140",
+                "win_rate_diff": -0.71
             },
             "Galio": {
                 "Name": "Galio",
-                "win_rate": "53.08",
-                "popularity": "0.52",
-                "games": "130",
-                "win_rate_diff": 3.08
+                "win_rate": "52.94",
+                "popularity": "0.55",
+                "games": "136",
+                "win_rate_diff": 2.94
+            },
+            "Brand": {
+                "Name": "Brand",
+                "win_rate": "57.78",
+                "popularity": "0.55",
+                "games": "135",
+                "win_rate_diff": 7.78
             },
             "Shaco": {
                 "Name": "Shaco",
-                "win_rate": "54.90",
-                "popularity": "0.41",
-                "games": "102",
-                "win_rate_diff": 4.9
+                "win_rate": "55.56",
+                "popularity": "0.40",
+                "games": "99",
+                "win_rate_diff": 5.56
             },
             "Amumu": {
                 "Name": "Amumu",
-                "win_rate": "55.84",
+                "win_rate": "54.55",
                 "popularity": "0.31",
                 "games": "77",
-                "win_rate_diff": 5.84
+                "win_rate_diff": 4.55
             },
             "Anivia": {
                 "Name": "Anivia",
-                "win_rate": "45.21",
+                "win_rate": "45.83",
                 "popularity": "0.29",
-                "games": "73",
-                "win_rate_diff": -4.79
+                "games": "72",
+                "win_rate_diff": -4.17
             },
             "LeBlanc": {
                 "Name": "LeBlanc",
-                "win_rate": "64.71",
-                "popularity": "0.27",
-                "games": "68",
-                "win_rate_diff": 14.71
+                "win_rate": "62.86",
+                "popularity": "0.28",
+                "games": "70",
+                "win_rate_diff": 12.86
             },
             "Hwei": {
                 "Name": "Hwei",
@@ -1642,17 +1642,17 @@
             },
             "Fiddlesticks": {
                 "Name": "Fiddlesticks",
-                "win_rate": "60.00",
-                "popularity": "0.22",
-                "games": "55",
-                "win_rate_diff": 10.0
+                "win_rate": "58.49",
+                "popularity": "0.21",
+                "games": "53",
+                "win_rate_diff": 8.49
             },
             "Shen": {
                 "Name": "Shen",
-                "win_rate": "60.78",
+                "win_rate": "56.86",
                 "popularity": "0.21",
                 "games": "51",
-                "win_rate_diff": 10.78
+                "win_rate_diff": 6.86
             }
         }
     },
@@ -1661,1512 +1661,1512 @@
         "jungle": {
             "Lee Sin": {
                 "Name": "Lee Sin",
-                "win_rate": "53.03",
-                "delta_1": "1.33",
-                "delta_2": "2.01",
-                "pick_rate": "6.99",
-                "games": "1,733"
+                "win_rate": "52.65",
+                "delta_1": "1.03",
+                "delta_2": "1.78",
+                "pick_rate": "6.95",
+                "games": "1,715"
             },
             "Graves": {
                 "Name": "Graves",
-                "win_rate": "50.32",
-                "delta_1": "-1.81",
-                "delta_2": "-1.55",
-                "pick_rate": "4.39",
-                "games": "1,089"
+                "win_rate": "49.95",
+                "delta_1": "-2.11",
+                "delta_2": "-1.77",
+                "pick_rate": "4.35",
+                "games": "1,073"
             },
             "Jarvan IV": {
                 "Name": "Jarvan IV",
-                "win_rate": "52.15",
-                "delta_1": "-0.08",
-                "delta_2": "0.08",
-                "pick_rate": "4.12",
+                "win_rate": "51.96",
+                "delta_1": "-0.23",
+                "delta_2": "-0.03",
+                "pick_rate": "4.14",
                 "games": "1,022"
-            },
-            "Qiyana": {
-                "Name": "Qiyana",
-                "win_rate": "51.78",
-                "delta_1": "0.29",
-                "delta_2": "1.18",
-                "pick_rate": "3.52",
-                "games": "873"
             },
             "Kha'Zix": {
                 "Name": "Kha'Zix",
-                "win_rate": "51.29",
-                "delta_1": "-0.95",
-                "delta_2": "-0.80",
+                "win_rate": "51.47",
+                "delta_1": "-0.69",
+                "delta_2": "-0.45",
                 "pick_rate": "3.45",
-                "games": "856"
+                "games": "851"
+            },
+            "Qiyana": {
+                "Name": "Qiyana",
+                "win_rate": "51.18",
+                "delta_1": "-0.28",
+                "delta_2": "0.64",
+                "pick_rate": "3.42",
+                "games": "844"
             },
             "Talon": {
                 "Name": "Talon",
-                "win_rate": "55.57",
-                "delta_1": "2.87",
-                "delta_2": "2.57",
+                "win_rate": "55.41",
+                "delta_1": "2.76",
+                "delta_2": "2.49",
                 "pick_rate": "3.41",
-                "games": "844"
+                "games": "841"
             },
             "Viego": {
                 "Name": "Viego",
-                "win_rate": "54.59",
-                "delta_1": "2.36",
-                "delta_2": "2.52",
-                "pick_rate": "3.39",
-                "games": "839"
-            },
-            "Sylas": {
-                "Name": "Sylas",
-                "win_rate": "51.59",
-                "delta_1": "-0.77",
-                "delta_2": "-0.74",
-                "pick_rate": "3.05",
-                "games": "756"
+                "win_rate": "54.15",
+                "delta_1": "1.98",
+                "delta_2": "2.20",
+                "pick_rate": "3.37",
+                "games": "831"
             },
             "Hecarim": {
                 "Name": "Hecarim",
-                "win_rate": "52.36",
-                "delta_1": "-0.46",
-                "delta_2": "-0.88",
-                "pick_rate": "3.00",
-                "games": "743"
+                "win_rate": "51.92",
+                "delta_1": "-0.86",
+                "delta_2": "-1.24",
+                "pick_rate": "3.07",
+                "games": "757"
+            },
+            "Sylas": {
+                "Name": "Sylas",
+                "win_rate": "51.34",
+                "delta_1": "-0.97",
+                "delta_2": "-0.90",
+                "pick_rate": "3.03",
+                "games": "748"
             },
             "Wukong": {
                 "Name": "Wukong",
-                "win_rate": "52.47",
-                "delta_1": "-0.38",
-                "delta_2": "-0.82",
-                "pick_rate": "2.78",
-                "games": "688"
+                "win_rate": "51.48",
+                "delta_1": "-1.28",
+                "delta_2": "-1.63",
+                "pick_rate": "2.74",
+                "games": "676"
             },
             "Jayce": {
                 "Name": "Jayce",
-                "win_rate": "45.99",
-                "delta_1": "-3.65",
-                "delta_2": "-0.92",
-                "pick_rate": "2.72",
-                "games": "674"
+                "win_rate": "46.30",
+                "delta_1": "-3.26",
+                "delta_2": "-0.43",
+                "pick_rate": "2.74",
+                "games": "676"
             },
             "Taliyah": {
                 "Name": "Taliyah",
-                "win_rate": "52.64",
-                "delta_1": "-0.19",
-                "delta_2": "-0.61",
-                "pick_rate": "2.52",
-                "games": "625"
+                "win_rate": "52.35",
+                "delta_1": "-0.36",
+                "delta_2": "-0.68",
+                "pick_rate": "2.50",
+                "games": "617"
             },
             "Rengar": {
                 "Name": "Rengar",
-                "win_rate": "53.03",
-                "delta_1": "0.53",
-                "delta_2": "0.42",
-                "pick_rate": "2.40",
-                "games": "594"
-            },
-            "Naafiri": {
-                "Name": "Naafiri",
-                "win_rate": "55.02",
-                "delta_1": "3.02",
-                "delta_2": "3.40",
-                "pick_rate": "2.33",
-                "games": "578"
+                "win_rate": "53.10",
+                "delta_1": "0.69",
+                "delta_2": "0.66",
+                "pick_rate": "2.42",
+                "games": "597"
             },
             "Kayn": {
                 "Name": "Kayn",
-                "win_rate": "52.98",
-                "delta_1": "0.65",
-                "delta_2": "0.70",
-                "pick_rate": "2.30",
-                "games": "570"
-            },
-            "Lillia": {
-                "Name": "Lillia",
-                "win_rate": "53.62",
-                "delta_1": "0.37",
-                "delta_2": "-0.48",
-                "pick_rate": "2.29",
-                "games": "567"
+                "win_rate": "53.31",
+                "delta_1": "1.02",
+                "delta_2": "1.11",
+                "pick_rate": "2.33",
+                "games": "574"
             },
             "Ekko": {
                 "Name": "Ekko",
-                "win_rate": "49.29",
-                "delta_1": "-3.51",
-                "delta_2": "-3.91",
-                "pick_rate": "2.28",
-                "games": "564"
+                "win_rate": "49.65",
+                "delta_1": "-3.10",
+                "delta_2": "-3.45",
+                "pick_rate": "2.31",
+                "games": "570"
+            },
+            "Naafiri": {
+                "Name": "Naafiri",
+                "win_rate": "54.85",
+                "delta_1": "2.93",
+                "delta_2": "3.39",
+                "pick_rate": "2.30",
+                "games": "567"
+            },
+            "Lillia": {
+                "Name": "Lillia",
+                "win_rate": "53.93",
+                "delta_1": "0.79",
+                "delta_2": "0.04",
+                "pick_rate": "2.27",
+                "games": "560"
             },
             "Vi": {
                 "Name": "Vi",
-                "win_rate": "48.75",
-                "delta_1": "-3.13",
-                "delta_2": "-2.61",
+                "win_rate": "48.94",
+                "delta_1": "-2.88",
+                "delta_2": "-2.32",
                 "pick_rate": "2.10",
-                "games": "521"
-            },
-            "Master Yi": {
-                "Name": "Master Yi",
-                "win_rate": "51.06",
-                "delta_1": "-1.48",
-                "delta_2": "-1.63",
-                "pick_rate": "2.09",
-                "games": "517"
+                "games": "519"
             },
             "Nidalee": {
                 "Name": "Nidalee",
-                "win_rate": "55.92",
-                "delta_1": "2.64",
-                "delta_2": "1.75",
+                "win_rate": "55.98",
+                "delta_1": "2.83",
+                "delta_2": "2.07",
+                "pick_rate": "2.10",
+                "games": "518"
+            },
+            "Master Yi": {
+                "Name": "Master Yi",
+                "win_rate": "51.66",
+                "delta_1": "-0.77",
+                "delta_2": "-0.81",
                 "pick_rate": "2.08",
-                "games": "515"
+                "games": "513"
             },
             "Cho'Gath": {
                 "Name": "Cho'Gath",
-                "win_rate": "53.01",
-                "delta_1": "0.18",
-                "delta_2": "-0.24",
-                "pick_rate": "2.01",
-                "games": "498"
+                "win_rate": "53.68",
+                "delta_1": "0.87",
+                "delta_2": "0.46",
+                "pick_rate": "2.04",
+                "games": "503"
             },
             "Shaco": {
                 "Name": "Shaco",
-                "win_rate": "54.99",
-                "delta_1": "1.69",
-                "delta_2": "0.79",
-                "pick_rate": "1.74",
-                "games": "431"
+                "win_rate": "55.74",
+                "delta_1": "2.42",
+                "delta_2": "1.49",
+                "pick_rate": "1.73",
+                "games": "427"
             },
             "Elise": {
                 "Name": "Elise",
-                "win_rate": "55.06",
-                "delta_1": "2.00",
-                "delta_2": "1.34",
-                "pick_rate": "1.72",
-                "games": "425"
+                "win_rate": "53.92",
+                "delta_1": "0.97",
+                "delta_2": "0.41",
+                "pick_rate": "1.71",
+                "games": "421"
             },
             "Evelynn": {
                 "Name": "Evelynn",
-                "win_rate": "53.47",
-                "delta_1": "1.00",
-                "delta_2": "0.92",
-                "pick_rate": "1.63",
-                "games": "404"
+                "win_rate": "53.09",
+                "delta_1": "0.66",
+                "delta_2": "0.61",
+                "pick_rate": "1.64",
+                "games": "405"
             },
             "Diana": {
                 "Name": "Diana",
-                "win_rate": "52.50",
-                "delta_1": "0.11",
-                "delta_2": "0.10",
+                "win_rate": "52.64",
+                "delta_1": "0.28",
+                "delta_2": "0.31",
                 "pick_rate": "1.61",
-                "games": "400"
+                "games": "397"
             },
             "Kindred": {
                 "Name": "Kindred",
-                "win_rate": "48.74",
-                "delta_1": "-4.45",
-                "delta_2": "-5.24",
+                "win_rate": "50.00",
+                "delta_1": "-3.19",
+                "delta_2": "-3.97",
                 "pick_rate": "1.60",
                 "games": "396"
             },
             "Nocturne": {
                 "Name": "Nocturne",
-                "win_rate": "52.41",
-                "delta_1": "1.08",
-                "delta_2": "2.13",
-                "pick_rate": "1.42",
-                "games": "353"
-            },
-            "Zac": {
-                "Name": "Zac",
-                "win_rate": "53.39",
-                "delta_1": "0.30",
-                "delta_2": "-0.40",
-                "pick_rate": "1.37",
-                "games": "339"
+                "win_rate": "53.07",
+                "delta_1": "1.77",
+                "delta_2": "2.85",
+                "pick_rate": "1.45",
+                "games": "358"
             },
             "Bel'Veth": {
                 "Name": "Bel'Veth",
-                "win_rate": "54.44",
-                "delta_1": "1.67",
-                "delta_2": "1.30",
+                "win_rate": "53.87",
+                "delta_1": "1.14",
+                "delta_2": "0.80",
                 "pick_rate": "1.36",
-                "games": "338"
+                "games": "336"
+            },
+            "Zac": {
+                "Name": "Zac",
+                "win_rate": "53.57",
+                "delta_1": "0.53",
+                "delta_2": "-0.11",
+                "pick_rate": "1.36",
+                "games": "336"
             },
             "Xin Zhao": {
                 "Name": "Xin Zhao",
-                "win_rate": "52.52",
-                "delta_1": "0.19",
-                "delta_2": "0.24",
-                "pick_rate": "1.36",
-                "games": "337"
-            },
-            "Shyvana": {
-                "Name": "Shyvana",
-                "win_rate": "51.55",
-                "delta_1": "-1.19",
-                "delta_2": "-1.52",
-                "pick_rate": "1.30",
-                "games": "322"
+                "win_rate": "53.50",
+                "delta_1": "1.22",
+                "delta_2": "1.33",
+                "pick_rate": "1.33",
+                "games": "329"
             },
             "Zyra": {
                 "Name": "Zyra",
-                "win_rate": "51.40",
-                "delta_1": "-1.90",
-                "delta_2": "-2.79",
+                "win_rate": "50.93",
+                "delta_1": "-2.28",
+                "delta_2": "-3.09",
                 "pick_rate": "1.30",
-                "games": "321"
+                "games": "322"
             },
             "Briar": {
                 "Name": "Briar",
-                "win_rate": "50.94",
-                "delta_1": "-2.00",
-                "delta_2": "-2.54",
-                "pick_rate": "1.29",
-                "games": "320"
+                "win_rate": "51.09",
+                "delta_1": "-1.81",
+                "delta_2": "-2.31",
+                "pick_rate": "1.30",
+                "games": "321"
             },
             "Zed": {
                 "Name": "Zed",
                 "win_rate": "49.19",
-                "delta_1": "-1.85",
-                "delta_2": "-0.51",
+                "delta_1": "-1.76",
+                "delta_2": "-0.33",
                 "pick_rate": "1.25",
                 "games": "309"
             },
+            "Shyvana": {
+                "Name": "Shyvana",
+                "win_rate": "50.65",
+                "delta_1": "-2.04",
+                "delta_2": "-2.34",
+                "pick_rate": "1.25",
+                "games": "308"
+            },
             "Nunu & Willump": {
                 "Name": "Nunu & Willump",
-                "win_rate": "48.35",
-                "delta_1": "-4.68",
-                "delta_2": "-5.31",
-                "pick_rate": "1.10",
-                "games": "273"
-            },
-            "Karthus": {
-                "Name": "Karthus",
-                "win_rate": "55.04",
-                "delta_1": "2.96",
-                "delta_2": "3.26",
-                "pick_rate": "0.96",
-                "games": "238"
+                "win_rate": "47.46",
+                "delta_1": "-5.46",
+                "delta_2": "-5.97",
+                "pick_rate": "1.12",
+                "games": "276"
             },
             "Rek'Sai": {
                 "Name": "Rek'Sai",
-                "win_rate": "51.48",
-                "delta_1": "-2.01",
-                "delta_2": "-3.08",
-                "pick_rate": "0.96",
-                "games": "237"
+                "win_rate": "50.62",
+                "delta_1": "-2.74",
+                "delta_2": "-3.69",
+                "pick_rate": "0.98",
+                "games": "241"
+            },
+            "Karthus": {
+                "Name": "Karthus",
+                "win_rate": "53.97",
+                "delta_1": "1.93",
+                "delta_2": "2.28",
+                "pick_rate": "0.97",
+                "games": "239"
             },
             "Fiddlesticks": {
                 "Name": "Fiddlesticks",
-                "win_rate": "46.93",
-                "delta_1": "-5.76",
-                "delta_2": "-6.06",
-                "pick_rate": "0.92",
-                "games": "228"
+                "win_rate": "48.73",
+                "delta_1": "-3.97",
+                "delta_2": "-4.28",
+                "pick_rate": "0.96",
+                "games": "236"
             },
             "Sejuani": {
                 "Name": "Sejuani",
-                "win_rate": "46.83",
-                "delta_1": "-5.76",
-                "delta_2": "-5.95",
-                "pick_rate": "0.83",
-                "games": "205"
+                "win_rate": "47.03",
+                "delta_1": "-5.44",
+                "delta_2": "-5.52",
+                "pick_rate": "0.82",
+                "games": "202"
             },
             "Udyr": {
                 "Name": "Udyr",
-                "win_rate": "56.22",
-                "delta_1": "3.19",
-                "delta_2": "2.56",
+                "win_rate": "56.50",
+                "delta_1": "3.58",
+                "delta_2": "3.05",
                 "pick_rate": "0.81",
-                "games": "201"
+                "games": "200"
             },
             "Ivern": {
                 "Name": "Ivern",
-                "win_rate": "50.59",
-                "delta_1": "-2.55",
-                "delta_2": "-3.29",
+                "win_rate": "51.18",
+                "delta_1": "-1.98",
+                "delta_2": "-2.73",
                 "pick_rate": "0.69",
                 "games": "170"
             },
             "Warwick": {
                 "Name": "Warwick",
-                "win_rate": "60.00",
-                "delta_1": "7.54",
-                "delta_2": "7.47",
-                "pick_rate": "0.67",
-                "games": "165"
+                "win_rate": "58.97",
+                "delta_1": "6.48",
+                "delta_2": "6.38",
+                "pick_rate": "0.63",
+                "games": "156"
             },
             "Skarner": {
                 "Name": "Skarner",
-                "win_rate": "57.93",
-                "delta_1": "4.94",
-                "delta_2": "4.35",
-                "pick_rate": "0.66",
-                "games": "164"
+                "win_rate": "57.69",
+                "delta_1": "4.79",
+                "delta_2": "4.29",
+                "pick_rate": "0.63",
+                "games": "156"
             },
             "Aatrox": {
                 "Name": "Aatrox",
-                "win_rate": "54.11",
-                "delta_1": "1.69",
-                "delta_2": "1.66",
-                "pick_rate": "0.59",
-                "games": "146"
+                "win_rate": "53.33",
+                "delta_1": "0.98",
+                "delta_2": "1.03",
+                "pick_rate": "0.61",
+                "games": "150"
             },
             "Dr. Mundo": {
                 "Name": "Dr. Mundo",
-                "win_rate": "51.77",
-                "delta_1": "-0.23",
-                "delta_2": "0.16",
-                "pick_rate": "0.57",
-                "games": "141"
+                "win_rate": "50.68",
+                "delta_1": "-1.22",
+                "delta_2": "-0.73",
+                "pick_rate": "0.59",
+                "games": "146"
             },
             "Gwen": {
                 "Name": "Gwen",
-                "win_rate": "55.47",
-                "delta_1": "2.89",
-                "delta_2": "2.69",
-                "pick_rate": "0.55",
-                "games": "137"
+                "win_rate": "53.96",
+                "delta_1": "1.53",
+                "delta_2": "1.49",
+                "pick_rate": "0.56",
+                "games": "139"
             },
-            "Darius": {
-                "Name": "Darius",
-                "win_rate": "59.20",
-                "delta_1": "6.02",
-                "delta_2": "5.23",
-                "pick_rate": "0.50",
-                "games": "125"
+            "Amumu": {
+                "Name": "Amumu",
+                "win_rate": "51.91",
+                "delta_1": "0.03",
+                "delta_2": "0.54",
+                "pick_rate": "0.53",
+                "games": "131"
             }
         },
         "middle": {
             "Ahri": {
                 "Name": "Ahri",
-                "win_rate": "53.53",
-                "delta_1": "0.66",
-                "delta_2": "0.18",
-                "pick_rate": "5.32",
-                "games": "1,319"
+                "win_rate": "53.73",
+                "delta_1": "0.93",
+                "delta_2": "0.53",
+                "pick_rate": "5.22",
+                "games": "1,288"
             },
             "Syndra": {
                 "Name": "Syndra",
-                "win_rate": "50.33",
-                "delta_1": "-1.38",
-                "delta_2": "-0.70",
-                "pick_rate": "4.25",
-                "games": "1,053"
+                "win_rate": "50.39",
+                "delta_1": "-1.23",
+                "delta_2": "-0.46",
+                "pick_rate": "4.18",
+                "games": "1,032"
             },
             "Viktor": {
                 "Name": "Viktor",
-                "win_rate": "52.97",
-                "delta_1": "1.27",
-                "delta_2": "1.94",
-                "pick_rate": "4.14",
+                "win_rate": "53.07",
+                "delta_1": "1.41",
+                "delta_2": "2.12",
+                "pick_rate": "4.16",
                 "games": "1,027"
             },
             "Twisted Fate": {
                 "Name": "Twisted Fate",
-                "win_rate": "53.47",
-                "delta_1": "0.73",
-                "delta_2": "0.39",
-                "pick_rate": "3.83",
-                "games": "950"
+                "win_rate": "52.93",
+                "delta_1": "0.29",
+                "delta_2": "0.05",
+                "pick_rate": "3.87",
+                "games": "956"
             },
             "Akali": {
                 "Name": "Akali",
-                "win_rate": "50.89",
-                "delta_1": "-0.80",
-                "delta_2": "-0.12",
-                "pick_rate": "3.63",
-                "games": "900"
+                "win_rate": "50.11",
+                "delta_1": "-1.56",
+                "delta_2": "-0.85",
+                "pick_rate": "3.61",
+                "games": "892"
             },
             "Sylas": {
                 "Name": "Sylas",
-                "win_rate": "50.66",
-                "delta_1": "-0.72",
-                "delta_2": "0.29",
-                "pick_rate": "3.36",
-                "games": "833"
+                "win_rate": "50.30",
+                "delta_1": "-0.97",
+                "delta_2": "0.15",
+                "pick_rate": "3.35",
+                "games": "827"
             },
             "Yone": {
                 "Name": "Yone",
-                "win_rate": "51.60",
-                "delta_1": "-0.49",
-                "delta_2": "-0.20",
-                "pick_rate": "3.16",
-                "games": "783"
-            },
-            "Katarina": {
-                "Name": "Katarina",
-                "win_rate": "54.20",
-                "delta_1": "0.94",
+                "win_rate": "51.78",
+                "delta_1": "-0.27",
                 "delta_2": "0.08",
-                "pick_rate": "3.12",
-                "games": "773"
+                "pick_rate": "3.19",
+                "games": "788"
             },
             "Zed": {
                 "Name": "Zed",
-                "win_rate": "50.20",
-                "delta_1": "-1.95",
-                "delta_2": "-1.71",
-                "pick_rate": "3.08",
-                "games": "763"
+                "win_rate": "50.00",
+                "delta_1": "-2.12",
+                "delta_2": "-1.85",
+                "pick_rate": "3.10",
+                "games": "766"
+            },
+            "Katarina": {
+                "Name": "Katarina",
+                "win_rate": "54.25",
+                "delta_1": "1.02",
+                "delta_2": "0.19",
+                "pick_rate": "3.10",
+                "games": "765"
             },
             "Locke": {
                 "Name": "Locke",
-                "win_rate": "52.68",
-                "delta_1": "0.85",
-                "delta_2": "1.39",
+                "win_rate": "52.96",
+                "delta_1": "1.18",
+                "delta_2": "1.77",
                 "pick_rate": "3.01",
-                "games": "746"
+                "games": "742"
             },
             "Ekko": {
                 "Name": "Ekko",
-                "win_rate": "56.61",
-                "delta_1": "3.34",
-                "delta_2": "2.46",
-                "pick_rate": "2.93",
+                "win_rate": "55.51",
+                "delta_1": "2.31",
+                "delta_2": "1.51",
+                "pick_rate": "2.94",
                 "games": "726"
             },
             "Yasuo": {
                 "Name": "Yasuo",
-                "win_rate": "49.93",
-                "delta_1": "-2.23",
-                "delta_2": "-1.99",
-                "pick_rate": "2.78",
+                "win_rate": "49.64",
+                "delta_1": "-2.46",
+                "delta_2": "-2.16",
+                "pick_rate": "2.79",
                 "games": "689"
             },
             "Lissandra": {
                 "Name": "Lissandra",
-                "win_rate": "54.82",
-                "delta_1": "2.25",
-                "delta_2": "2.07",
-                "pick_rate": "2.76",
-                "games": "684"
-            },
-            "Galio": {
-                "Name": "Galio",
-                "win_rate": "51.65",
-                "delta_1": "-0.70",
-                "delta_2": "-0.65",
-                "pick_rate": "2.70",
-                "games": "668"
+                "win_rate": "56.11",
+                "delta_1": "3.58",
+                "delta_2": "3.43",
+                "pick_rate": "2.75",
+                "games": "679"
             },
             "LeBlanc": {
                 "Name": "LeBlanc",
-                "win_rate": "55.20",
-                "delta_1": "2.60",
-                "delta_2": "2.39",
-                "pick_rate": "2.68",
-                "games": "663"
+                "win_rate": "55.45",
+                "delta_1": "2.96",
+                "delta_2": "2.85",
+                "pick_rate": "2.67",
+                "games": "660"
             },
             "Orianna": {
                 "Name": "Orianna",
-                "win_rate": "48.64",
-                "delta_1": "-2.98",
-                "delta_2": "-2.22",
-                "pick_rate": "2.66",
-                "games": "660"
+                "win_rate": "47.79",
+                "delta_1": "-3.78",
+                "delta_2": "-2.96",
+                "pick_rate": "2.65",
+                "games": "655"
+            },
+            "Galio": {
+                "Name": "Galio",
+                "win_rate": "51.84",
+                "delta_1": "-0.44",
+                "delta_2": "-0.32",
+                "pick_rate": "2.64",
+                "games": "652"
             },
             "Xerath": {
                 "Name": "Xerath",
-                "win_rate": "53.55",
-                "delta_1": "1.17",
-                "delta_2": "1.17",
-                "pick_rate": "2.10",
-                "games": "521"
+                "win_rate": "52.91",
+                "delta_1": "0.63",
+                "delta_2": "0.74",
+                "pick_rate": "2.09",
+                "games": "516"
             },
             "Vladimir": {
                 "Name": "Vladimir",
-                "win_rate": "53.59",
-                "delta_1": "0.75",
-                "delta_2": "0.31",
-                "pick_rate": "2.03",
-                "games": "502"
+                "win_rate": "53.25",
+                "delta_1": "0.48",
+                "delta_2": "0.11",
+                "pick_rate": "2.05",
+                "games": "507"
             },
             "Kassadin": {
                 "Name": "Kassadin",
-                "win_rate": "55.18",
-                "delta_1": "2.76",
-                "delta_2": "2.73",
-                "pick_rate": "2.03",
-                "games": "502"
+                "win_rate": "55.23",
+                "delta_1": "2.86",
+                "delta_2": "2.88",
+                "pick_rate": "2.05",
+                "games": "507"
             },
             "Zoe": {
                 "Name": "Zoe",
-                "win_rate": "52.18",
-                "delta_1": "-0.78",
-                "delta_2": "-1.34",
+                "win_rate": "52.29",
+                "delta_1": "-0.62",
+                "delta_2": "-1.13",
                 "pick_rate": "1.94",
-                "games": "481"
+                "games": "480"
             },
             "Hwei": {
                 "Name": "Hwei",
-                "win_rate": "52.83",
-                "delta_1": "0.09",
-                "delta_2": "-0.26",
-                "pick_rate": "1.92",
-                "games": "477"
+                "win_rate": "51.48",
+                "delta_1": "-1.16",
+                "delta_2": "-1.41",
+                "pick_rate": "1.91",
+                "games": "472"
             },
             "Fizz": {
                 "Name": "Fizz",
-                "win_rate": "52.88",
-                "delta_1": "0.22",
-                "delta_2": "-0.05",
-                "pick_rate": "1.89",
+                "win_rate": "53.09",
+                "delta_1": "0.47",
+                "delta_2": "0.24",
+                "pick_rate": "1.90",
                 "games": "469"
             },
             "Taliyah": {
                 "Name": "Taliyah",
-                "win_rate": "51.61",
-                "delta_1": "-0.95",
-                "delta_2": "-1.13",
-                "pick_rate": "1.88",
-                "games": "467"
-            },
-            "Lux": {
-                "Name": "Lux",
-                "win_rate": "53.02",
-                "delta_1": "0.64",
-                "delta_2": "0.64",
-                "pick_rate": "1.74",
-                "games": "430"
+                "win_rate": "51.07",
+                "delta_1": "-1.47",
+                "delta_2": "-1.61",
+                "pick_rate": "1.89",
+                "games": "466"
             },
             "Aurora": {
                 "Name": "Aurora",
-                "win_rate": "53.43",
-                "delta_1": "0.70",
-                "delta_2": "0.36",
-                "pick_rate": "1.71",
-                "games": "423"
+                "win_rate": "53.60",
+                "delta_1": "0.91",
+                "delta_2": "0.60",
+                "pick_rate": "1.75",
+                "games": "431"
+            },
+            "Lux": {
+                "Name": "Lux",
+                "win_rate": "53.05",
+                "delta_1": "0.77",
+                "delta_2": "0.87",
+                "pick_rate": "1.73",
+                "games": "426"
             },
             "Malzahar": {
                 "Name": "Malzahar",
-                "win_rate": "48.68",
-                "delta_1": "-3.13",
-                "delta_2": "-2.56",
+                "win_rate": "48.92",
+                "delta_1": "-2.81",
+                "delta_2": "-2.16",
                 "pick_rate": "1.68",
-                "games": "417"
+                "games": "415"
             },
             "Diana": {
                 "Name": "Diana",
-                "win_rate": "51.25",
-                "delta_1": "-1.22",
-                "delta_2": "-1.31",
-                "pick_rate": "1.46",
-                "games": "361"
-            },
-            "Annie": {
-                "Name": "Annie",
-                "win_rate": "55.84",
-                "delta_1": "2.40",
-                "delta_2": "1.37",
-                "pick_rate": "1.42",
-                "games": "351"
+                "win_rate": "50.95",
+                "delta_1": "-1.44",
+                "delta_2": "-1.44",
+                "pick_rate": "1.49",
+                "games": "367"
             },
             "Ezreal": {
                 "Name": "Ezreal",
-                "win_rate": "43.03",
-                "delta_1": "-5.64",
-                "delta_2": "-1.91",
-                "pick_rate": "1.33",
-                "games": "330"
+                "win_rate": "43.02",
+                "delta_1": "-5.67",
+                "delta_2": "-1.97",
+                "pick_rate": "1.42",
+                "games": "351"
+            },
+            "Annie": {
+                "Name": "Annie",
+                "win_rate": "56.10",
+                "delta_1": "2.68",
+                "delta_2": "1.67",
+                "pick_rate": "1.39",
+                "games": "344"
             },
             "Anivia": {
                 "Name": "Anivia",
-                "win_rate": "51.88",
-                "delta_1": "-0.66",
-                "delta_2": "-0.82",
-                "pick_rate": "1.18",
-                "games": "293"
-            },
-            "Akshan": {
-                "Name": "Akshan",
-                "win_rate": "50.90",
-                "delta_1": "-1.76",
-                "delta_2": "-2.03",
-                "pick_rate": "1.13",
-                "games": "279"
+                "win_rate": "51.52",
+                "delta_1": "-0.95",
+                "delta_2": "-1.03",
+                "pick_rate": "1.20",
+                "games": "297"
             },
             "Vex": {
                 "Name": "Vex",
-                "win_rate": "53.43",
-                "delta_1": "0.19",
-                "delta_2": "-0.66",
-                "pick_rate": "1.12",
-                "games": "277"
+                "win_rate": "52.31",
+                "delta_1": "-0.89",
+                "delta_2": "-1.69",
+                "pick_rate": "1.14",
+                "games": "281"
             },
-            "Azir": {
-                "Name": "Azir",
-                "win_rate": "57.09",
-                "delta_1": "5.92",
-                "delta_2": "7.12",
+            "Akshan": {
+                "Name": "Akshan",
+                "win_rate": "50.91",
+                "delta_1": "-1.64",
+                "delta_2": "-1.80",
                 "pick_rate": "1.11",
                 "games": "275"
             },
             "Qiyana": {
                 "Name": "Qiyana",
-                "win_rate": "55.76",
-                "delta_1": "2.98",
-                "delta_2": "2.60",
-                "pick_rate": "1.09",
-                "games": "269"
+                "win_rate": "54.61",
+                "delta_1": "1.89",
+                "delta_2": "1.57",
+                "pick_rate": "1.10",
+                "games": "271"
             },
-            "Aurelion Sol": {
-                "Name": "Aurelion Sol",
-                "win_rate": "50.19",
-                "delta_1": "-2.77",
-                "delta_2": "-3.33",
-                "pick_rate": "1.06",
-                "games": "263"
+            "Azir": {
+                "Name": "Azir",
+                "win_rate": "56.83",
+                "delta_1": "5.70",
+                "delta_2": "6.95",
+                "pick_rate": "1.10",
+                "games": "271"
             },
             "Ryze": {
                 "Name": "Ryze",
-                "win_rate": "44.23",
-                "delta_1": "-6.38",
-                "delta_2": "-4.61",
+                "win_rate": "43.63",
+                "delta_1": "-6.87",
+                "delta_2": "-4.99",
                 "pick_rate": "1.05",
-                "games": "260"
+                "games": "259"
             },
             "Veigar": {
                 "Name": "Veigar",
-                "win_rate": "52.14",
-                "delta_1": "-0.25",
-                "delta_2": "-0.26",
-                "pick_rate": "1.04",
-                "games": "257"
+                "win_rate": "52.33",
+                "delta_1": "0.11",
+                "delta_2": "0.28",
+                "pick_rate": "1.05",
+                "games": "258"
+            },
+            "Aurelion Sol": {
+                "Name": "Aurelion Sol",
+                "win_rate": "50.20",
+                "delta_1": "-2.72",
+                "delta_2": "-3.24",
+                "pick_rate": "1.03",
+                "games": "255"
             },
             "Irelia": {
                 "Name": "Irelia",
-                "win_rate": "49.80",
-                "delta_1": "-1.69",
-                "delta_2": "-0.79",
-                "pick_rate": "0.99",
-                "games": "245"
+                "win_rate": "48.52",
+                "delta_1": "-2.93",
+                "delta_2": "-1.99",
+                "pick_rate": "0.96",
+                "games": "237"
             },
             "Cassiopeia": {
                 "Name": "Cassiopeia",
-                "win_rate": "52.44",
-                "delta_1": "1.06",
-                "delta_2": "2.06",
-                "pick_rate": "0.91",
-                "games": "225"
+                "win_rate": "53.02",
+                "delta_1": "1.66",
+                "delta_2": "2.68",
+                "pick_rate": "0.87",
+                "games": "215"
             },
             "Mel": {
                 "Name": "Mel",
-                "win_rate": "51.46",
-                "delta_1": "-0.21",
-                "delta_2": "0.49",
-                "pick_rate": "0.83",
-                "games": "206"
+                "win_rate": "52.15",
+                "delta_1": "0.51",
+                "delta_2": "1.24",
+                "pick_rate": "0.85",
+                "games": "209"
             },
             "Talon": {
                 "Name": "Talon",
-                "win_rate": "53.40",
-                "delta_1": "0.77",
-                "delta_2": "0.52",
+                "win_rate": "52.43",
+                "delta_1": "-0.10",
+                "delta_2": "-0.25",
                 "pick_rate": "0.83",
                 "games": "206"
             },
             "Vel'Koz": {
                 "Name": "Vel'Koz",
-                "win_rate": "55.00",
-                "delta_1": "1.81",
-                "delta_2": "1.01",
+                "win_rate": "55.80",
+                "delta_1": "2.68",
+                "delta_2": "1.96",
                 "pick_rate": "0.56",
-                "games": "140"
+                "games": "138"
             },
             "Pantheon": {
                 "Name": "Pantheon",
-                "win_rate": "55.36",
-                "delta_1": "2.42",
-                "delta_2": "1.88",
-                "pick_rate": "0.45",
-                "games": "112"
+                "win_rate": "53.04",
+                "delta_1": "0.13",
+                "delta_2": "-0.38",
+                "pick_rate": "0.47",
+                "games": "115"
             },
             "Jayce": {
                 "Name": "Jayce",
-                "win_rate": "49.55",
-                "delta_1": "-2.14",
-                "delta_2": "-1.45",
-                "pick_rate": "0.45",
-                "games": "111"
+                "win_rate": "49.12",
+                "delta_1": "-2.57",
+                "delta_2": "-1.87",
+                "pick_rate": "0.46",
+                "games": "114"
             },
             "Naafiri": {
                 "Name": "Naafiri",
-                "win_rate": "47.52",
-                "delta_1": "-4.20",
-                "delta_2": "-3.55",
+                "win_rate": "48.00",
+                "delta_1": "-3.73",
+                "delta_2": "-3.08",
                 "pick_rate": "0.41",
-                "games": "101"
+                "games": "100"
             },
             "Swain": {
                 "Name": "Swain",
-                "win_rate": "46.00",
-                "delta_1": "-7.23",
-                "delta_2": "-8.06",
-                "pick_rate": "0.40",
-                "games": "100"
+                "win_rate": "45.36",
+                "delta_1": "-7.72",
+                "delta_2": "-8.40",
+                "pick_rate": "0.39",
+                "games": "97"
             },
             "Kayle": {
                 "Name": "Kayle",
-                "win_rate": "63.83",
-                "delta_1": "11.43",
-                "delta_2": "11.41",
-                "pick_rate": "0.38",
-                "games": "94"
+                "win_rate": "64.04",
+                "delta_1": "11.73",
+                "delta_2": "11.80",
+                "pick_rate": "0.36",
+                "games": "89"
             }
         },
         "bottom": {
             "Kai'Sa": {
                 "Name": "Kai'Sa",
-                "win_rate": "52.20",
-                "delta_1": "0.12",
-                "delta_2": "0.43",
-                "pick_rate": "11.46",
-                "games": "2,841"
+                "win_rate": "51.95",
+                "delta_1": "-0.06",
+                "delta_2": "0.31",
+                "pick_rate": "11.43",
+                "games": "2,820"
             },
             "Jhin": {
                 "Name": "Jhin",
-                "win_rate": "51.83",
-                "delta_1": "-0.20",
-                "delta_2": "0.16",
-                "pick_rate": "9.83",
-                "games": "2,435"
+                "win_rate": "51.76",
+                "delta_1": "-0.22",
+                "delta_2": "0.19",
+                "pick_rate": "9.77",
+                "games": "2,411"
             },
             "Ezreal": {
                 "Name": "Ezreal",
-                "win_rate": "48.51",
-                "delta_1": "-2.06",
-                "delta_2": "-0.25",
-                "pick_rate": "9.23",
-                "games": "2,288"
+                "win_rate": "48.28",
+                "delta_1": "-2.25",
+                "delta_2": "-0.39",
+                "pick_rate": "9.29",
+                "games": "2,293"
             },
             "Yunara": {
                 "Name": "Yunara",
-                "win_rate": "50.84",
+                "win_rate": "50.75",
                 "delta_1": "-1.14",
-                "delta_2": "-0.73",
-                "pick_rate": "5.98",
-                "games": "1,483"
+                "delta_2": "-0.64",
+                "pick_rate": "5.96",
+                "games": "1,470"
             },
             "Xayah": {
                 "Name": "Xayah",
-                "win_rate": "51.78",
-                "delta_1": "-1.41",
+                "win_rate": "51.62",
+                "delta_1": "-1.49",
                 "delta_2": "-2.20",
-                "pick_rate": "4.42",
-                "games": "1,095"
+                "pick_rate": "4.38",
+                "games": "1,081"
             },
             "Lucian": {
                 "Name": "Lucian",
-                "win_rate": "52.71",
-                "delta_1": "1.02",
-                "delta_2": "1.70",
-                "pick_rate": "4.09",
-                "games": "1,013"
+                "win_rate": "52.47",
+                "delta_1": "0.85",
+                "delta_2": "1.61",
+                "pick_rate": "4.11",
+                "games": "1,014"
             },
             "Caitlyn": {
                 "Name": "Caitlyn",
-                "win_rate": "51.59",
-                "delta_1": "-0.04",
-                "delta_2": "0.71",
-                "pick_rate": "3.93",
-                "games": "973"
+                "win_rate": "51.04",
+                "delta_1": "-0.50",
+                "delta_2": "0.34",
+                "pick_rate": "3.91",
+                "games": "964"
             },
             "Jinx": {
                 "Name": "Jinx",
-                "win_rate": "51.81",
-                "delta_1": "-0.71",
-                "delta_2": "-0.84",
-                "pick_rate": "3.89",
-                "games": "965"
+                "win_rate": "51.95",
+                "delta_1": "-0.53",
+                "delta_2": "-0.63",
+                "pick_rate": "3.85",
+                "games": "951"
             },
             "Corki": {
                 "Name": "Corki",
-                "win_rate": "50.82",
-                "delta_1": "-1.61",
-                "delta_2": "-1.64",
-                "pick_rate": "3.70",
-                "games": "917"
+                "win_rate": "50.05",
+                "delta_1": "-2.32",
+                "delta_2": "-2.30",
+                "pick_rate": "3.74",
+                "games": "923"
             },
             "Aphelios": {
                 "Name": "Aphelios",
-                "win_rate": "52.94",
-                "delta_1": "0.88",
-                "delta_2": "1.22",
-                "pick_rate": "3.02",
-                "games": "748"
+                "win_rate": "52.89",
+                "delta_1": "0.91",
+                "delta_2": "1.32",
+                "pick_rate": "3.01",
+                "games": "743"
             },
             "Zeri": {
                 "Name": "Zeri",
-                "win_rate": "52.56",
-                "delta_1": "-0.38",
-                "delta_2": "-0.93",
-                "pick_rate": "2.83",
-                "games": "702"
+                "win_rate": "52.97",
+                "delta_1": "0.11",
+                "delta_2": "-0.35",
+                "pick_rate": "2.86",
+                "games": "706"
             },
             "Tristana": {
                 "Name": "Tristana",
-                "win_rate": "52.66",
-                "delta_1": "0.36",
-                "delta_2": "0.46",
-                "pick_rate": "2.51",
-                "games": "621"
+                "win_rate": "52.69",
+                "delta_1": "0.49",
+                "delta_2": "0.69",
+                "pick_rate": "2.48",
+                "games": "613"
             },
             "Kalista": {
                 "Name": "Kalista",
-                "win_rate": "53.85",
-                "delta_1": "1.79",
-                "delta_2": "2.11",
-                "pick_rate": "2.36",
-                "games": "585"
+                "win_rate": "52.57",
+                "delta_1": "0.55",
+                "delta_2": "0.92",
+                "pick_rate": "2.37",
+                "games": "584"
             },
             "Miss Fortune": {
                 "Name": "Miss Fortune",
-                "win_rate": "51.60",
-                "delta_1": "-0.75",
-                "delta_2": "-0.71",
-                "pick_rate": "2.28",
-                "games": "564"
+                "win_rate": "50.99",
+                "delta_1": "-1.26",
+                "delta_2": "-1.11",
+                "pick_rate": "2.25",
+                "games": "555"
             },
             "Ashe": {
                 "Name": "Ashe",
-                "win_rate": "50.00",
-                "delta_1": "-2.32",
-                "delta_2": "-2.24",
+                "win_rate": "51.64",
+                "delta_1": "-0.57",
+                "delta_2": "-0.39",
                 "pick_rate": "2.23",
-                "games": "552"
+                "games": "550"
             },
             "Twitch": {
                 "Name": "Twitch",
-                "win_rate": "53.92",
-                "delta_1": "1.15",
-                "delta_2": "0.77",
-                "pick_rate": "2.11",
-                "games": "523"
+                "win_rate": "54.26",
+                "delta_1": "1.51",
+                "delta_2": "1.16",
+                "pick_rate": "2.09",
+                "games": "516"
             },
             "Sivir": {
                 "Name": "Sivir",
-                "win_rate": "55.25",
-                "delta_1": "2.82",
-                "delta_2": "2.77",
-                "pick_rate": "2.07",
-                "games": "514"
+                "win_rate": "54.62",
+                "delta_1": "2.22",
+                "delta_2": "2.21",
+                "pick_rate": "2.06",
+                "games": "509"
             },
             "Smolder": {
                 "Name": "Smolder",
-                "win_rate": "52.20",
-                "delta_1": "0.06",
-                "delta_2": "0.30",
-                "pick_rate": "2.02",
-                "games": "500"
+                "win_rate": "51.89",
+                "delta_1": "-0.19",
+                "delta_2": "0.13",
+                "pick_rate": "2.04",
+                "games": "503"
             },
             "Draven": {
                 "Name": "Draven",
-                "win_rate": "53.47",
-                "delta_1": "0.56",
-                "delta_2": "0.06",
+                "win_rate": "53.70",
+                "delta_1": "0.91",
+                "delta_2": "0.51",
                 "pick_rate": "1.92",
-                "games": "475"
+                "games": "473"
             },
             "Varus": {
                 "Name": "Varus",
-                "win_rate": "56.00",
-                "delta_1": "4.07",
-                "delta_2": "4.52",
-                "pick_rate": "1.51",
-                "games": "375"
+                "win_rate": "56.22",
+                "delta_1": "4.31",
+                "delta_2": "4.78",
+                "pick_rate": "1.50",
+                "games": "370"
             },
             "Samira": {
                 "Name": "Samira",
-                "win_rate": "50.90",
-                "delta_1": "-1.92",
-                "delta_2": "-2.34",
-                "pick_rate": "1.34",
+                "win_rate": "51.20",
+                "delta_1": "-1.60",
+                "delta_2": "-1.99",
+                "pick_rate": "1.35",
                 "games": "332"
             },
             "Kog'Maw": {
                 "Name": "Kog'Maw",
-                "win_rate": "55.79",
-                "delta_1": "2.45",
-                "delta_2": "1.51",
-                "pick_rate": "1.32",
-                "games": "328"
+                "win_rate": "54.69",
+                "delta_1": "1.41",
+                "delta_2": "0.53",
+                "pick_rate": "1.30",
+                "games": "320"
             },
             "Ziggs": {
                 "Name": "Ziggs",
-                "win_rate": "53.65",
-                "delta_1": "1.23",
-                "delta_2": "1.19",
-                "pick_rate": "1.27",
-                "games": "315"
+                "win_rate": "53.46",
+                "delta_1": "1.15",
+                "delta_2": "1.22",
+                "pick_rate": "1.29",
+                "games": "318"
             },
             "Vayne": {
                 "Name": "Vayne",
-                "win_rate": "54.31",
-                "delta_1": "2.28",
-                "delta_2": "2.63",
-                "pick_rate": "1.26",
-                "games": "313"
+                "win_rate": "54.37",
+                "delta_1": "2.37",
+                "delta_2": "2.77",
+                "pick_rate": "1.25",
+                "games": "309"
             },
             "Viktor": {
                 "Name": "Viktor",
-                "win_rate": "55.56",
-                "delta_1": "2.80",
-                "delta_2": "2.43",
-                "pick_rate": "0.91",
-                "games": "225"
+                "win_rate": "54.95",
+                "delta_1": "2.12",
+                "delta_2": "1.68",
+                "pick_rate": "0.90",
+                "games": "222"
             },
             "Vel'Koz": {
                 "Name": "Vel'Koz",
-                "win_rate": "54.26",
-                "delta_1": "0.29",
-                "delta_2": "-1.26",
-                "pick_rate": "0.90",
-                "games": "223"
+                "win_rate": "55.76",
+                "delta_1": "1.84",
+                "delta_2": "0.34",
+                "pick_rate": "0.88",
+                "games": "217"
             },
             "Mel": {
                 "Name": "Mel",
-                "win_rate": "48.47",
-                "delta_1": "-3.83",
-                "delta_2": "-3.74",
-                "pick_rate": "0.79",
-                "games": "196"
+                "win_rate": "47.50",
+                "delta_1": "-4.72",
+                "delta_2": "-4.55",
+                "pick_rate": "0.81",
+                "games": "200"
             },
             "Hwei": {
                 "Name": "Hwei",
-                "win_rate": "53.51",
-                "delta_1": "-0.05",
-                "delta_2": "-1.21",
-                "pick_rate": "0.75",
-                "games": "185"
+                "win_rate": "53.97",
+                "delta_1": "0.44",
+                "delta_2": "-0.69",
+                "pick_rate": "0.77",
+                "games": "189"
             },
             "Yasuo": {
                 "Name": "Yasuo",
-                "win_rate": "59.30",
-                "delta_1": "6.29",
-                "delta_2": "5.68",
-                "pick_rate": "0.69",
-                "games": "172"
+                "win_rate": "60.12",
+                "delta_1": "7.18",
+                "delta_2": "6.64",
+                "pick_rate": "0.70",
+                "games": "173"
             },
             "Karthus": {
                 "Name": "Karthus",
-                "win_rate": "56.55",
-                "delta_1": "2.54",
-                "delta_2": "0.95",
+                "win_rate": "57.74",
+                "delta_1": "3.71",
+                "delta_2": "2.10",
                 "pick_rate": "0.68",
                 "games": "168"
             },
             "Swain": {
                 "Name": "Swain",
-                "win_rate": "56.02",
-                "delta_1": "2.50",
-                "delta_2": "1.38",
+                "win_rate": "56.63",
+                "delta_1": "3.17",
+                "delta_2": "2.11",
                 "pick_rate": "0.67",
                 "games": "166"
             },
             "Aurelion Sol": {
                 "Name": "Aurelion Sol",
-                "win_rate": "60.74",
-                "delta_1": "6.91",
-                "delta_2": "5.49",
-                "pick_rate": "0.66",
-                "games": "163"
+                "win_rate": "60.61",
+                "delta_1": "6.96",
+                "delta_2": "5.71",
+                "pick_rate": "0.67",
+                "games": "165"
             },
             "Lux": {
                 "Name": "Lux",
-                "win_rate": "55.41",
-                "delta_1": "2.42",
-                "delta_2": "1.83",
-                "pick_rate": "0.60",
-                "games": "148"
+                "win_rate": "57.04",
+                "delta_1": "3.97",
+                "delta_2": "3.30",
+                "pick_rate": "0.58",
+                "games": "142"
             },
             "Syndra": {
                 "Name": "Syndra",
-                "win_rate": "47.01",
-                "delta_1": "-5.33",
-                "delta_2": "-5.28",
-                "pick_rate": "0.54",
-                "games": "134"
+                "win_rate": "44.20",
+                "delta_1": "-8.08",
+                "delta_2": "-7.98",
+                "pick_rate": "0.56",
+                "games": "138"
             },
             "Veigar": {
                 "Name": "Veigar",
-                "win_rate": "56.59",
-                "delta_1": "3.13",
-                "delta_2": "2.07",
-                "pick_rate": "0.52",
-                "games": "129"
+                "win_rate": "56.45",
+                "delta_1": "3.08",
+                "delta_2": "2.11",
+                "pick_rate": "0.50",
+                "games": "124"
             },
             "Katarina": {
                 "Name": "Katarina",
-                "win_rate": "57.60",
-                "delta_1": "3.97",
-                "delta_2": "2.75",
+                "win_rate": "58.54",
+                "delta_1": "4.88",
+                "delta_2": "3.63",
                 "pick_rate": "0.50",
-                "games": "125"
+                "games": "123"
             },
             "Xerath": {
                 "Name": "Xerath",
-                "win_rate": "47.83",
-                "delta_1": "-4.65",
-                "delta_2": "-4.73",
-                "pick_rate": "0.46",
+                "win_rate": "50.43",
+                "delta_1": "-1.94",
+                "delta_2": "-1.92",
+                "pick_rate": "0.47",
                 "games": "115"
             },
             "Taliyah": {
                 "Name": "Taliyah",
-                "win_rate": "54.46",
-                "delta_1": "2.13",
-                "delta_2": "2.18",
-                "pick_rate": "0.41",
-                "games": "101"
+                "win_rate": "55.66",
+                "delta_1": "3.35",
+                "delta_2": "3.42",
+                "pick_rate": "0.43",
+                "games": "106"
             },
             "Nilah": {
                 "Name": "Nilah",
-                "win_rate": "54.00",
-                "delta_1": "1.18",
-                "delta_2": "0.75",
-                "pick_rate": "0.40",
+                "win_rate": "56.00",
+                "delta_1": "3.22",
+                "delta_2": "2.84",
+                "pick_rate": "0.41",
                 "games": "100"
             },
             "Vladimir": {
                 "Name": "Vladimir",
-                "win_rate": "54.22",
-                "delta_1": "1.43",
-                "delta_2": "1.03",
+                "win_rate": "53.66",
+                "delta_1": "0.92",
+                "delta_2": "0.58",
                 "pick_rate": "0.33",
-                "games": "83"
+                "games": "82"
             },
             "Seraphine": {
                 "Name": "Seraphine",
-                "win_rate": "43.42",
-                "delta_1": "-8.69",
-                "delta_2": "-8.40",
-                "pick_rate": "0.31",
-                "games": "76"
+                "win_rate": "43.04",
+                "delta_1": "-9.01",
+                "delta_2": "-8.67",
+                "pick_rate": "0.32",
+                "games": "79"
             },
             "Brand": {
                 "Name": "Brand",
-                "win_rate": "58.21",
-                "delta_1": "4.96",
-                "delta_2": "4.10",
+                "win_rate": "56.06",
+                "delta_1": "3.14",
+                "delta_2": "2.62",
                 "pick_rate": "0.27",
-                "games": "67"
+                "games": "66"
             },
             "Cassiopeia": {
                 "Name": "Cassiopeia",
-                "win_rate": "51.92",
-                "delta_1": "-0.59",
-                "delta_2": "-0.71",
-                "pick_rate": "0.21",
-                "games": "52"
+                "win_rate": "50.91",
+                "delta_1": "-1.63",
+                "delta_2": "-1.78",
+                "pick_rate": "0.22",
+                "games": "55"
             },
             "Senna": {
                 "Name": "Senna",
                 "win_rate": "50.00",
-                "delta_1": "-2.06",
-                "delta_2": "-1.73",
-                "pick_rate": "0.19",
-                "games": "48"
+                "delta_1": "-2.01",
+                "delta_2": "-1.63",
+                "pick_rate": "0.21",
+                "games": "52"
             },
             "Yone": {
                 "Name": "Yone",
-                "win_rate": "40.00",
-                "delta_1": "-13.29",
-                "delta_2": "-14.17",
-                "pick_rate": "0.16",
-                "games": "40"
+                "win_rate": "40.48",
+                "delta_1": "-12.73",
+                "delta_2": "-13.54",
+                "pick_rate": "0.17",
+                "games": "42"
             },
             "Zyra": {
                 "Name": "Zyra",
-                "win_rate": "52.63",
-                "delta_1": "0.10",
-                "delta_2": "-0.05",
-                "pick_rate": "0.15",
-                "games": "38"
+                "win_rate": "48.78",
+                "delta_1": "-3.60",
+                "delta_2": "-3.59",
+                "pick_rate": "0.17",
+                "games": "41"
             },
-            "Ekko": {
-                "Name": "Ekko",
-                "win_rate": "67.86",
-                "delta_1": "14.23",
-                "delta_2": "13.00",
-                "pick_rate": "0.11",
-                "games": "28"
+            "Twisted Fate": {
+                "Name": "Twisted Fate",
+                "win_rate": "50.00",
+                "delta_1": "-1.49",
+                "delta_2": "-0.59",
+                "pick_rate": "0.12",
+                "games": "30"
             }
         },
         "support": {
             "Lulu": {
                 "Name": "Lulu",
-                "win_rate": "53.21",
-                "delta_1": "1.11",
-                "delta_2": "1.39",
-                "pick_rate": "6.73",
-                "games": "1,669"
+                "win_rate": "53.12",
+                "delta_1": "1.07",
+                "delta_2": "1.40",
+                "pick_rate": "6.70",
+                "games": "1,653"
             },
             "Thresh": {
                 "Name": "Thresh",
-                "win_rate": "53.60",
-                "delta_1": "0.54",
-                "delta_2": "-0.13",
-                "pick_rate": "6.50",
-                "games": "1,610"
+                "win_rate": "53.80",
+                "delta_1": "0.82",
+                "delta_2": "0.25",
+                "pick_rate": "6.40",
+                "games": "1,580"
             },
             "Nautilus": {
                 "Name": "Nautilus",
-                "win_rate": "51.89",
+                "win_rate": "51.82",
                 "delta_1": "0.15",
-                "delta_2": "0.78",
-                "pick_rate": "6.18",
-                "games": "1,532"
+                "delta_2": "0.86",
+                "pick_rate": "6.13",
+                "games": "1,513"
             },
             "Nami": {
                 "Name": "Nami",
-                "win_rate": "54.66",
-                "delta_1": "2.13",
-                "delta_2": "1.99",
-                "pick_rate": "5.84",
-                "games": "1,447"
+                "win_rate": "54.23",
+                "delta_1": "1.77",
+                "delta_2": "1.70",
+                "pick_rate": "5.89",
+                "games": "1,453"
             },
             "Karma": {
                 "Name": "Karma",
-                "win_rate": "51.27",
-                "delta_1": "-0.25",
-                "delta_2": "0.61",
-                "pick_rate": "4.78",
-                "games": "1,184"
+                "win_rate": "51.49",
+                "delta_1": "0.00",
+                "delta_2": "0.89",
+                "pick_rate": "4.77",
+                "games": "1,177"
             },
             "Alistar": {
                 "Name": "Alistar",
-                "win_rate": "53.49",
-                "delta_1": "0.44",
-                "delta_2": "-0.22",
-                "pick_rate": "4.23",
+                "win_rate": "53.30",
+                "delta_1": "0.28",
+                "delta_2": "-0.33",
+                "pick_rate": "4.24",
                 "games": "1,047"
             },
             "Blitzcrank": {
                 "Name": "Blitzcrank",
-                "win_rate": "54.07",
-                "delta_1": "1.18",
-                "delta_2": "0.68",
-                "pick_rate": "3.87",
-                "games": "958"
+                "win_rate": "54.06",
+                "delta_1": "1.22",
+                "delta_2": "0.77",
+                "pick_rate": "3.89",
+                "games": "960"
             },
             "Leona": {
                 "Name": "Leona",
-                "win_rate": "50.99",
-                "delta_1": "-1.95",
-                "delta_2": "-2.48",
-                "pick_rate": "3.67",
-                "games": "910"
+                "win_rate": "50.00",
+                "delta_1": "-2.91",
+                "delta_2": "-3.41",
+                "pick_rate": "3.63",
+                "games": "896"
             },
             "Seraphine": {
                 "Name": "Seraphine",
-                "win_rate": "50.86",
-                "delta_1": "-1.71",
-                "delta_2": "-1.89",
-                "pick_rate": "3.05",
-                "games": "757"
+                "win_rate": "51.32",
+                "delta_1": "-1.17",
+                "delta_2": "-1.26",
+                "pick_rate": "3.07",
+                "games": "758"
             },
             "Pyke": {
                 "Name": "Pyke",
-                "win_rate": "53.43",
-                "delta_1": "1.03",
-                "delta_2": "1.01",
-                "pick_rate": "3.00",
-                "games": "743"
+                "win_rate": "53.37",
+                "delta_1": "0.97",
+                "delta_2": "0.96",
+                "pick_rate": "3.01",
+                "games": "742"
             },
             "Janna": {
                 "Name": "Janna",
-                "win_rate": "50.91",
-                "delta_1": "-2.15",
-                "delta_2": "-2.81",
-                "pick_rate": "2.89",
-                "games": "717"
+                "win_rate": "51.19",
+                "delta_1": "-1.81",
+                "delta_2": "-2.41",
+                "pick_rate": "2.90",
+                "games": "715"
             },
             "Yuumi": {
                 "Name": "Yuumi",
-                "win_rate": "50.14",
-                "delta_1": "-0.15",
-                "delta_2": "1.94",
-                "pick_rate": "2.87",
-                "games": "712"
+                "win_rate": "49.58",
+                "delta_1": "-0.64",
+                "delta_2": "1.52",
+                "pick_rate": "2.89",
+                "games": "714"
             },
             "Rakan": {
                 "Name": "Rakan",
-                "win_rate": "55.56",
-                "delta_1": "2.74",
-                "delta_2": "2.32",
-                "pick_rate": "2.87",
-                "games": "711"
+                "win_rate": "55.27",
+                "delta_1": "2.57",
+                "delta_2": "2.26",
+                "pick_rate": "2.81",
+                "games": "693"
             },
             "Milio": {
                 "Name": "Milio",
-                "win_rate": "54.14",
-                "delta_1": "2.25",
-                "delta_2": "2.74",
-                "pick_rate": "2.73",
-                "games": "676"
+                "win_rate": "54.57",
+                "delta_1": "2.74",
+                "delta_2": "3.28",
+                "pick_rate": "2.75",
+                "games": "678"
             },
             "Bard": {
                 "Name": "Bard",
-                "win_rate": "53.72",
-                "delta_1": "1.83",
-                "delta_2": "2.33",
-                "pick_rate": "2.71",
-                "games": "672"
+                "win_rate": "53.68",
+                "delta_1": "1.88",
+                "delta_2": "2.45",
+                "pick_rate": "2.69",
+                "games": "665"
             },
             "Senna": {
                 "Name": "Senna",
-                "win_rate": "52.68",
-                "delta_1": "-0.30",
-                "delta_2": "-0.88",
-                "pick_rate": "2.64",
-                "games": "653"
-            },
-            "Rell": {
-                "Name": "Rell",
-                "win_rate": "50.86",
-                "delta_1": "-2.41",
-                "delta_2": "-3.28",
-                "pick_rate": "2.59",
-                "games": "643"
+                "win_rate": "52.50",
+                "delta_1": "-0.41",
+                "delta_2": "-0.92",
+                "pick_rate": "2.67",
+                "games": "659"
             },
             "Sona": {
                 "Name": "Sona",
-                "win_rate": "48.58",
-                "delta_1": "-4.30",
-                "delta_2": "-4.78",
+                "win_rate": "47.38",
+                "delta_1": "-5.45",
+                "delta_2": "-5.87",
+                "pick_rate": "2.63",
+                "games": "650"
+            },
+            "Rell": {
+                "Name": "Rell",
+                "win_rate": "50.08",
+                "delta_1": "-3.09",
+                "delta_2": "-3.85",
                 "pick_rate": "2.56",
-                "games": "634"
+                "games": "633"
             },
             "Soraka": {
                 "Name": "Soraka",
-                "win_rate": "54.83",
-                "delta_1": "2.19",
-                "delta_2": "1.93",
-                "pick_rate": "2.30",
-                "games": "569"
+                "win_rate": "54.24",
+                "delta_1": "1.67",
+                "delta_2": "1.49",
+                "pick_rate": "2.29",
+                "games": "566"
             },
             "Braum": {
                 "Name": "Braum",
-                "win_rate": "54.04",
-                "delta_1": "0.90",
-                "delta_2": "0.16",
-                "pick_rate": "2.25",
+                "win_rate": "54.22",
+                "delta_1": "1.10",
+                "delta_2": "0.38",
+                "pick_rate": "2.26",
                 "games": "557"
             },
             "Lux": {
                 "Name": "Lux",
-                "win_rate": "54.31",
-                "delta_1": "2.65",
-                "delta_2": "3.36",
-                "pick_rate": "1.87",
+                "win_rate": "54.74",
+                "delta_1": "3.16",
+                "delta_2": "3.96",
+                "pick_rate": "1.88",
                 "games": "464"
             },
             "Zilean": {
                 "Name": "Zilean",
-                "win_rate": "53.99",
-                "delta_1": "0.88",
-                "delta_2": "0.16",
-                "pick_rate": "1.72",
-                "games": "426"
+                "win_rate": "53.66",
+                "delta_1": "0.62",
+                "delta_2": "-0.02",
+                "pick_rate": "1.71",
+                "games": "423"
             },
             "Vel'Koz": {
                 "Name": "Vel'Koz",
-                "win_rate": "47.67",
-                "delta_1": "-4.80",
-                "delta_2": "-4.89",
-                "pick_rate": "1.56",
-                "games": "386"
+                "win_rate": "48.20",
+                "delta_1": "-4.23",
+                "delta_2": "-4.27",
+                "pick_rate": "1.57",
+                "games": "388"
             },
             "Pantheon": {
                 "Name": "Pantheon",
-                "win_rate": "50.15",
-                "delta_1": "-1.40",
-                "delta_2": "-0.57",
-                "pick_rate": "1.38",
-                "games": "341"
+                "win_rate": "50.58",
+                "delta_1": "-0.89",
+                "delta_2": "0.03",
+                "pick_rate": "1.39",
+                "games": "342"
             },
             "Morgana": {
                 "Name": "Morgana",
-                "win_rate": "54.67",
-                "delta_1": "2.57",
-                "delta_2": "2.86",
+                "win_rate": "53.85",
+                "delta_1": "1.89",
+                "delta_2": "2.32",
                 "pick_rate": "1.21",
-                "games": "300"
+                "games": "299"
             },
             "Neeko": {
                 "Name": "Neeko",
-                "win_rate": "50.52",
-                "delta_1": "-1.51",
-                "delta_2": "-1.14",
+                "win_rate": "51.04",
+                "delta_1": "-0.91",
+                "delta_2": "-0.46",
                 "pick_rate": "1.17",
-                "games": "291"
+                "games": "288"
             },
             "Renata Glasc": {
                 "Name": "Renata Glasc",
-                "win_rate": "54.62",
-                "delta_1": "2.36",
-                "delta_2": "2.48",
+                "win_rate": "52.69",
+                "delta_1": "0.53",
+                "delta_2": "0.76",
                 "pick_rate": "1.05",
                 "games": "260"
             },
-            "Poppy": {
-                "Name": "Poppy",
-                "win_rate": "50.43",
-                "delta_1": "-2.31",
-                "delta_2": "-2.64",
+            "Xerath": {
+                "Name": "Xerath",
+                "win_rate": "46.52",
+                "delta_1": "-4.29",
+                "delta_2": "-2.72",
                 "pick_rate": "0.93",
                 "games": "230"
             },
-            "Xerath": {
-                "Name": "Xerath",
-                "win_rate": "47.39",
-                "delta_1": "-3.48",
-                "delta_2": "-1.97",
+            "Poppy": {
+                "Name": "Poppy",
+                "win_rate": "51.74",
+                "delta_1": "-0.88",
+                "delta_2": "-1.10",
                 "pick_rate": "0.93",
                 "games": "230"
             },
             "Swain": {
                 "Name": "Swain",
-                "win_rate": "49.77",
-                "delta_1": "-2.24",
-                "delta_2": "-1.86",
+                "win_rate": "49.54",
+                "delta_1": "-2.44",
+                "delta_2": "-2.03",
                 "pick_rate": "0.88",
-                "games": "217"
+                "games": "218"
             },
             "Maokai": {
                 "Name": "Maokai",
-                "win_rate": "45.92",
-                "delta_1": "-7.01",
-                "delta_2": "-7.53",
-                "pick_rate": "0.79",
-                "games": "196"
+                "win_rate": "45.83",
+                "delta_1": "-7.05",
+                "delta_2": "-7.52",
+                "pick_rate": "0.78",
+                "games": "192"
             },
             "Zyra": {
                 "Name": "Zyra",
-                "win_rate": "46.91",
-                "delta_1": "-5.96",
-                "delta_2": "-6.43",
-                "pick_rate": "0.78",
-                "games": "194"
+                "win_rate": "47.31",
+                "delta_1": "-5.53",
+                "delta_2": "-5.97",
+                "pick_rate": "0.75",
+                "games": "186"
             },
             "Camille": {
                 "Name": "Camille",
-                "win_rate": "47.25",
-                "delta_1": "-3.43",
-                "delta_2": "-1.72",
-                "pick_rate": "0.73",
-                "games": "182"
+                "win_rate": "47.28",
+                "delta_1": "-3.38",
+                "delta_2": "-1.66",
+                "pick_rate": "0.75",
+                "games": "184"
             },
             "Tahm Kench": {
                 "Name": "Tahm Kench",
-                "win_rate": "48.33",
-                "delta_1": "-3.67",
-                "delta_2": "-3.28",
+                "win_rate": "47.51",
+                "delta_1": "-4.47",
+                "delta_2": "-4.06",
                 "pick_rate": "0.73",
-                "games": "180"
+                "games": "181"
             },
             "Elise": {
                 "Name": "Elise",
-                "win_rate": "44.16",
-                "delta_1": "-8.46",
-                "delta_2": "-8.69",
-                "pick_rate": "0.62",
-                "games": "154"
-            },
-            "Taric": {
-                "Name": "Taric",
-                "win_rate": "54.97",
-                "delta_1": "1.30",
-                "delta_2": "0.04",
+                "win_rate": "44.37",
+                "delta_1": "-8.16",
+                "delta_2": "-8.29",
                 "pick_rate": "0.61",
                 "games": "151"
             },
             "Sylas": {
                 "Name": "Sylas",
-                "win_rate": "51.33",
-                "delta_1": "0.34",
-                "delta_2": "1.74",
-                "pick_rate": "0.61",
-                "games": "150"
+                "win_rate": "53.02",
+                "delta_1": "2.01",
+                "delta_2": "3.38",
+                "pick_rate": "0.60",
+                "games": "149"
+            },
+            "Taric": {
+                "Name": "Taric",
+                "win_rate": "55.48",
+                "delta_1": "1.82",
+                "delta_2": "0.57",
+                "pick_rate": "0.59",
+                "games": "146"
             },
             "Brand": {
                 "Name": "Brand",
-                "win_rate": "50.34",
-                "delta_1": "-1.18",
-                "delta_2": "-0.31",
+                "win_rate": "48.97",
+                "delta_1": "-2.53",
+                "delta_2": "-1.64",
                 "pick_rate": "0.59",
                 "games": "145"
             },
             "Galio": {
                 "Name": "Galio",
-                "win_rate": "61.90",
-                "delta_1": "8.45",
-                "delta_2": "7.41",
-                "pick_rate": "0.51",
-                "games": "126"
+                "win_rate": "62.02",
+                "delta_1": "8.60",
+                "delta_2": "7.58",
+                "pick_rate": "0.52",
+                "games": "129"
             },
             "Zoe": {
                 "Name": "Zoe",
-                "win_rate": "49.59",
-                "delta_1": "-1.57",
-                "delta_2": "-0.35",
+                "win_rate": "49.19",
+                "delta_1": "-1.98",
+                "delta_2": "-0.77",
                 "pick_rate": "0.50",
-                "games": "123"
+                "games": "124"
             },
             "Shaco": {
                 "Name": "Shaco",
-                "win_rate": "47.27",
-                "delta_1": "-4.13",
-                "delta_2": "-3.15",
-                "pick_rate": "0.44",
-                "games": "110"
+                "win_rate": "45.95",
+                "delta_1": "-5.25",
+                "delta_2": "-4.07",
+                "pick_rate": "0.45",
+                "games": "111"
             },
             "LeBlanc": {
                 "Name": "LeBlanc",
-                "win_rate": "49.47",
-                "delta_1": "-2.40",
-                "delta_2": "-1.88",
+                "win_rate": "47.37",
+                "delta_1": "-4.39",
+                "delta_2": "-3.77",
                 "pick_rate": "0.38",
                 "games": "95"
             },
             "Amumu": {
                 "Name": "Amumu",
-                "win_rate": "54.26",
-                "delta_1": "1.55",
-                "delta_2": "1.24",
+                "win_rate": "53.19",
+                "delta_1": "0.48",
+                "delta_2": "0.17",
                 "pick_rate": "0.38",
                 "games": "94"
             },
             "Hwei": {
                 "Name": "Hwei",
                 "win_rate": "51.47",
-                "delta_1": "-0.52",
-                "delta_2": "-0.11",
-                "pick_rate": "0.27",
+                "delta_1": "-0.27",
+                "delta_2": "0.37",
+                "pick_rate": "0.28",
                 "games": "68"
-            },
-            "Fiddlesticks": {
-                "Name": "Fiddlesticks",
-                "win_rate": "52.24",
-                "delta_1": "-0.26",
-                "delta_2": "-0.38",
-                "pick_rate": "0.27",
-                "games": "67"
             },
             "Anivia": {
                 "Name": "Anivia",
-                "win_rate": "49.21",
-                "delta_1": "-2.03",
-                "delta_2": "-0.89",
-                "pick_rate": "0.25",
-                "games": "63"
+                "win_rate": "47.69",
+                "delta_1": "-3.44",
+                "delta_2": "-2.19",
+                "pick_rate": "0.26",
+                "games": "65"
+            },
+            "Fiddlesticks": {
+                "Name": "Fiddlesticks",
+                "win_rate": "52.31",
+                "delta_1": "0.01",
+                "delta_2": "0.10",
+                "pick_rate": "0.26",
+                "games": "65"
             },
             "Shen": {
                 "Name": "Shen",
                 "win_rate": "62.07",
-                "delta_1": "10.85",
-                "delta_2": "12.00",
-                "pick_rate": "0.23",
+                "delta_1": "10.87",
+                "delta_2": "12.04",
+                "pick_rate": "0.24",
                 "games": "58"
             }
         }

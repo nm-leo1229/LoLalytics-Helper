@@ -1,7 +1,5 @@
 import tkinter as tk
 from tkinter import ttk
-import json
-from pathlib import Path
 from common import LANES
 
 HIGHLIGHT_WIN_RATE = 54.0
@@ -18,10 +16,9 @@ LANE_DISPLAY_NAMES = {
 }
 
 class OpDuosTab:
-    def __init__(self, notebook, app_context, data_dir: Path):
+    def __init__(self, notebook, app_context):
         self.notebook = notebook
         self.app = app_context
-        self.data_dir = data_dir
         
         self.tab = tk.Frame(self.notebook)
         self.notebook.add(self.tab, text="OP 조합")
@@ -130,9 +127,6 @@ class OpDuosTab:
 
     def load_synergy_highlights(self, pick_threshold, games_threshold):
         highlights = []
-        if not self.data_dir.exists():
-            return highlights
-
         my_lane = self.my_lane_var.get() if hasattr(self, "my_lane_var") else "bottom"
         partner_lane = self.partner_lane_var.get() if hasattr(self, "partner_lane_var") else "support"
         
@@ -144,19 +138,14 @@ class OpDuosTab:
         if my_lane == partner_lane:
             return highlights
 
-        # 나의 라인에 해당하는 데이터 파일 찾기
-        lane_file_pattern = f"*_{my_lane}.json"
-        for path in self.data_dir.glob(lane_file_pattern):
-            try:
-                with path.open("r", encoding="utf-8") as file:
-                    payload = json.load(file)
-            except (IOError, json.JSONDecodeError):
+        # 나의 라인 파일을 앱이 읽어 둔 통계에서 찾는다. data/ 를 여기서 따로 읽으면, 다른 창이 data/ 를 바꿔 넣는 틈(잠깐 없음)에
+        # exe 에 든 통계를 읽는다
+        suffix = f"_{my_lane}.json"
+        for filename, payload in self.app.champion_data_cache.items():
+            if not filename.endswith(suffix):
                 continue
+            stem = filename[:-len(suffix)]
 
-            stem = path.stem
-            if stem.endswith(f"_{my_lane}"):
-                stem = stem[:-(len(my_lane) + 1)]
-                
             # Accessing app method
             if self.app.is_champion_ignored(stem, my_lane):
                 continue

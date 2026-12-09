@@ -7,6 +7,7 @@ import stat
 import time
 import urllib.request
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
 
 REPO = "nm-leo1229/LoLalytics-Helper"
@@ -63,6 +64,8 @@ def install_zip(archive, data_dir, sha):
     except OSError:
         if old.exists():
             _rename(old, data_dir)
+            # data/ 가 잠깐 없었다. 그 사이 읽던 다른 창은 파일이 빠진 채 읽었으니, 알고 다시 읽도록 표식을 바꾼다
+            (data_dir / SHA_FILE).write_text(f"rolled back {time.time()}", encoding="utf-8")
         raise
     try:
         _remove(old)
@@ -70,22 +73,37 @@ def install_zip(archive, data_dir, sha):
         pass
 
 
-def update_data(data_dir):
-    """새 통계를 받아 넣었으면 True, 이미 최신이거나 다른 창이 업데이트 중이면 False. 네트워크·디스크 오류는 호출한 쪽이 잡는다."""
+def installed_sha(data_dir):
+    """data_dir 의 통계가 어느 커밋의 것인지. 표식이 없거나(배포 zip 그대로) 읽을 수 없으면 None.
+    data/ 를 바꿔 넣을 때마다(바꾸다 실패해 되돌렸을 때도) 값이 달라진다."""
+    try:
+        return Path(data_dir, SHA_FILE).read_text(encoding="utf-8").strip()
+    except (OSError, ValueError):
+        return None
+
+
+@contextmanager
+def data_lock(data_dir):
+    """쥐고 있는 동안은 다른 창이 data_dir 를 바꿔 넣지 못한다. 바꿔 넣을 때, 그리고 바뀐 것을 다시 읽을 때 쥔다.
+    다른 창이 쥐고 있으면(받는 중) 놓을 때까지 기다린다: 건너뛰면 그 창이 바꿔 넣은 통계를 이 창은 모른 채 옛 통계로 남는다.
+    잠금은 프로세스가 끝나면 OS 가 풀어 주므로 남는 잠금 파일이 다음 실행을 막지 않는다."""
     import msvcrt  # 배포 exe(Windows)에서만 불린다. 맨 위에 두면 Windows 밖에서 이 모듈을 import 하지 못한다
     data_dir = Path(data_dir)
-    # 프로그램을 두 개 띄우면 서로의 data.new 를 지워 data/ 에 파일이 빠진 채 최신 표시가 붙는다. 한 번에 하나만 바꾼다.
-    # 잠금은 프로세스가 끝나면 OS 가 풀어 주므로 남는 잠금 파일이 업데이트를 막지 않는다
     with open(data_dir.with_name(data_dir.name + ".lock"), "a") as lock:
-        try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        except OSError:
-            return False
-        sha = json.loads(_get(f"https://api.github.com/repos/{REPO}/commits?sha=main&path=data&per_page=1", 10))[0]["sha"]
-        try:
-            if (data_dir / SHA_FILE).read_text(encoding="utf-8").strip() == sha:
-                return False
-        except OSError:
-            pass
-        install_zip(_get(f"https://codeload.github.com/{REPO}/zip/{sha}", 60), data_dir, sha)
-        return True
+        while True:
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except PermissionError:  # 다른 창이 잡고 있다. 그 밖의 오류(잠글 수 없는 곳)는 기다려도 소용없으니 그대로 낸다
+                time.sleep(0.25)
+        yield
+
+
+def update_data(data_dir):
+    """새 통계를 받아 넣었으면 True, 이미 최신이면 False. 네트워크·디스크 오류는 호출한 쪽이 잡는다.
+    data_lock 을 쥐고 부른다: 두 창이 같이 바꾸면 서로의 data.new 를 지워 data/ 에 파일이 빠진 채 최신 표시가 붙는다."""
+    sha = json.loads(_get(f"https://api.github.com/repos/{REPO}/commits?sha=main&path=data&per_page=1", 10))[0]["sha"]
+    if installed_sha(data_dir) == sha:
+        return False
+    install_zip(_get(f"https://codeload.github.com/{REPO}/zip/{sha}", 60), data_dir, sha)
+    return True

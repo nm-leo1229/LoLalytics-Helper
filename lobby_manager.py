@@ -24,7 +24,7 @@ from pre_pick_tab import PRE_PICK_MIN_WIN_RATE, PrePickTab
 from stats_tab import add_stats_tab
 from counter_synergy_tab import CounterSynergyTab
 from credits_tab import CreditsTab
-from data_update import update_data
+from data_update import data_lock, installed_sha, update_data
 from weight_settings_tab import LANE_DISPLAY_NAMES, WeightSettingsTab, load_weight_settings
 from common import (
     resolve_resource_path,
@@ -56,7 +56,6 @@ CLIENT_ALIASES = {"MonkeyKing": "Wukong"}  # 클라이언트 챔피언 목록의
 AP_CHAMPIONS_FILE = resolve_resource_path("ap_champions.json")  # 주 피해가 마법 피해인 딜러
 AP_WARNING_COUNT = 2  # 아군 AP 딜러가 이만큼 이상이면 경고
 UI_SETTINGS_FILE = resolve_resource_path("ui_settings.json")
-DATA_DIR = Path(resolve_resource_path("data"))
 LOG_DIR = Path(resolve_resource_path("logs"))
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 LCU_LOG_FILE = LOG_DIR / "lcu_responses.log"
@@ -1219,7 +1218,7 @@ class ChampionScraperApp:
 
         # 챔피언 데이터 캐시 및 사전 로딩
         self.champion_data_cache = {}
-        self.data_update_result = None  # 백그라운드 스레드가 "updated" / "latest" / "failed" 로 채운다
+        self.data_update_result = None  # 백그라운드 스레드가 "updated" / "reread" / "latest" / "failed" 로 채운다
         threading.Thread(target=self._load_and_update_data, daemon=True).start()
         if getattr(sys, "frozen", False):
             self.root.title(f"{self.base_title} · 통계 업데이트 확인 중…")
@@ -1253,18 +1252,26 @@ class ChampionScraperApp:
     def _load_and_update_data(self):
         """백그라운드 스레드: 있는 통계로 먼저 뜨고, 배포 exe 면 GitHub 의 최신 통계를 받아 다시 읽는다.
         받은 결과를 화면에 반영하는 일은 메인 스레드의 _poll_data_update 가 한다."""
+        data_dir = Path(sys.executable).parent / "data"
+        loaded = installed_sha(data_dir)  # 읽기 전에 적어 둔다: 읽는 사이 다른 창이 data/ 를 바꿔 넣으면 이 값과 달라진다
         self.preload_all_champion_data()
         if not getattr(sys, "frozen", False):  # 개발 중에는 git 으로 받은 data/ 를 그대로 쓴다
             return
+        result = "failed"
         try:
-            updated = update_data(Path(sys.executable).parent / "data")
-            if updated:
-                self._read_stats()
-        except Exception as error:  # 오프라인·GitHub 제한 등: 있는 통계로 계속 쓴다
-            print(f"[WARN] Data update failed: {error!r}")
-            self.data_update_result = "failed"
-            return
-        self.data_update_result = "updated" if updated else "latest"
+            # 다른 창이 받는 중이면 끝나길 기다린다. 쥐고 있는 동안은 아무도 data/ 를 바꾸지 못하므로 아래에서 다시 읽는 것은 섞이지 않는다
+            with data_lock(data_dir):
+                changed = installed_sha(data_dir) != loaded  # 읽는 사이 다른 창이 바꿔 넣었다: 옛것과 새것이 섞여 읽혔을 수 있다
+                try:
+                    changed = update_data(data_dir) or changed
+                    result = "latest"
+                except Exception as error:  # 오프라인·GitHub 제한 등: 있는 통계로 계속 쓴다
+                    print(f"[WARN] Data update failed: {error!r}")
+                if changed:
+                    self._read_stats()
+                    result = "updated" if result == "latest" else "reread"  # 이 창의 확인이 실패했으면 다시 읽은 것이 최신인지는 모른다
+        finally:  # 잠글 수 없거나 다시 읽다 실패해도 제목이 "확인 중" 에 머물지 않는다
+            self.data_update_result = result
 
     def _poll_data_update(self):
         """메인 스레드: 업데이트가 끝나면 제목을 바꾸고, 새 통계를 미리 계산해 둔 탭들에 반영한다."""
@@ -1273,8 +1280,7 @@ class ChampionScraperApp:
             self.root.after(500, self._poll_data_update)
             return
         self.root.title(self.base_title + (" · 최신 통계로 업데이트됨" if result == "updated" else ""))
-        if result == "updated":
-            self.op_duos_tab.data_dir = Path(resolve_resource_path("data"))
+        if result in ("updated", "reread"):
             self.op_duos_tab.populate_synergy_highlights()
             self.pre_pick_tab.refresh()
             self.stats_tab.refresh()
@@ -1382,7 +1388,7 @@ class ChampionScraperApp:
         # Initialize other tabs
         self.counter_synergy_tab = CounterSynergyTab(self.notebook, self)
         self.counter_synergy_tab.update_tree_colors(self.current_theme["low_sample"], self.current_theme["normal_sample"])
-        self.op_duos_tab = OpDuosTab(self.notebook, self, DATA_DIR)
+        self.op_duos_tab = OpDuosTab(self.notebook, self)
         self.ignore_tab = IgnoreTab(self.notebook, self)
         self.my_champions_tab = MyChampionsTab(self.notebook, self)
         self.pre_pick_tab = PrePickTab(self.notebook, self)

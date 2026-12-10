@@ -79,30 +79,58 @@ def test_stats_tab_compares_bans_without_changing_live_recommendations(stats_roo
     def lines(lane):
         return stats.lane_lists[lane].get(0, "end")
 
-    for lane in ("top", "middle", "bottom", "support"):
+    for lane in ("top", "middle", "support"):
         assert any("초중반형" in row and "Ezreal" in row for row in lines(lane))
-    assert "  선픽 점수 49.20  (밴 Draven → Ezreal)" in lines("bottom")
+    assert "  선픽 점수 49.20  (밴 Draven → Ezreal)" in lines("top")
     assert "후반형 선픽  조건 충족 없음" in lines("support")
     stats.extra_ban.set("Draven")  # 밴할 상대가 이미 밴됐으면 다시 밴하라고 하지 않는다
     stats.extra_ban.event_generate("<<ComboboxSelected>>")
     root.update()
-    assert "  선픽 점수 49.20" in lines("bottom")
-    assert all("후반형" not in row and "초중반형" not in row for row in lines("jungle"))
+    assert "  선픽 점수 49.20" in lines("top")
+    # 정글과, 카운터 수로 설계하는 바텀에는 유형별 선픽을 붙이지 않는다
+    assert all("후반형" not in row and "초중반형" not in row for lane in ("jungle", "bottom") for row in lines(lane))
     stats.extra_ban.set("Ezreal")
     stats.extra_ban.event_generate("<<ComboboxSelected>>")
     root.update()
-    assert "초중반형 선픽  조건 충족 없음" in lines("bottom")
-    assert "  선픽 점수 49.20" in lines("bottom")  # 그다음 상대(Ezreal)가 밴돼도 근거를 빼고 점수만
+    assert "초중반형 선픽  조건 충족 없음" in lines("top")
+    assert "  선픽 점수 49.20" in lines("top")  # 그다음 상대(Ezreal)가 밴돼도 근거를 빼고 점수만
     assert app.banned_champions == set()  # 추가 밴은 비교용이라 픽창 밴에 들어가지 않는다
     stats.extra_ban.current(0)
     stats.extra_ban.event_generate("<<ComboboxSelected>>")
     app.client_watcher = SimpleNamespace(resolve_champion_id=lambda cid: "zeri")
     app._apply_client_snapshot({"enemyBans": [119]})
-    assert "후반형 선픽  조건 충족 없음" in lines("bottom")
+    assert "후반형 선픽  조건 충족 없음" in lines("top")
     app._apply_client_snapshot({})
-    assert any("후반형" in row and "Zeri" in row for row in lines("bottom"))
+    assert any("후반형" in row and "Zeri" in row for row in lines("top"))
 
     app.ignored_champions = {lane: {"ezreal"} for lane in LANES}  # 추천 제외 목록의 챔피언은 유형별 선픽에서도 뺀다 (목록을 바꾸면 바로)
     app.counter_synergy_tab = app.op_duos_tab = app.ignore_tab = None
     app.on_ignore_list_updated()
-    assert "초중반형 선픽  조건 충족 없음" in lines("bottom")
+    assert "초중반형 선픽  조건 충족 없음" in lines("top")
+
+
+def test_bottom_column_shows_the_counter_plan(hidden_app):
+    def lines():
+        return hidden_app.stats_tab.lane_lists["bottom"].get(0, "end")
+
+    hidden_app.on_ignore_list_updated()  # 앞 시험이 앱에 알리지 않고 제외 목록을 되돌렸을 수 있다: 지금 목록으로 맞춘다
+    rows = lines()
+    assert rows[0].startswith("AD 선픽  ") and rows[1].startswith("  밴 ")
+    assert sum(row.startswith(("AD 후픽  상대 ", "AP 후픽  상대 ")) for row in rows) == 2
+    assert all("초중반형" not in row and "종합" not in row for row in rows)
+    # 추천 제외 목록에 넣은 챔피언은 바로 선픽·후픽 카드에서 빠진다 (목록에서 빼면 되돌아온다)
+    first = rows[0].split("  ")[1]
+    ignored = hidden_app.ignored_champions["bottom"]
+    ignored.add(hidden_app.resolve_champion_name(first))
+    try:
+        hidden_app.on_ignore_list_updated()
+        assert not lines()[0].startswith(f"AD 선픽  {first}  ") and f"  {first}" not in lines()  # 카드 줄은 '  이름'
+    finally:
+        ignored.discard(hidden_app.resolve_champion_name(first))
+        hidden_app.on_ignore_list_updated()
+    assert lines() == rows
+    box = hidden_app.stats_tab.lane_lists["bottom"]
+    box.yview_moveto(0.5)  # 다시 계산해도 보던 자리(스크롤)는 그대로 둔다
+    hidden_app.on_ignore_list_updated()
+    assert abs(box.yview()[0] - 0.5) < 0.05 and lines() == rows
+    box.yview_moveto(0)

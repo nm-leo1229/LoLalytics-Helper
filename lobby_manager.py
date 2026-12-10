@@ -1980,7 +1980,7 @@ class ChampionScraperApp:
 
     def on_ignore_list_updated(self):
         if hasattr(self, "stats_tab"):
-            self.stats_tab.refresh_styles()
+            self.stats_tab.refresh_ignored()
         # Update caches if necessary (not directly exposed now, managed by tabs)
         # But wait, counter_synergy_tab has caches.
         if self.counter_synergy_tab:

@@ -1,5 +1,5 @@
 """통계 분석 탭의 계산(banpick_stats) 검증: 손으로 답을 알 수 있는 작은 데이터로 확인한다 (창을 띄우지 않는다)."""
-from banpick_stats import duo_pairs, lane_plan, table_inflations, worst_matchups
+from banpick_stats import counter_plan, counter_rows, duo_pairs, lane_plan, table_inflations, worst_matchups
 
 
 def entry(win, games=100_000):
@@ -91,3 +91,47 @@ def test_duo_pairs_need_both_files_and_pull_small_samples_toward_the_champions()
     one_sided = files(200_000)
     del one_sided["s2", "support"]["synergy"]["bottom"]["A1"]
     assert ("a1", "s2") not in duo_pairs(one_sided) and ("a2", "s2") in duo_pairs(one_sided)
+
+
+def test_counter_plan_picks_fewest_counters_and_fewest_cards():
+    # 흔한 챔피언 여섯(상대로 센다)과 점유율 1% 미만인 niche. 파일의 승률은 모두 2.5 씩 부풀려 넣는다.
+    truth = {("safe", "spiky"): 50, ("safe", "f1"): 51.5, ("safe", "f2"): 51.5, ("safe", "f3"): 51.5, ("safe", "burst"): 47,
+             ("spiky", "f1"): 56, ("spiky", "f2"): 56, ("spiky", "f3"): 46, ("spiky", "burst"): 44,
+             ("f1", "f2"): 50, ("f1", "f3"): 50, ("f1", "burst"): 50, ("f2", "f3"): 50, ("f2", "burst"): 50, ("f3", "burst"): 47,
+             **{("niche", common): 54 for common in ("safe", "spiky", "f1", "f2", "f3", "burst")}}
+    truth.update({(b, a): 100 - win for (a, b), win in list(truth.items())})
+    names = sorted({a for a, _ in truth})
+
+    def files(niche_games):
+        return {(a, "top"): {"counters": {"top": {b.title(): entry(truth[a, b] + 2.5, niche_games if "niche" in (a, b) else 1_000_000)
+                                                  for b in names if b != a}}} for a in names}
+
+    data = files(50_000)
+    plan = counter_plan(data, "top", 49.0, ap={"burst", "niche"})
+
+    assert plan["opponents"] == 6  # niche 는 점유율이 낮아 상대로는 세지 않는다
+    (ad, ad_first, ad_cards), (ap, ap_first, ap_cards) = plan["types"]
+    assert (ad, ap) == ("AD", "AP")
+    # 선픽: burst(47) 를 밴하면 safe 에게는 49% 미만인 상대가 남지 않는다. spiky 는 burst 를 밴해도 f3(46) 가 남는다
+    assert ad_first[0] == "safe" and abs(ad_first[1] - 50.0) < 0.2 and ad_first[2:] == ("burst", [])
+    # 남는 카운터가 똑같이 없으면 밴 뒤 최저 승률이 높은 쪽: 점유율 1% 미만인 niche(54) 도 후보다
+    assert ap_first[0] == "niche" and ap_first[3] == []
+    # 후픽: 52% 이상으로 잡는 상대가 많은 카드부터. spiky 가 f1·f2 를, f3 가 spiky 를 잡고 나머지는 잡을 AD 가 없다
+    assert [(card, sorted(b for b, _ in beaten)) for card, beaten in ad_cards] == [("spiky", ["f1", "f2"]), ("f3", ["spiky"])]
+    # niche 한 장이 여섯을 모두 잡으므로 burst(safe·spiky·f3) 는 더 넣지 않는다
+    assert [(card, len(beaten)) for card, beaten in ap_cards] == [("niche", 6)]
+    assert all(win >= 52.0 for _, beaten in ad_cards + ap_cards for _, win in beaten)
+
+    rows = counter_rows(plan, str.title)
+    assert rows[:2] == ["AD 선픽  Safe  50.0", "  밴 Burst · 남는 카운터 없음"]
+    assert "AD 후픽  상대 6명 중 3명" in rows and "AP 후픽  상대 6명 중 6명" in rows
+    assert rows[rows.index("  F3") + 1].startswith("    Spiky  54.")
+    # 추천 제외 목록의 챔피언은 후보에서만 빠지고 상대로는 남는다: spiky 만 남은 AD 선픽에는 f3 가 카운터로 남는다
+    alone = counter_plan(data, "top", 49.0, ignored={"safe", "f1", "f2", "f3"}, ap={"burst", "niche"})
+    assert alone["types"][0][1][0] == "spiky" and alone["types"][0][1][2:] == ("burst", ["f3"])
+    assert "  밴 Burst · 남는 카운터 F3" in counter_rows(alone, str.title)
+    # 상대는 점유율 1% 이상: niche 가 1.2% 면 선픽 카드 탭(1.5%)에서는 상대가 아니지만 여기서는 safe 의 밴 대상이 되고 burst 가 카운터로 남는다
+    often = files(62_000)
+    assert worst_matchups(often, "top")["safe"][2] == "burst"
+    wide = counter_plan(often, "top", 49.0, ap={"burst", "niche"})
+    assert wide["opponents"] == 7 and wide["types"][0][1][0] == "safe" and wide["types"][0][1][2:] == ("niche", ["burst"])

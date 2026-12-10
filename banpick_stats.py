@@ -20,6 +20,9 @@ EFFECT_VARIANCE = 2.0  # 챔피언 자체 강함의 사전 분산(%p²): 표본�
 FIRST_PICK_GONE = 0.2  # 선픽이 밴되거나 뺏기는 판의 비율 (밴률 데이터가 없어 둔 가정)
 CARD_COST = 0.05  # 후픽 카드 하나는 전체 승률을 이만큼(%p) 올려야 넣는다
 MAX_CARDS = 3
+HARD_COUNTER_WIN = 52.0  # 후픽 카드가 상대를 하드카운터 친다고 보는 승률(%)
+COUNTER_OPPONENT_SHARE = 0.010  # 카운터 설계의 상대: MIN_OPPONENT_SHARE 보다 낮춰, 덜 나와도 내 픽을 잘 잡는 상대를 밴·카운터로 센다
+COUNTER_PLAN_LANES = ("bottom",)  # 카운터 수로 고르는 설계(counter_plan)를 보여 줄 라인. 나머지는 종합 설계(lane_plan)
 OTHERS = ""  # 점유율이 낮아 하나로 묶은 '그 밖의 챔피언' 칸
 REGION_FILE = Path("region", "tierlists.json")  # scraper.collect_region_tierlists 가 만든다
 # 챔피언 자체 승률의 진짜 지역 차이(%p²). 2026-11 원딜 16명의 한국-나머지 지역 비교에서 약 0.78%p 로 쟀다
@@ -236,7 +239,7 @@ def _mean(values, weights):
 class _Lane:
     """한 라인의 계산. 요인 = 내가 고를 때 이미 보일 수도 있는 다른 자리: (상대인지, 라인, {챔피언: 점유율}, {후보: {챔피언: 승률 기여}})"""
 
-    def __init__(self, data, lane, ignored, region=None):
+    def __init__(self, data, lane, ignored, region=None, min_share=MIN_CANDIDATE_SHARE, opponent_share=MIN_OPPONENT_SHARE):
         region = region or {}
         same = _table(data, lane, "counters", lane)
         self.share = _regional(_shares(same), region, lane)
@@ -248,8 +251,9 @@ class _Lane:
             return matchup(a, b) + shift.get(a, 0.0) - shift.get(b, 0.0)
         # 카운터 쏠림은 전 지역 상성 표에서 잰 것이라 전 지역 점유율로 잰다
         self.tilt = _counter_pick_tilt(same, _shares(same), matchup)
-        self.candidates = sorted(a for a in same if a not in ignored and self.share[a] >= MIN_CANDIDATE_SHARE)
-        self.factors = [self._factor(True, lane, self.share, {a: {b: versus(a, b) for b in same} for a in self.candidates})]
+        self.candidates = sorted(a for a in same if a not in ignored and self.share[a] >= min_share)
+        self.factors = [self._factor(True, lane, self.share, {a: {b: versus(a, b) for b in same} for a in self.candidates},
+                                     opponent_share)]
         # 챔피언마다 자주 만나는 짝·상대가 다르다 (자야는 라칸, 제리는 유미). 평균적인 분포로 되돌렸을 때의 승률 변화를 더해 둔다.
         self.base = dict.fromkeys(self.candidates, 0.0)
         partner = DUO_PARTNER.get(lane)
@@ -288,9 +292,9 @@ class _Lane:
                 for a in self.candidates}
 
     @staticmethod
-    def _factor(enemy, lane, share, terms):
+    def _factor(enemy, lane, share, terms, least=MIN_OPPONENT_SHARE):
         """요인 하나. 점유율이 낮은 챔피언은 OTHERS 한 칸으로 묶어, 보이는 조합의 수를 줄이면서 평균은 그대로 둔다."""
-        shown = {x: part for x, part in share.items() if part >= MIN_OPPONENT_SHARE}
+        shown = {x: part for x, part in share.items() if part >= least}
         rest = {x: part for x, part in share.items() if x not in shown}
         grouped = {}
         for a, row in terms.items():
@@ -396,6 +400,58 @@ def lane_plan(data, lane, ignored=(), ap=(), region=None):
     return plan
 
 
+def counter_plan(data, lane, counter_win, ignored=(), ap=(), region=None):
+    """카운터 수로 고른 설계: {"opponents": 상대 수, "types": [("AD", 선픽, 후픽 카드들), ("AP", 선픽, 후픽 카드들)]}
+
+    선픽 (챔피언, 선픽 점수, 밴할 상대, [밴 뒤에도 남는 카운터]): 가장 불리한 상대 하나를 밴한 뒤 카운터(승률 counter_win 미만인 상대)가
+    가장 적은 챔피언. 수가 같으면 선픽 점수(남은 최저 승률)가 높은 쪽이고, 그 종류의 후보가 없으면 None.
+    후픽 카드 [(챔피언, [(그 카드로 새로 잡는 상대, 승률)])]: 하드카운터(승률 HARD_COUNTER_WIN 이상)로 가장 많은 상대를 가장 적은 카드로 잡는다.
+    후보는 수집된 챔피언 전부다 (추천 제외 목록은 뺀다): 점유율이 1% 가 안 돼도 상대를 잘 잡는 픽을 놓치지 않는다.
+    상대는 점유율 COUNTER_OPPONENT_SHARE 이상이다."""
+    table = _Lane(data, lane, set(ignored), region, min_share=0.0, opponent_share=COUNTER_OPPONENT_SHARE)
+    _, _, shown, terms = table.factors[0]
+    opponents = set(shown) - {OTHERS}
+    wins = {a: {b: terms[a][b] + table.base[a] for b in opponents - {a}} for a in table.candidates}
+
+    def blind(a):
+        score, _, ban = table.pick[a]
+        return a, score, ban, sorted((b for b in wins[a] if b != ban and wins[a][b] < counter_win), key=wins[a].get)
+
+    types = []
+    for label, is_ap in (("AD", False), ("AP", True)):
+        pool = [a for a in table.candidates if (a in ap) == is_ap]
+        beats = {a: {b for b, win in wins[a].items() if win >= HARD_COUNTER_WIN} for a in pool}
+        left, cards = set(opponents), []
+        # ponytail: 새로 잡는 상대가 가장 많은 카드부터 하나씩 고른다. 카드 조합을 전부 비교하면 같은 장수로 한 명쯤 더 잡을 때가 있다
+        while len(cards) < MAX_CARDS:
+            new = {a: beats[a] & left for a in pool}
+            # 잡는 수가 같으면 더 자주 만나는 상대를 잡는 쪽, 그것도 같으면(같은 상대를 잡으면) 더 크게 이기는 쪽
+            card = max(pool, default=None, key=lambda a: (len(new[a]), sum(table.share[b] for b in new[a]),
+                                                          sum(wins[a][b] for b in new[a])))
+            if not new.get(card):
+                break
+            cards.append((card, sorted(((b, wins[card][b]) for b in new[card]), key=lambda beaten: -beaten[1])))
+            left -= new[card]
+        types.append((label, min(map(blind, pool), key=lambda pick: (len(pick[3]), -pick[1]), default=None), cards))
+    return {"opponents": len(opponents), "types": types}
+
+
+def counter_rows(plan, name=str):
+    """카운터 수로 고른 설계를 화면에 한 줄씩 보여줄 글로 바꾼다. name 은 챔피언 표시 이름 함수"""
+    rows = []
+    for label, first, _ in plan["types"]:
+        if first:
+            champion, score, ban, left = first
+            rows += [f"{label} 선픽  {name(champion)}  {score:.1f}",
+                     f"  밴 {name(ban)} · 남는 카운터 {', '.join(map(name, left)) or '없음'}"]
+    for label, _, cards in plan["types"]:
+        rows += ["", f"{label} 후픽  상대 {plan['opponents']}명 중 {sum(len(beaten) for _, beaten in cards)}명"]
+        for champion, beaten in cards:
+            rows.append(f"  {name(champion)}")
+            rows += [f"    {name(opponent)}  {win:.1f}" for opponent, win in beaten]
+    return rows
+
+
 def plan_rows(plan, lane_names, name=str, phases=None):
     """설계를 화면에 한 줄씩 보여줄 글로 바꾼다. lane_names 는 {라인: 표시 이름}, name 은 챔피언 표시 이름 함수"""
     score = {champion: value for champion, (value, _, _) in plan["pick"].items()}
@@ -442,6 +498,10 @@ if __name__ == "__main__":
         ap_names = {_key(ap_name) for ap_name in json.load(handle)}
     for lane_name in LANES:
         print(f"[{LANE_DISPLAY_NAMES[lane_name]}]")
+        if lane_name in COUNTER_PLAN_LANES:
+            print("\n".join(counter_rows(counter_plan(champion_data, lane_name, PRE_PICK_MIN_WIN_RATE, ignored_names[lane_name],
+                                                      ap_names, region_data))), end="\n\n")
+            continue
         rows = []
         phases = None
         if lane_name in STYLE_LANES:

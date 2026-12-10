@@ -7,19 +7,9 @@ import pytest
 import json
 import os
 import sys
-from unittest.mock import MagicMock, patch, mock_open
-
-# Try to import tkinter, but handle gracefully if it fails
-try:
-    import tkinter as tk
-    TKINTER_AVAILABLE = True
-except Exception as e:
-    TKINTER_AVAILABLE = False
-    tk = None
-    print(f"Warning: Tkinter not available: {e}")
+from unittest.mock import patch, mock_open
 
 from lobby_manager import (
-    ChampionScraperApp,
     extract_choseong,
     alias_variants,
     contains_hangul_syllable,
@@ -30,37 +20,9 @@ from lobby_manager import (
 
 
 @pytest.fixture
-def mock_root():
-    """Create a mock Tkinter root window."""
-    if not TKINTER_AVAILABLE:
-        pytest.skip("Tkinter not available")
-    
-    try:
-        root = tk.Tk()
-        root.withdraw()  # Hide the window
-        yield root
-        try:
-            root.destroy()
-        except:
-            pass
-    except Exception as e:
-        pytest.skip(f"Cannot create Tkinter window: {e}")
-
-
-@pytest.fixture
-def app_instance(mock_root):
-    """Create a ChampionScraperApp instance for testing."""
-    if not TKINTER_AVAILABLE:
-        pytest.skip("Tkinter not available")
-    app = ChampionScraperApp(mock_root)
-    yield app
-
-
-# Marker for tests that require Tkinter
-requires_tkinter = pytest.mark.skipif(
-    not TKINTER_AVAILABLE,
-    reason="Tkinter not available"
-)
+def app_instance(app):
+    """화면까지 만들어진 앱 (conftest 의 app). 슬롯은 이벤트 루프가 돌아야 만들어져서 ChampionScraperApp(root) 만으로는 없다."""
+    return app
 
 
 class TestChoseongExtraction:
@@ -177,10 +139,11 @@ class TestLaneSorting:
         ]
         
         # The sorting should arrange them as: Top, Mid, Support
-        # We can't directly test the internal sorting, but we can verify
-        # that the function doesn't crash and processes all entries
-        result = app_instance._populate_side_from_client("allies", entries)
-        assert isinstance(result, bool)
+        with patch.object(app_instance, 'perform_banpick_search', return_value=True):
+            assert app_instance._populate_side_from_client("allies", entries) is True
+        slots = app_instance.banpick_slots["allies"]
+        assert [(slot["entry"].get(), slot["lane"].get()) for slot in slots[:3]] == [
+            ("Top", "top"), ("Mid", "middle"), ("Support", "support")]
     
     def test_populate_side_from_client_no_assigned_position(self, app_instance):
         """Test sorting when assignedPosition is missing."""
@@ -189,8 +152,11 @@ class TestLaneSorting:
              "isLocalPlayer": False},
         ]
         
-        result = app_instance._populate_side_from_client("allies", entries)
-        assert isinstance(result, bool)
+        assert app_instance._populate_side_from_client("allies", entries) is True
+        # 포지션이 없으면 그 챔피언이 가장 많이 가는 라인으로 올린다
+        rates = app_instance._get_champion_lane_pick_rates("Garen")
+        slot = app_instance.banpick_slots["allies"][0]
+        assert (slot["canonical_name"], slot["lane"].get()) == ("garen", max(rates, key=rates.get))
 
 
 class TestLaneDetection:
@@ -206,24 +172,14 @@ class TestLaneDetection:
             "assignedPosition": "UTILITY"
         }
         
-        # Create a mock slot
-        slot = {
-            "side": "allies",
-            "index": 0,
-            "entry": tk.Entry(app_instance.root),
-            "lane": MagicMock(),
-            "result_var": tk.StringVar(),
-            "exclude_var": tk.BooleanVar(),
-            "active_check": None
-        }
+        slot = app_instance.banpick_slots["allies"][0]
         
         # Mock the perform_banpick_search to avoid actual data loading
         with patch.object(app_instance, 'perform_banpick_search', return_value=True):
             app_instance._populate_slot_from_client(slot, entry)
-            
-            # Verify that the lane was set (utility -> support conversion)
-            # The actual conversion happens in _populate_slot_from_client
-            slot["lane"].set.assert_called()
+
+        # Verify that the lane was set (utility -> support conversion)
+        assert slot["lane"].get() == "support"
 
 
 class TestSnapshotApplication:
@@ -269,48 +225,6 @@ class TestSnapshotApplication:
             with patch.object(app_instance, 'update_banpick_recommendations') as mock_update:
                 app_instance._apply_client_snapshot(snapshot)
                 mock_update.assert_called_once()
-
-
-class TestDuplicateLaneDetection:
-    """Test detection of duplicate lanes in the same team."""
-    
-    def test_no_duplicate_lanes(self, app_instance):
-        """Test that different lanes don't trigger duplicate detection."""
-        # Set up slots with different lanes
-        for i, lane in enumerate(["top", "jungle", "middle", "bottom", "support"]):
-            slot = app_instance.banpick_slots["allies"][i]
-            slot["lane"].set(lane)
-            slot["entry"].insert(0, f"Champion{i}")
-        
-        # Verify no duplicates
-        lanes_seen = {}
-        duplicates_found = False
-        for i, slot in enumerate(app_instance.banpick_slots["allies"]):
-            lane = slot["lane"].get()
-            if lane and lane != "라인 선택":
-                if lane in lanes_seen:
-                    duplicates_found = True
-                lanes_seen[lane] = i
-        
-        assert duplicates_found == False
-    
-    def test_duplicate_lanes_detected(self, app_instance):
-        """Test that duplicate lanes are detected."""
-        # Set up slots with duplicate lanes
-        app_instance.banpick_slots["allies"][0]["lane"].set("top")
-        app_instance.banpick_slots["allies"][1]["lane"].set("top")
-        
-        # Verify duplicates
-        lanes_seen = {}
-        duplicates_found = False
-        for i, slot in enumerate(app_instance.banpick_slots["allies"]):
-            lane = slot["lane"].get()
-            if lane and lane != "라인 선택":
-                if lane in lanes_seen:
-                    duplicates_found = True
-                lanes_seen[lane] = i
-        
-        assert duplicates_found == True
 
 
 class TestChampionResolution:
@@ -360,7 +274,7 @@ class TestSlotOperations:
     def test_clear_banpick_slot_with_lane_reset(self, app_instance):
         """Test clearing a slot with lane reset."""
         slot = app_instance.banpick_slots["allies"][0]
-        slot["lane"].set("jungle")
+        slot["lane"].set("top")  # 기본값(jungle)이 아닌 라인이어야 되돌아간 것을 알 수 있다
         
         with patch.object(app_instance, 'update_banpick_recommendations'):
             app_instance.clear_banpick_slot(slot, reset_lane=True, suppress_update=True)
@@ -435,11 +349,24 @@ class TestIntegrationScenarios:
             ]
         }
         
-        with patch.object(app_instance, 'perform_banpick_search', return_value=True):
-            with patch.object(app_instance, 'update_banpick_recommendations'):
-                result = app_instance._apply_client_snapshot(snapshot)
-                # Verify snapshot was stored
-                assert app_instance.last_client_snapshot == snapshot
+        panel = app_instance.lane_panels[0]
+        assert "선픽 카드 순위" in app_instance.panel_title(panel)  # 빈 보드의 표
+        assert app_instance._apply_client_snapshot(snapshot) is True
+        # Verify snapshot was stored
+        assert app_instance.last_client_snapshot == snapshot
+
+        def picked(side):
+            return [(slot["canonical_name"], slot["lane"].get()) for slot in app_instance.banpick_slots[side]
+                    if slot["canonical_name"]]
+        assert picked("allies") == [("garen", "top"), ("leesin", "jungle")]
+        assert picked("enemies") == [("darius", "top")]
+        # 추천 표가 빈 보드의 선픽 카드 순위에서 올라온 챔피언 기준 추천으로 바뀐다
+        def rows():
+            return [panel["tree"].item(row, "values") for row in panel["tree"].get_children()]
+        shown = rows()
+        assert app_instance.panel_title(panel) == "추천 챔피언" and shown
+        app_instance.update_banpick_recommendations()
+        assert rows() == shown  # 마지막 챔피언이 올라온 뒤에 갱신된 표다: 다시 계산해도 같다
     
     def test_lane_priority_sorting_integration(self, app_instance):
         """Test that lane priority sorting works correctly in integration."""
@@ -459,12 +386,11 @@ class TestIntegrationScenarios:
         
         with patch.object(app_instance, 'perform_banpick_search', return_value=True):
             app_instance._populate_side_from_client("allies", entries)
-            
-            # Verify that slots were populated (exact order depends on implementation)
-            # At minimum, verify no crashes and all entries processed
-            populated_count = sum(1 for slot in app_instance.banpick_slots["allies"] 
-                                 if slot["entry"].get())
-            assert populated_count <= len(entries)
+
+        # 슬롯은 위에서부터 탑·정글·미드·바텀·서포터 순서다
+        slots = app_instance.banpick_slots["allies"]
+        assert [slot["entry"].get() for slot in slots] == ["Garen", "Lee Sin", "Ahri", "Jinx", "Thresh"]
+        assert [slot["lane"].get() for slot in slots] == LANES
 
 
 class TestEdgeCases:
@@ -511,8 +437,10 @@ class TestEdgeCases:
         
         with patch.object(app_instance, 'perform_banpick_search', return_value=True):
             result = app_instance._populate_side_from_client("allies", entries)
-            # Should handle all updates without errors
-            assert isinstance(result, bool)
+        # Should handle all updates without errors
+        assert result is True
+        assert [(slot["entry"].get(), slot["lane"].get()) for slot in app_instance.banpick_slots["allies"]] == [
+            (f"Champ{i}", lane) for i, lane in enumerate(LANES)]
 
 
 class TestDuplicateLaneRegressionBugFix:
@@ -573,7 +501,8 @@ class TestDuplicateLaneRegressionBugFix:
         slot4 = app_instance.banpick_slots["allies"][4]
         
         # Verify slot 4 starts with "top" (default)
-        initial_slot4_lane = slot4["lane"].get()
+        initial_slot0_lane = slot0["lane"].get()
+        assert slot4["lane"].get() == "top" != initial_slot0_lane
         
         # Apply entry to slot 0
         with patch.object(app_instance, 'perform_banpick_search', return_value=True):
@@ -583,7 +512,7 @@ class TestDuplicateLaneRegressionBugFix:
         assert slot0["lane"].get() == "top"
         
         # Verify slot 4 no longer has "top" (should have swapped)
-        assert slot4["lane"].get() != "top" or not slot4["entry"].get()
+        assert slot4["lane"].get() == initial_slot0_lane
 
 
 if __name__ == "__main__":

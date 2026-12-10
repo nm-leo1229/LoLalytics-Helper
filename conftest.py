@@ -23,6 +23,8 @@ def _keep_user_environment(tmp_path_factory):
         patch.setattr(tk.Wm, "state", lambda window, newstate=None: read_state(window) if newstate is None else "")
         for name in ("showinfo", "showwarning", "showerror"):  # 알림 창도 띄우지 않는다
             patch.setattr(messagebox, name, lambda *args, **kwargs: None)
+        # 켜져 있는 LoL 클라이언트를 찾지 않는다: 찾으면 시험이 그 클라이언트에 요청을 보내고 logs/ 에 응답을 적는다
+        patch.setattr(lobby_manager, "build_lockfile_candidates", lambda: [])
         # 앱은 체크박스만 바꿔도 실행 폴더의 설정 파일에 바로 저장한다: 사본으로 돌린다
         for module, attribute in USER_FILES:
             source = Path(getattr(module, attribute))
@@ -57,3 +59,23 @@ def hidden_app(_keep_user_environment):
     root.mainloop()
     yield app
     root.destroy()
+
+
+@pytest.fixture
+def app(hidden_app):
+    """앞 시험이 남긴 챔피언·라인·옵션을 지운 hidden_app."""
+    app = hidden_app
+    app.follow_pick_var.set(False)
+    app.bottom_duo_var.set(False)
+    app.my_champions_only_var.set(False)
+    app.exclude_ap_var.set(False)
+    for slots in app.banpick_slots.values():
+        for slot in slots:
+            app.clear_banpick_slot(slot, reset_lane=True, suppress_update=True)
+            slot["client_last_champion"] = slot["client_last_lane"] = None
+    app.banned_champions = set()
+    app.pick_turn = None
+    app._synced_local_lane = None
+    app.my_lane_var.set("bottom")
+    app.update_banpick_recommendations()
+    return app

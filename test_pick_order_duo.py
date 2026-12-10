@@ -2,8 +2,6 @@
 from collections import Counter
 from types import SimpleNamespace
 
-import pytest
-
 import lobby_manager
 
 
@@ -13,25 +11,6 @@ def ally(name, position, local=False):
 
 def enemy(name):
     return {"name": name, "championId": 0, "assignedPosition": ""}
-
-
-@pytest.fixture
-def app(hidden_app):
-    app = hidden_app
-    app.follow_pick_var.set(False)
-    app.bottom_duo_var.set(False)
-    app.my_champions_only_var.set(False)
-    app.exclude_ap_var.set(False)
-    for slots in app.banpick_slots.values():
-        for slot in slots:
-            app.clear_banpick_slot(slot, reset_lane=True, suppress_update=True)
-            slot["client_last_champion"] = slot["client_last_lane"] = None
-    app.banned_champions = set()
-    app.pick_turn = None
-    app._synced_local_lane = None
-    app.my_lane_var.set("bottom")
-    app.update_banpick_recommendations()
-    return app
 
 
 def receive(app, allies=(), enemies=(), turn=None, **extra):

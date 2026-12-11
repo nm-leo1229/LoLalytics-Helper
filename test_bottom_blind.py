@@ -107,6 +107,10 @@ def test_stats_tab_compares_bans_without_changing_live_recommendations(stats_roo
     app.counter_synergy_tab = app.op_duos_tab = app.ignore_tab = None
     app.on_ignore_list_updated()
     assert "초중반형 선픽  조건 충족 없음" in lines("top")
+    stats.include_box.invoke()  # '추천 제외 목록 포함'을 켜면 제외 목록의 챔피언도 후보로 본다 (끄면 다시 뺀다)
+    assert any("초중반형" in row and "Ezreal" in row for row in lines("top"))
+    stats.include_box.invoke()
+    assert "초중반형 선픽  조건 충족 없음" in lines("top")
 
 
 def test_bottom_column_shows_the_counter_plan(hidden_app):
@@ -134,3 +138,39 @@ def test_bottom_column_shows_the_counter_plan(hidden_app):
     hidden_app.on_ignore_list_updated()
     assert abs(box.yview()[0] - 0.5) < 0.05 and lines() == rows
     box.yview_moveto(0)
+
+
+def test_ignore_list_and_include_checkbox_update_every_lane_at_once(hidden_app):
+    stats, ignored = hidden_app.stats_tab, hidden_app.ignored_champions
+    lanes = ("top", "bottom")  # 종합 설계(탑)와 카운터 설계(바텀)
+
+    def firsts():  # 첫 줄 '종합 선픽  이름  점수 …', 'AD 선픽  이름  점수' 의 이름
+        return {lane: stats.plan_lines[lane][0].split("  ")[1] for lane in lanes}
+
+    hidden_app.on_ignore_list_updated()
+    picks = firsts()
+    names = {lane: hidden_app.resolve_champion_name(pick) for lane, pick in picks.items()}
+    box = stats.lane_lists["top"]
+    box.yview_moveto(0.5)
+    try:
+        for lane in lanes:
+            ignored[lane].add(names[lane])
+        hidden_app.on_ignore_list_updated()  # 제외 목록에 넣으면 다시 실행하지 않아도 모든 칸에서 바로 빠진다 (보던 자리는 그대로)
+        assert all(firsts()[lane] != picks[lane] for lane in lanes)
+        excluded = dict(stats.plan_lines)
+        assert box.get(0, "end")[-len(excluded["top"]):] == tuple(excluded["top"]) and abs(box.yview()[0] - 0.5) < 0.05
+        stats.include_box.invoke()  # '추천 제외 목록 포함'을 켜면 제외 목록이 무엇이든 같은 설계가 나온다 (보던 자리는 그대로)
+        included = dict(stats.plan_lines)
+        assert all(included[lane] != excluded[lane] for lane in lanes) and abs(box.yview()[0] - 0.5) < 0.05
+        for lane in lanes:
+            ignored[lane].discard(names[lane])
+        hidden_app.on_ignore_list_updated()
+        assert stats.plan_lines == included
+        stats.include_box.invoke()  # 끄면 지금의 제외 목록으로 돌아간다
+        assert firsts() == picks
+    finally:
+        stats.include_ignored.set(False)
+        for lane in lanes:
+            ignored[lane].discard(names[lane])
+        hidden_app.on_ignore_list_updated()
+        box.yview_moveto(0)

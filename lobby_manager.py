@@ -1198,7 +1198,7 @@ class ChampionScraperApp:
 
     def __init__(self, root):
         self.root = root
-        self.base_title = f"luluStaff for lyn {APP_VERSION}"
+        self.base_title = f"luluStaff {APP_VERSION}"
         self.root.title(self.base_title)
         try:
             self.root.iconbitmap("icon.ico")

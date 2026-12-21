@@ -11,7 +11,7 @@ args = [
     "lobby_manager.py",
     "--onefile",
     "--noconsole",
-    f"--name=luluStaff_for_lyn_{version}",
+    f"--name=luluStaff_{version}",
     "--add-data=VERSION;.",
     "--add-data=data;data",
     "--add-data=champion_aliases.json;.",

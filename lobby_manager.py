@@ -2831,7 +2831,12 @@ class ChampionScraperApp:
             return
 
         slug = canonical.lower().replace("'", "").replace(".", "").replace(" ", "")
-        url = f"https://lolalytics.com/ko/lol/{slug}/build/?tier=master_plus&patch=30"
+        lane_box = slot.get("lane")
+        lane = lane_box.get().lower() if lane_box else ""
+        if lane not in LANES:
+            lane = slot.get("selected_lane")
+        lane_param = f"lane={lane}&" if lane in LANES else ""
+        url = f"https://lolalytics.com/ko/lol/{slug}/build/?{lane_param}tier=master_plus&patch=30"
         webbrowser.open(url)
 
     def perform_banpick_search(self, slot, auto_trigger=False, force_lane=None):
